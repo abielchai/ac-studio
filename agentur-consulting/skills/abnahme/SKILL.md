@@ -14,8 +14,11 @@ nie neu programmiert. Code: `werkzeug/abnahme/` (`abnahme.py` = Daten und Befehl
 
 `A="${CLAUDE_PLUGIN_ROOT}/werkzeug/abnahme/abnahme.py"` (Arbeitskopie: `~/Agentur Consulting/Plugin/agentur-consulting/werkzeug/abnahme/abnahme.py`)
 
-## 1. Nach jedem Export: eintragen, öffnen, warten
+## 1. Nach jedem Export: prüfen, eintragen, öffnen, warten
 
+0. **Messen**: `"${CLAUDE_PLUGIN_ROOT}/werkzeug/ac/ac" pruefen "<export>"` (Anleitung `werkzeug/ac/ANLEITUNG.md`). Meldet es ✗
+   (Schrift auf dem Gesicht, Lautheit, Spitze, Schwarzbild): erst beheben und neu exportieren, dann eintragen. Hinweise (!) ansehen
+   (`ac bogen <export> --zeiten …`) und selbst entscheiden; was offen bleibt, gehört in `--pruefung`.
 1. **Eintragen**, je fertigem Video eine Zeile:
    ```bash
    python3 "$A" neu --datei "<export.mp4|mov>" --titel "A03 9 Recruiting-Agenturen" --art ad --version v31 \

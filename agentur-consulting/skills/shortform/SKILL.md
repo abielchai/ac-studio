@@ -17,6 +17,10 @@ YouTube-Video, weil kaum Zeit für eigene Drehs bleibt. Selten gibt es eine eige
    Bei Reels aus einem Longform-Video auch die NOTIZEN.md des Quellprojekts lesen.
 3. **Platten**: Arbeitsmaterial auf `/Volumes/My Passport/Agentur Consulting` oder `/Volumes/X10 PRO/Agentur Consulting`.
    Fehlt beides oder steht nur `WD Unlocker` da: sagen, keine Ersatzpfade raten (Ordner siehe `stilbuch/ordner.md`).
+4. **Messwerkzeug `ac`** (`${CLAUDE_PLUGIN_ROOT}/werkzeug/ac/ac`, Anleitung `werkzeug/ac/ANLEITUNG.md`): für jede A-Roll zuerst
+   `ac worte <clip>` (Transkript mit Wortzeiten) und `ac gesicht <clip>` (Kopf-Sperrzone, freie Ränder). Erst danach Text, Grafik,
+   Ausschnitt setzen, nie über die Sperrzone. Wird doch ein Bild gebraucht: `ac bogen <clip> --gesicht` statt einzelner Standbilder.
+   Die Programme messen nur; Schnitte, Pausen, Untertitel, Zooms und Platzierung entscheidest du (ARB-13).
 
 Durchgespieltes Beispiel: die Reels aus YouTube 01. Projekt `03. YouTube/01 - 26 Agenturen geholfen` (NOTIZEN.md, Abschnitte
 „25.11. spät“ und „30.11.“), Ergebnisse in `~/Agentur Consulting/YouTube/01 - Reels` und `01 - Shorts`.

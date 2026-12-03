@@ -9,6 +9,8 @@ keys.env
 *.wav
 *.jpg
 *.png
+# Ausnahme: Bilder der Anleitung der Messwerkzeuge (Gesichter verpixelt)
+!agentur-consulting/werkzeug/ac/bilder/*.jpg
 cache/
 __pycache__/
 *.pyc

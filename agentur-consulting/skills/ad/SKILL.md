@@ -15,6 +15,10 @@ Whiteboard-Erklärungen, B-Rolls und Schrift am Sprecher. Maßstab ist A03 v30.
 2. **NOTIZEN.md des Projekts lesen** (bei der Batch: `~/Agentur Consulting/02. Ads/Batch Nov 26/Arbeitsdateien/NOTIZEN.md` und die
    Berichte in `Ads v30/`). Dort steht, was gesperrt ist, was Abiel schon bearbeitet hat und was offen ist.
 3. **Ist die Timeline von Abiel bearbeitet?** Dann nur Einzeländerungen (Abschnitt 4), nie neu bauen (ARB-02).
+4. **Messwerkzeug `ac`** (`${CLAUDE_PLUGIN_ROOT}/werkzeug/ac/ac`, Anleitung `werkzeug/ac/ANLEITUNG.md`): für jede A-Roll zuerst
+   `ac worte <clip>` (Transkript mit Wortzeiten) und `ac gesicht <clip>` (Kopf-Sperrzone, freie Ränder). Erst danach Text, Grafik,
+   Ausschnitt setzen, nie über die Sperrzone. Wird doch ein Bild gebraucht: `ac bogen <clip> --gesicht` statt einzelner Standbilder.
+   Die Programme messen nur; Schnitte, Pausen, Untertitel, Zooms und Platzierung entscheidest du (ARB-13).
 
 ## 1. Planen
 

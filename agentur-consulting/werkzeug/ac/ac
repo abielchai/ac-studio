@@ -1,0 +1,7 @@
+#!/bin/zsh
+# Startet ac mit dem passenden Python: AC_PYTHON, sonst ~/.venvs/ac, sonst python3.
+D="${0:A:h}"
+if [[ -n "$AC_PYTHON" ]]; then PY="$AC_PYTHON"
+elif [[ -x "$HOME/.venvs/ac/bin/python" ]]; then PY="$HOME/.venvs/ac/bin/python"
+else PY="python3"; fi
+exec "$PY" "$D/ac.py" "$@"

@@ -17,6 +17,10 @@ Abiel gradet, stabilisiert und feilt selbst. Gerendert wird, wenn er es sagt.
    über diesem Skill (`../../stilbuch`). Was Abiel und Auftraggeber wollen, steht nur dort; das Stilbuch geht diesem Skill vor.
 2. **Projektstand**: `Arbeitsdateien/NOTIZEN.md` des Projekts zuerst lesen und laufend ergänzen.
 3. **Platten**: `/Volumes/My Passport/Agentur Consulting` oder `/Volumes/X10 PRO/Agentur Consulting`. Fehlt beides: sagen, nicht raten.
+4. **Messwerkzeug `ac`** (`${CLAUDE_PLUGIN_ROOT}/werkzeug/ac/ac`, Anleitung `werkzeug/ac/ANLEITUNG.md`): für jede A-Roll zuerst
+   `ac worte <clip>` (Transkript mit Wortzeiten) und `ac gesicht <clip>` (Kopf-Sperrzone, freie Ränder). Erst danach Text, Grafik,
+   Ausschnitt setzen, nie über die Sperrzone. Wird doch ein Bild gebraucht: `ac bogen <clip> --gesicht` statt einzelner Standbilder.
+   Die Programme messen nur; Schnitte, Pausen, Untertitel, Zooms und Platzierung entscheidest du (ARB-13).
 
 Durchgespieltes Beispiel: YouTube 01, `03. YouTube/01 - 26 Agenturen geholfen` (NOTIZEN.md mit jeder Runde, Resolve-Projekt
 `AC_YT01_26-Agenturen`, Liste „was wann warum“ in `~/Agentur Consulting/YouTube/01 - Ablauf (was wann warum).md`).

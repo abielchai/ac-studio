@@ -1,0 +1,18 @@
+# Fachworte als Hinweis für die Spracherkennung (ac worte). Eine Zeile je Wort oder Wendung, frei ergänzen.
+# Wird an Whisper als Starttext gegeben; hilft bei Schreibweisen, ändert keine Zeiten.
+Agentur Consulting
+Agenturinhaber
+Cold-Mail-System
+Cold Mailing
+Opening Calls
+Setting
+Closing
+Fulfillment
+Mini-VSL
+SEO-Audit
+positive Replies
+Inbound-Termine
+Freebie
+Akquise
+Webinar
+Sales-Terminkalender

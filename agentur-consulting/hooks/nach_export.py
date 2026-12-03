@@ -19,4 +19,5 @@ if m and re.search(r"abnahme\.py[\"']?\s+neu\b", cmd):
 elif re.search(r"(python\S*|deno|npx)\s[^|;&]*?(v30_export|v30_final|export_final|_render\.py|shorts_render|reels_render|kontrolle_render|hyperframes(@[\d.]+)?\s+render)", cmd):
     G.kontext("PostToolUse",
               "Export erkannt. Ist dabei ein Video oder eine neue Version fertig geworden: jetzt ohne Aufforderung Skill `abnahme` "
-              "(Video mit `abnahme.py neu` eintragen, Seite öffnen, auf „Fertig kommentiert“ warten).")
+              f"(zuerst `\"{G.WURZEL / 'werkzeug' / 'ac' / 'ac'}\" pruefen <export>`, dann mit `abnahme.py neu` eintragen, "
+              "Seite öffnen, auf „Fertig kommentiert“ warten).")
