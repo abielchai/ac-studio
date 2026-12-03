@@ -71,3 +71,9 @@ Gilt für: alle · seit 27.11.2026
 Regel: Fehlt eine SSD oder meldet sich ab (X10 PRO, My Passport), alles anhalten und Abiel sagen; keine Ersatzpfade raten, kein Passwort eingeben (Abiel entsperrt selbst).
 Warum: Halbe Läufe auf fehlenden Platten hinterlassen kaputte Timelines („Media offline“).
 Erfüllt, wenn: kein Lauf ohne beide Platten gestartet wird, der sie braucht.
+
+### ARB-13 Programme messen, die KI entscheidet
+Gilt für: alle · seit 03.12.2026 · Abiel: „was so Entscheidungen angeht, sollte die KI übernehmen“; „viel zu viel, was wir bauen … würde unseren Workflow langsamer machen“
+Regel: Feste Programme nur für reine Messung, die sonst Zeit oder Tokens kostet (z. B. wo das Gesicht ist, Wortzeiten, Lautheit). Entscheidungen wie Untertitel, Zooms, Pausen und Füllwörter, Platzierung von Text und Grafik trifft die KI im Moment selbst, auf Grundlage dieser Messdaten, nicht ein Regel-Programm. Wenige Werkzeuge statt vieler; ein neues nur, wenn dieselbe Messung sonst immer wieder von Hand oder per Bild gemacht wird.
+Warum: Viele Werkzeuge machen den Ablauf langsamer und starr; Geschmack und Handwerk gehören zur KI (Abiels Geschmack nach ARB-08 bleibt).
+Erfüllt, wenn: jedes neue Werkzeug nur Messdaten ausgibt und keine Schnitt-, Text- oder Zoom-Entscheidung fest einprogrammiert.
