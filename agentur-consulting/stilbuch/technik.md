@@ -27,6 +27,15 @@ Der Look selbst: `make_lut.py <neutral> <weiss> <suffix>` baut die LUT aus dem a
 
 **Vor jedem neuen Grade:** Standbilder von zwei Einstellungen bauen, Tisch, Säule und Haut in HSV messen, Varianten nebeneinander zeigen, erst nach Freigabe das ganze A-Roll rechnen (etwa 9 Minuten für 67 s).
 
+### Shorts aus dem Kamera-Rohmaterial statt aus dem Export (03.12., YouTube 01)
+- Stellen im ungeschnittenen Kameraclip über den Ton finden: Hüllkurven in 16 Bändern + Einsätze (10 ms), normierte Kreuzkorrelation
+  gegen `stimme.wav` des Longforms; Werte um 0,45 sind sicher, unter 0,3 nachprüfen. Wechselt der Versatz innerhalb eines Stücks, war
+  dort im Longform ein Schnitt (Versprecher raus): an derselben Stelle schneiden. Werkzeug `03. YouTube/02 …/Arbeitsdateien/roh_abgleich.py` (3,5 min für 30 min Roh).
+- Look: 3D-LUT aus Bildpaaren Kamera/Export an Stellen ohne Grafik und B-Roll, Lage je Paar mit ORB/RANSAC (`farbe_roh.py`,
+  Prinzip wie `werkzeug/shortform/reels_farbe.py`). Gegenprobe YT01: ohne 29, mit 1–2 von 255 (Haut 2,5–6).
+- Ausschnitt: das Longform zoomt die Kamera auf 1,10 bzw. 1,195 um (1970, 1180) im 4K-Bild; für Shorts fest 1,10 (SF-09).
+- Ton bleibt `stimme.wav` (bearbeitet), nur das Bild kommt aus dem Rohclip.
+
 ## Ton
 
 - Stimme: ElevenLabs Voice Isolator (`el_isolate.py`, kostet, lädt Ton hoch) nimmt den Raumhall. Danach die Kette `highpass=f=70,volume=15dB,acompressor=threshold=-20dB:ratio=3:attack=5:release=120:knee=4:makeup=1,volume=8.5dB,alimiter=limit=-1.5dB`. Der Isolator liefert über 16 kHz nichts.

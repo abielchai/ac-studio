@@ -51,7 +51,7 @@ Erfüllt, wenn: an Bildfolgen der schnellsten Fahrt keine Kopien sichtbar sind.
 
 ### SCH-09 Nie Stillstand, nie Sprung am Sprecher
 Gilt für: alle · seit 27.11.2026 · Abiel, Auftraggeber („harte Zooms wirken KI-isch“)
-Regel: Am Sprecher wird immer gefahren, mit leichter Drift, auch im Split. Zwei Einstellungen desselben Sprechers nie hart aneinander. Hart geschnitten wird nur beim Wechsel der Bildform. Harter Sprung bei YouTube nur im Hook.
+Regel: Am Sprecher wird immer gefahren, mit leichter Drift, auch im Split (nicht in Shorts: SF-09). Zwei Einstellungen desselben Sprechers nie hart aneinander. Hart geschnitten wird nur beim Wechsel der Bildform. Harter Sprung bei YouTube nur im Hook.
 Warum: Zoom-Sprünge erkennt Auftraggeber sofort als Claude.
 Erfüllt, wenn: an jeder Naht Größe und Lage gleich sind (Bildunterschied gemessen, `technik.md` Prüfen).
 

@@ -21,32 +21,33 @@ YouTube-Video, weil kaum Zeit für eigene Drehs bleibt. Selten gibt es eine eige
 Durchgespieltes Beispiel: die Reels aus YouTube 01. Projekt `03. YouTube/01 - 26 Agenturen geholfen` (NOTIZEN.md, Abschnitte
 „25.11. spät“ und „30.11.“), Ergebnisse in `~/Agentur Consulting/YouTube/01 - Reels` und `01 - Shorts`.
 
-## Ablauf A: Reel aus einem Longform-Video
+## Ablauf A: Reels aus einem YouTube-Video (Standard SF-12)
 
-1. **Stellen finden.** Transkript des Longform-Videos mit Wortzeiten nehmen (bei YouTube 01: `plan.json`, Feld `worte`, Videozeit).
-   Stellen suchen mit Blick auf die Zielgruppe („Agenturinhaber bei 15–20k Monatsumsatz“): ein Gedanke, der ohne Rest des Videos
-   verständlich ist, mit Tiefe, mit einem Satz, der als Hook taugt. Abiel 8 bis 10 Vorschläge geben: Titel, Zeit von–bis,
-   Hook-Satz, warum. Dazu eine Ersatzbank. **Er wählt**; nichts bauen, was er nicht gewählt hat.
-2. **Fassungen festlegen.** Welche Fassungen je Idee gebaut werden, steht im Stilbuch. Die Bauarten mit allen Werten stehen in
-   `formate.md` neben dieser Datei.
-3. **Rohmaterial aus Resolve holen** (`reels_render.py`): die gewählten Bereiche mit etwas Fleisch als 4K-ProRes mit Ton.
-   - Das Projekt des Longform-Videos muss in Resolve offen sein. **Projekt nur wechseln, wenn Abiel Ja sagt** (er hat oft andere
-     Projekte mit Render-Aufträgen offen); danach sein Projekt wieder laden.
-   - `pruefen` zeigt Offline-Clips, `verbinden` hängt Windows-Pfade (`D:\…`) auf die SSD um.
-   - Gerendert wird aus einer **Timeline-Kopie ohne Grafikspuren** (`SetTrackEnable` wirkt im Render nicht). Die Kopie anlegen,
-     die Timeline, an der Abiel arbeitet, nie anfassen.
-   - Vorher prüfen, ob alle LUTs aus Abiels Grade auf dem Rechner liegen (Stolperfallen).
-4. **Gesichtsspur** je Rohdatei: `gesicht_mac.sh roh_<name>.mov gesicht_<name>.json` (Vision-Framework, jedes 3. Bild).
-5. **Schnittliste** in `reels_bau.py` (`V`): je Reel Stücke `(Rohdatei, erstes Wort ab, letztes Wort ab, Zoom)` in Videosekunden.
-   Hook-Satz nach vorn, Wiederholungen und Nebensätze raus. Grenzen setzt das Skript an Wortgrenzen (nie in ein Nachbarwort).
-   Schreibweisen im Untertitel (Zahlen als Ziffern, Verhörer) in `ERSATZ`.
-6. **B-Rolls**: Die B-Rolls der Longform-Timeline kommen mit (Spur 2, aus `timeline_v9.json`). Braucht ein Reel eine neue oder andere
-   B-Roll: **Skill `b-roll`** benutzen, nicht selbst suchen. B-Rolls ungegradet lassen, wenn Abiel sie noch graden will.
-7. **Bauen**: `python reels_bau.py <name>` schreibt Ton (Stimme vom Schnitt + Musikbett), Untertitel, Bild in einem Lauf.
-8. **Prüfen** (Liste unten), dann **exportieren**: MP4 1080x1920, Name `Reel N - Titel.mp4`, Ablage nach `stilbuch/ordner.md`
-   (YouTube 01: Zwischendateien in `~/Agentur Consulting/YouTube/01 - Reels/arbeit`, Ergebnis eine Ebene darüber).
-9. **Abnahme**: nach dem Export Skill `abnahme` (zeigt das Video auf der Abnahme-Seite). Korrekturen und Feedback zu einem Reel gehen
-   über den Skill `feedback`; er trägt Regeln ohne Rückfrage ins Stilbuch ein und gibt die Aufgaben zurück.
+„Mach aus diesem YouTube-Video fünf Reels“ heißt: genau die Split-Bauart der abgenommenen YT02-Shorts v8 (Werte: `formate.md`,
+„Standard seit 03.12. nachts“), ohne Rückfrage zur Bauart. Muster zum Ansehen: `~/Agentur Consulting/YouTube/02 - Shorts/Fertig Split`.
+
+1. **Stellen finden.** Transkript mit Wortzeiten (faster-whisper medium über die Stimme des Longforms, oder `plan.json`). Stellen für
+   die Zielgruppe (SF-05): ein Gedanke, ohne Rest verständlich, Hook-Satz. Abiel Vorschläge geben (Titel, von–bis, Hook, warum),
+   **er wählt** (SF-04). Hook-Titel je Reel gleich mitvorschlagen (SF-11), keine erfundenen Zahlen.
+2. **Schnittliste** je Reel: Stücke `(Quelle, erstes Wort ab, letztes Wort ab[, fester Start])` in Videosekunden, Hook-Satz vorn,
+   Nebensätze raus (Muster `V` in `split/shorts02_bau.py`). Verhörer in die Korrekturliste `FIX` (`split/shorts_split_bau.py`).
+3. **Aus Resolve holen, direkt aus der Timeline des YouTube-Videos** (statt nachbauen). Projekt nur mit Abiels Ja wechseln;
+   seine Timeline nie anfassen, immer Kopien:
+   - **Sprecher:** Timeline-Kopie **ohne Grafikspuren** (aber mit B-Roll-Spur, wenn dort B-Rolls liegen), Bereiche der Stücke mit 1 s Rand,
+     4K ProRes 422 HQ (`reels_render.py` als Muster). Abiels Grade ist damit drin. Vorher LUT-Pfade prüfen (Stolperfallen).
+   - **Grafik-Alpha:** Kopie nur mit den Grafikspuren, ProRes 4444 mit Alpha, ganze Länge oder dieselben Bereiche.
+   - **Export mit Grafik:** der fertige Export des Videos (oder Render der Original-Timeline).
+   Sind Rohdateien da, aber keine Timeline: wie YT02 (Ton-Abgleich `roh_abgleich.py`, Grade-Timeline für Abiel, Render).
+4. **Gesichtsspur** der Sprecher-Quelle: `gesicht_mac.sh <Sprecher.mov> gesicht_<name>.json`.
+5. **Endkarten-Stimme** einmal je Satz erzeugen: ElevenLabs, Stimme „Sprecher (Agentur Consulting)“ (Schlüssel und Stimme: Memory
+   „ElevenLabs“), Stille schneiden, auf den Pegel der Stimme bringen → `arbeit/cta_stimme2.wav`. Steht schon eine da: wiederverwenden.
+6. **Bauen:** Skripte aus `werkzeug/shortform/split/` in die `Arbeitsdateien` kopieren, Pfade/Quellen oben anpassen (bei Timeline-
+   Quellen: `lese_roh`/`gesicht` aus `shorts_split_bau.py` statt der Rohmaterial-Variante in `shorts_split2_bau.py`).
+   Erst `--bild t1,t2,…` (Hook, Split, Vollbild, Wechsel, Halten), Standbilder ansehen, dann ganz rechnen.
+7. **Prüfen** (Liste unten), Ausgabe `<Titel> Split vN.mp4`, fertige in einen Ordner „Fertig“.
+8. **Abnahme**: Skill `abnahme`; Videos auf Wunsch auch per Datei in den Chat. Feedback über Skill `feedback`.
+
+Das Intro-Short (Hook + Vorstellung des Videos als Trailer) bleibt 16:9 mit Titel und CTA (`split/shorts169_bau.py intro`).
 
 ## Ablauf B: Reel mit eigener A-Roll
 
@@ -78,6 +79,10 @@ oben im Skript anpassen. Kein Skript enthält Schlüssel.
 
 | Skript | Wofür | fest eingebaut |
 |---|---|---|
+| `split/shorts_split2_bau.py` | **Standard (SF-12)**: Split/Vollbild, oberes Feld aus Grafik-Alpha mit Halten, Hook, Untertitel, Endkarte mit Stimme, Ton; Sprecher aus Rohmaterial-Render | Pfade YT02 (`roh_gegradet_4k.mov`, `roh_teile.json`), `cta_stimme2.wav` |
+| `split/shorts_split_bau.py` | Grundlage dazu (Maße, Modus, Gesicht, Untertitel, Karte); Sprecher aus der Timeline-Kopie ohne Grafik (`roh_<name>.mov` + LUT) | Pfade YT01/YT02, `FIX`-Liste |
+| `split/shorts02_bau.py`, `split/shorts169_bau.py` | Schnittliste `V`, Wortgrenzen, Fonts/Titel; 16:9-Bauart fürs Intro-Short | Pfade YT01, Transkript, Titel |
+| `split/roh_abgleich.py` | Stellen des Longforms im ungeschnittenen Rohmaterial über den Ton finden (nur ohne Timeline nötig) | Pfade YT01/YT02 |
 | `reels_render.py` | Bereiche aus Resolve als 4K-ProRes holen (`pruefen`, `verbinden`, `render`); Mac | Projekt `AC_YT01…`, Timeline-Name, `STELLEN`, Ziel `~/Agentur Consulting/YouTube/01 - Reels/arbeit` |
 | `reels_bau.py` | Reel bauen: Schnitt, Ausschnitt folgt Sprecher, Zoom, Untertitel, Ton, MP4; Mac (Stand 30.11.) | SSD-Pfad YouTube 01, `stimme.wav`, Musikbett, Fonts, `plan.json`, Ziel `~/Agentur Consulting/YouTube/01 - Reels` |
 | `gesicht_mac.sh`, `gesicht_mac.swift` | Gesichtsspur mit dem Vision-Framework (ersetzt `gesicht.py`, OpenCV 5 hat keine Haar-Kaskade) | übersetztes Programm landet in `~/Agentur Consulting/YouTube/01 - Reels/arbeit/gesicht_mac` |

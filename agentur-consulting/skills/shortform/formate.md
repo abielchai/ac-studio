@@ -26,13 +26,70 @@ in 74 px, schrumpft bis die Zeile höchstens 900 px breit ist. Ein Block hat hö
 ein Satzzeichen oder ein Stückwechsel beginnt einen neuen Block. Grundlinie y 1118, sobald im Block eine B-Roll im Bild ist y 1500
 (sonst liegt die Zeile auf Gesichtern). Weicher Schatten: Schrift schwarz, 9 px weichgezeichnet, doppelt aufgelegt; kein Balken.
 
+## Standard seit 03.12. nachts: Split-Bauart (SF-06, SF-07, SF-10, SF-11, SF-12)
+
+Die Bauart für jedes Reel aus einem YouTube-Video. Abgenommenes Muster: YouTube 01, `~/Agentur Consulting/YouTube/02 - Shorts/Fertig Split`
+(Split v8). Werkzeug: `werkzeug/shortform/split/` (siehe SKILL.md, Werkzeug).
+
+**Quellen (drei, alle in Videosekunden des Longforms):**
+- Sprecher: 4K ohne Grafikspuren, mit Abiels Grade. Künftig eine Timeline-Kopie ohne Grafikspuren aus Resolve (SF-12). Bei YT02 war das
+  ungeschnittene Kamera-Material über den Ton gesucht (`roh_teile.json`) und eine eigene Render-Timeline mit Abiels Grade.
+- Grafik-Alpha: die Grafikspur allein als ProRes 4444 mit Alpha (YT01: `Export/Resolve/Grafik v7 (Alpha).mov`).
+- Export mit Grafik (YT01: `Export/Export_03.mov`) für die Farben im oberen Feld.
+
+**Wann Split.** Alpha > 235 (deckende Schrift/Bilder) im linken Bilddrittel, nichts rechts vom Kopf (Schrift links und rechts vom Kopf
+= „Schrift am Sprecher“, bleibt Vollbild). Lücken < 2,0 s bleiben Split, Grafiken < 1,5 s nicht. 0–2,8 s immer Split mit Hook-Titel.
+
+**Maße (1080x1920):**
+- Oberes Feld 0–880 (`NAHT`), Grafik ab y 110 (`OBEN`), Naht 48 px weich.
+- Sprecher im Split: Gesicht 250 px breit, Mitte bei y 1200.
+- Sprecher im Vollbild: Gesicht 400 px breit (mindestens volle Bildhöhe), Mitte bei 41 % der Höhe.
+- Größe und Höhe fest je Einstellung, waagrecht Median 0,9 s, dann Gauß 0,5 s (nie Bild für Bild).
+
+**Oberes Feld.** Export · α + Grund (7,7,9) · (1 − α), so erscheint dort nie Sprecher oder der Raum. Je Grafik eine eigene Box
+(deckende Pixel + 36 px Rand), Skalierung bis 1,7×, Box mittig im Feld. Wechsel der Box nur, wo das Feld kurz leer ist.
+Halten: je Grafik das letzte ruhig stehende Bild mit ≥ 90 % der deckenden Pixel. Danach gehalten bis zur nächsten Grafik
+(10 Bilder Überblendung) oder bis zum Wechsel ins Vollbild. Grafik-Stücke unter 15 Bildern = vorige gehalten.
+
+**Wechsel Split ↔ Vollbild.** 20 Bilder S-Kurve (kubisch), 8 Zwischenlagen gemittelt (Bewegungsunschärfe); das Feld rutscht von oben.
+
+**Hook (SF-11).** Titel aus des Sprechers Gedanken, SF Pro Semibold + Schlüsselwort New York kursiv, 1,25 × (78/96 px). Mitte des oberen Felds,
+mit Blur in 0,5 s ein, 0,4 s aus bis 2,8 s. Danach blendet die erste Grafik in 10 Bildern ein.
+
+**Untertitel.**
+- Einzeilig, SF Pro Semibold 54 px, Zeile grau (150), gesprochenes Wort hell (245), höchstens 72 % Breite.
+- Lage: im Split auf der Naht (y 880), im Vollbild bei y 1330, im Wechsel mitlaufend.
+- Zeilen: Satzteile (Satzzeichen, Pausen > 0,6 s, Stücknähte) gleichmäßig bis ~28 Zeichen (DP). Nie auf Artikel/Präposition/Konjunktion
+  enden, Wortpaare zusammen („Cold Mail“). Einzelwort mit Komma hängt am nächsten Satzteil.
+- Text aus dem Transkript mit Korrekturliste (`FIX`).
+
+**Endkarte (SF-10).** Letztes Bild weich und auf 22 % dunkel. „Kommentiere ‚Link‘“ (1,2×) und klein „und du bekommst das ganze Video“,
+Text sofort da. des Sprechers ElevenLabs-Stimme „Kommentier ‚Link‘ – und du bekommst das ganze Video.“ setzt 0,1 s nach Kartenbeginn ein
+(„Link“ bei 0,66 s), Pegel wie seine Stimme davor. Karte = Stimme + 1,1 s (mind. 3 s), am Ende 9 Bilder in Schwarz.
+
+**Ton.** Stimme des Longforms an den Wortgrenzen (12/20 ms Blenden), Musikbett −2 dB bis zum Kartenende (1,2 s aus), Stimme der Karte,
+`loudnorm=I=-14:TP=-1.5:LRA=11`. Nähte im Bild 6 Bilder Blende (SF-08).
+
+**Ausnahme Intro-Short** (Hook + Vorstellung als Trailer fürs ganze Video): bleibt in der 16:9-Bauart unten.
+
+## 16:9 mit Grafik, Titel und CTA (03.12. abends; nur noch für das Intro-Short)
+
+
+Werkzeug `03. YouTube/02 …/Arbeitsdateien/shorts169_bau.py` (nutzt Schnitt und Ton aus `shorts02_bau.py`).
+
+- **Quelle:** der fertige Export des Longforms mit Grafik (YouTube 01: `Export/Export_03.mov`, 1920x1080, Zeiten = Videosekunden). Kein LUT nötig.
+- **Vordergrund** 1080x608 bei y 656, ganzes Bild, kein Zoom, kein Push, nichts verschoben (SF-09).
+- **Hintergrund:** dasselbe Bild 1,6× größer als „Höhe füllt 1920“, um die Bildmitte, `sigma 140`, Helligkeit 0,5.
+- **Text (SF-10):** Titel oben, Block unten bündig ~60 px über dem Video; CTA unten ~60 px unter dem Video, über der verdeckten Zone. SF Pro (`/System/Library/Fonts/SFNS.ttf`, Achse wght), Schlüsselwort New York kursiv (`NewYorkItalic.ttf`). Breiten mit PIL messen.
+- Nähte (SF-08): Bildblende 6 Bilder, Ton hart an der Wortgrenze. Stimme + Musikbett −2 dB, −14 LUFS.
+
 ## Reel minimal (Stand 30.11., `reels_bau.py`)
 
 Eine Fassung je Stelle, hochladebereit: Hook vorn, gestrafft, Ausschnitt folgt Sprecher, Zoom und Push wie oben, Captions wie oben,
 keine Karten, keine Titelzeile, Stimme + Musikbett. Sieben Reels aus YouTube 01 sind so gebaut (29 bis 49 s).
 Aufruf: `python reels_bau.py [name …]` (ohne Namen alle, deren Rohdatei da ist). Schreibt `arbeit/<name>.json` mit Stücken und Captions.
 
-## Die drei Fassungen je Idee (Stand 25.11., `shorts_bau.py`, `shorts_v1.py`)
+## Die drei Fassungen je Idee (Stand 25.11., ersetzt durch SF-06 am 03.12., nur noch Nachschlag: `shorts_bau.py`, `shorts_v1.py`)
 
 ### Fassung 1: geschnitten, Worte hinter dem Kopf
 
