@@ -1,0 +1,73 @@
+# Arbeitsweise (ARB)
+
+### ARB-01 Resolve nur über die Skript-Schnittstelle
+Gilt für: alle · seit 26.11.2026 · Abiel
+Regel: DaVinci Resolve nie über die Oberfläche fernsteuern. Hängt Resolve an einem Hinweisfenster, Abiel sagen, was darin steht, statt es wegzuklicken. Arbeitet Abiel gerade in Resolve, nichts ausführen, das Seite oder Timeline umschaltet (Standbilder, Export), ohne ihn zu fragen.
+Warum: Er arbeitet parallel darin; ein Umschalten zerstört seinen Arbeitsfluss.
+Erfüllt, wenn: kein Klick auf Resolve-Fenster, keine Seitenwechsel während seiner Arbeit.
+
+### ARB-02 Bearbeitete Timelines nie neu bauen
+Gilt für: alle · seit 28.11.2026 · Abiel
+Regel: Hat Abiel in einer Timeline gearbeitet (Grade, Stabilisierung, Crops, Lage), wird sie nie neu gebaut. Nur die genannten Stellen an Ort und Stelle ändern, nur an eigenen Grafik-Clips. Ab dann die Timeline sperren (Sperr-Datei bzw. `sperre`-Befehl des Bau-Skripts). Davor bekommt jede Feedback-Runde eine neue Timeline mit neuem Namen (v2, v3 …), die alte bleibt liegen.
+Warum: Jeder Neubau überschreibt seine Handarbeit; die Schnittstelle kann nichts rückgängig machen.
+Erfüllt, wenn: nach seinem ersten Eingriff kein Bau-Lauf mehr auf diese Timeline.
+
+### ARB-03 Gegradete Clips nie löschen
+Gilt für: alle · seit 28.11.2026 · Abiel („bei den B-Rolls selber nichts mehr abändern“)
+Regel: Ein ersetzter Clip wird nicht gelöscht, sondern ausgeschaltet auf die Spur „abgelegt (aus)“ gelegt. Grafik-Clips per ReplaceClip tauschen. Liegen an einer genannten Stelle mehrere Clips, erst aus der Timeline ablesen und benennen, welcher gemeint ist.
+Warum: Am 28.11. nahm ein gelöschter B-Roll Abiels Grade und Lage mit.
+Erfüllt, wenn: die Zahl der Clips mit Grade vor und nach der Änderung gleich ist.
+
+### ARB-04 B-Rolls gradet und stabilisiert Abiel
+Gilt für: alle · seit 01.12.2026 · Abiel
+Regel: B-Rolls ungegradet und ohne Stabilisierung einsetzen und das sagen. Kein Grade vom Master kopieren, kein Export mit neuen B-Rolls, bevor er gegradet hat, außer er beauftragt es ausdrücklich (dann CopyGrades von seinem Master).
+Warum: Er will Farbe und Bildauswahl in der Hand behalten.
+Erfüllt, wenn: neue B-Rolls ohne Node-Änderung in der Timeline liegen und die Meldung „ungegradet“ dabei ist.
+
+### ARB-05 Erst Standbild, dann rendern
+Gilt für: alle · seit 18.11.2026 · Abiel
+Regel: Farbe, Grafik, neue Einblendungen erst als Standbild oder Kontaktbogen zeigen; lange Renders erst danach. Gerendert und exportiert wird, wenn Abiel es sagt oder der Ablauf der Videoart es vorsieht (Probe-Export für die Abnahme). Neue Render-Fassung immer unter neuem Dateinamen.
+Warum: Renders kosten Zeit; Resolve zeigt bei gleichem Namen die alte Fassung.
+Erfüllt, wenn: vor jedem langen Render ein freigegebenes Standbild existiert.
+
+### ARB-06 Bei einer Liste mit mehreren Punkten erst der Plan
+Gilt für: alle · seit 30.11.2026 · Abiel
+Regel: Kommt Feedback mit mehreren Punkten, kurz den Plan nennen, ein Video (oder eine Stelle) als Muster umbauen und zeigen, dann den Rest. Nennt Abiel eine Frist für Rückfragen, danach selbstständig bis zum Ende durcharbeiten.
+Warum: Fehlgedeutetes Feedback kostet sonst neun Videos statt eines.
+Erfüllt, wenn: das erste umgebaute Video gezeigt wurde, bevor die übrigen angefasst werden.
+
+### ARB-07 Geschmacksfragen als Varianten
+Gilt für: alle · seit 20.11.2026 · Abiel
+Regel: Was nicht entschieden ist, als Test mit zwei bis drei Varianten zeigen, nicht direkt ins Video bauen. In Resolve auf eigenen, ausgeschalteten Spuren mit Marker.
+Warum: Abiel entscheidet den Geschmack.
+Erfüllt, wenn: jede offene Gestaltungsfrage als Varianten vorliegt.
+
+### ARB-08 Abiel ist der Regisseur
+Gilt für: alle · seit 24.11.2026 · Auftraggeber, Abiel
+Regel: Maßstab ist „objektiv gut im Vergleich zur Welt“, nicht der Aufwand; nichts als fertig zeigen, an dem Abiel selbst noch Fehler sieht. Abiel muss jede Sekunde begründen können: Liste „was wann warum“ mitliefern. Abiel wählt B-Rolls, Grade und Geschmack; Claude schlägt vor, baut, prüft. Einzelne Stücke zeigen (ein Video, ein Intro), nicht ganze Batches auf einmal (Auftraggeber 01.12.).
+Warum: Auftraggeber: Abiel muss Regisseur sein.
+Erfüllt, wenn: jede Geschmacksentscheidung von Abiel stammt oder als Vorschlag markiert ist.
+
+### ARB-09 Nichts Unfertiges schicken
+Gilt für: alle · seit 28.11.2026 · Auftraggeber
+Regel: Zwischenstände als Standbild zeigen, nicht als Export an den Auftraggeber. An Auftraggeber geht nur, was Abiel abgenommen hat.
+Warum: Halbfertiges prägt das Urteil.
+Erfüllt, wenn: nur abgenommene Videos an Auftraggeber gehen.
+
+### ARB-10 Dateien und Schlüssel
+Gilt für: alle · seit 19.11.2026 · Abiel
+Regel: Dateien von Abiel nie ohne sein Ja löschen. Schlüssel liegen in `~/.config/agentur-consulting/keys.env`, Werte nie ausgeben. Bezahlte Dienste (ElevenLabs, Higgsfield) nur mit Auftrag und vorher Guthaben prüfen. Keine privaten Projekte oder Schlüssel auf dem Firmengerät.
+Warum: Firmengerät, Firmenkosten.
+Erfüllt, wenn: kein Schlüsselwert im Chat oder Repo steht.
+
+### ARB-11 NOTIZEN.md ist das Arbeitslog
+Gilt für: alle · seit 19.11.2026 · Abiel
+Regel: Jedes Projekt hat `Arbeitsdateien/NOTIZEN.md`. Zuerst lesen, laufend ergänzen: Entscheidungen, Messwerte, Stand, offene Fragen. Eine neue Session muss damit weitermachen können. Projektstand gehört dorthin, nicht ins Stilbuch.
+Warum: Sessions enden, das Projekt nicht.
+Erfüllt, wenn: am Ende jeder Arbeit der Stand in NOTIZEN.md steht.
+
+### ARB-12 Platten
+Gilt für: alle · seit 27.11.2026
+Regel: Fehlt eine SSD oder meldet sich ab (X10 PRO, My Passport), alles anhalten und Abiel sagen; keine Ersatzpfade raten, kein Passwort eingeben (Abiel entsperrt selbst).
+Warum: Halbe Läufe auf fehlenden Platten hinterlassen kaputte Timelines („Media offline“).
+Erfüllt, wenn: kein Lauf ohne beide Platten gestartet wird, der sie braucht.

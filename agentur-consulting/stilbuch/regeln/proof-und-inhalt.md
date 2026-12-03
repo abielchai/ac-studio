@@ -1,0 +1,77 @@
+# Proof und Inhalt (PRF)
+
+### PRF-01 Proof zeigen, wo immer es geht
+Gilt für: alle · seit 22.11.2026 · Abiel („Proof ist in dieser Branche sehr, sehr wichtig“); Auftraggeber 26.11., 28.11.
+Regel: Wo es um Kunden, Ergebnisse, Kampagnen, Termine geht, kommt ein echter Beleg: Case Studies, Kalender, Postfach, Terminbuchung, Mini-VSL, Freebie, Kunden-Wins aus Google Chat. Proof schlägt Animation.
+Warum: Glaubwürdiger Proof ist der Vorteil der Agentur gegenüber Konkurrenz mit Standard-Grafik.
+Erfüllt, wenn: jede Ergebnis-Aussage einen sichtbaren Beleg hat oder es nachweislich keinen gibt.
+
+### PRF-02 Das Bild belegt genau den gesprochenen Satz
+Gilt für: alle · seit 28.11.2026 · Auftraggeber („random“), Abiel 29.11., 30.11., 01.12., 02.12.
+Regel: Jede Einblendung vor dem Bau neben ihren Satz legen. Zuordnung (bewährt):
+
+| Er sagt … | Zeigen |
+|---|---|
+| „x Agenturen auf eine Million“, Umsatz einer Kunden-Agentur | Kundenseite, Kundenporträts, Case mit echter Zahl von der Website |
+| „Cold-Mail-System“, „System“ | Diagramm „Vom Signal bis zum Termin.“ aus des Sprechers Webinar im Whiteboard |
+| „positive Replies“, „Inbound-Anfragen“, „warme Leads“ | echtes Postfach (Unibox), wirklich positive Antwort, Namen unkenntlich |
+| „Termine“, „Kalender“ | echte Kalenderwochen, Terminbuchung |
+| „Call buchen“, „meldet sich bei dir“ | Terminbuchung bzw. Antwort, keine Statistik-Kachel |
+| „Mini-VSL“, „Freebie“, „SEO-/GEO-Analyse“ | echte Aufnahme davon |
+| „Abmahnungen und Absagen“ | kein erfundener Beleg: Schrift am Sprecher oder Whiteboard |
+| „Angebot“, „Zielgruppe“, „Pitch“ | Whiteboard |
+| „Team“, „Cold Caller“, „Kunden“ (als Menschen) | B-Roll mit Menschen bei genau dieser Tätigkeit |
+| „Kommentiere Mail“ | CTA |
+
+Passt nichts genau, bleibt der Sprecher, eine B-Roll oder ein Whiteboard. „Neue Leads“ ist nicht „der Kunde meldet sich“.
+Warum: Drei Feedback-Runden hintereinander scheiterten an Bildern, die nicht zum Satz passten.
+Erfüllt, wenn: in der Plan-Liste neben jeder Einblendung ihr Satz steht und beide dasselbe sagen.
+
+### PRF-03 Sagen = zeigen
+Gilt für: alle · seit 01.12.2026 · Auftraggeber
+Regel: Sagt er neun, sieht man neun. Sagt er „diese Agentur“, sieht man diese Agentur. Alle Elemente einer Reihe gleich (nicht eine Karte ohne Foto). Widerspricht das gesprochene Wort dem Bild („GEO“ gesagt, „SEO“ im Bild), eine Stelle zeigen, die nicht widerspricht.
+Warum: Auftraggeber liest jeden Widerspruch als Schlamperei.
+Erfüllt, wenn: jede gesprochene Zahl und jeder Name im Bild genau so auftaucht.
+
+### PRF-04 Echt statt schön
+Gilt für: alle · seit 01.12.2026 · Auftraggeber („mit dieser Hässlichkeit von Screenshots zeigen, dass die real sind“), Abiel 02.12.
+Regel: Screenshots und Bildschirmaufnahmen ganz zeigen: mit Oberfläche, Fensterleiste, Rand, leeren Tagen. Nicht beschneiden, nicht umfärben, nicht nachbauen, kein eigenes Design darüber, Ecken höchstens leicht gerundet. Zeiger klein wie der macOS-Pfeil (~24 px im Bild). Ist ein Beleg in der Totalen zu klein zum Lesen, danach eine langsame Fahrt auf die Zeile, um die es geht.
+Ersetzt: „Nachbauten mit echten Pixeln, umgefärbt“ und „dunkle Oberflächen auf hell“ (27.11., archiv).
+Warum: Überarbeitete Belege wirken generiert und verlieren ihren Wert.
+Erfüllt, wenn: kein Beleg angeschnitten, umgefärbt oder nachgebaut ist.
+
+### PRF-05 Namen Dritter unkenntlich
+Gilt für: alle · seit 26.11.2026 · Auftraggeber
+Regel: Mails, Namen, Nummern von Leads und fremden Firmen vor dem Einbau unkenntlich machen, nur die betroffene Zeile (nicht alles weichzeichnen). In bewegten Aufnahmen Bild für Bild in der Originalauflösung, vor dem Verkleinern. Ergebnis in voller Auflösung und per Texterkennung prüfen. Sprecher bleibt scharf.
+Warum: Datenschutz; im Kontaktbogen wirkt Text unlesbar, der es nicht ist.
+Erfüllt, wenn: die Texterkennung auf vollen Bildern keinen fremden Namen findet.
+
+### PRF-06 Zahlen
+Gilt für: alle · seit 30.11.2026 · Abiel (ersetzt „keine Umsatzzahlen“ von Auftraggeber 25./26.11. für Kundenzahlen)
+Regel: Kundenumsätze von der Website dürfen ins Bild, genau wie dort geschrieben. Sonst keine Umsatz- oder Eurobeträge (z. B. Umsatzkarten auf der Mail-Landingpage, Umsätze fremder Firmen). Zahlen zu Terminen, Replies, Leads sind erlaubt. Weicht die gesprochene Zahl von der Website ab, nichts umrechnen: gesprochene Aussage groß, Website-Wert klein mit Quelle, und als offene Frage melden.
+Warum: Nichts erfinden, nichts auffüllen; fremde Umsätze gehören nicht in unsere Werbung.
+Erfüllt, wenn: jede Zahl im Bild eine Quelle hat.
+
+### PRF-07 Keine Textfolien aus der Kurs-Präsentation
+Gilt für: alle · seit 30.11.2026 · Abiel
+Regel: Keine Folien mit reinem Text aus dem Kurs („purer Text“, „random“, spoilert, was wir verkaufen). Erlaubt: echter Proof, der in der Präsentation liegt, und das Diagramm „Vom Signal bis zum Termin.“. Selbstgebaute Symbol-Grafiken als Beleg-Ersatz entfallen.
+Warum: Liest im Reel niemand und verrät das Produkt.
+Erfüllt, wenn: keine Präsentationsfolie mit Fließtext im Video steht.
+
+### PRF-08 Kunden-Material nur zum passenden Satz
+Gilt für: alle · seit 02.12.2026 · Auftraggeber
+Regel: Kunden-Material nur, wo von den Kunden die Rede ist, möglichst mit ihrem Ton. Geht es um Kunden, kommt echter Proof (Kundenstimmen, Case-Karten), keine beliebige B-Roll. Kunden-Wins aus Google Chat: Namen und Gesichter erst nach Klärung.
+Warum: Kunden-Material verliert sonst seine Beweiskraft.
+Erfüllt, wenn: jedes Kunden-Material an einem Satz über genau diesen Kunden hängt.
+
+### PRF-09 CTA: immer der Mail-Funnel
+Gilt für: Ad (Shortform, wenn ein CTA vorkommt) · seit 19.11.2026 · Auftraggeber
+Regel: Am Ende „Kommentiere ‚Mail‘“ mit der echten Landingpage `agentur-consulting.de/mail` (Kommentar-Handlung oder Seite im Split, kleiner Zeiger, „Mail“ groß). Bei zwei aufgenommenen Enden immer das erste (E-Mail-Akquise). Kein weißer Kasten, keine blaue Pille.
+Warum: Der Funnel der Ads ist die Mail-Akquise.
+Erfüllt, wenn: die letzten 8–10 s den Mail-CTA zeigen und keine Umsatzkarte der Landingpage im Bild ist.
+
+### PRF-10 Erst die Belege klären
+Gilt für: alle · seit 01.12.2026
+Regel: Vor dem Bau prüfen, ob die Website eine Aussage belegt (z. B. „neun Agenturen auf 1 Mio.“: nur vier belegt). Fehlt ein Beleg, Auftraggeber/Abiel als offene Frage nennen statt aufzufüllen.
+Warum: Nichts erfinden.
+Erfüllt, wenn: jede Kernaussage im Plan einen Beleg oder eine offene Frage hat.

@@ -1,0 +1,118 @@
+# YouTube / Longform (YT)
+
+Gilt zusätzlich zu allen allgemeinen Regeln. Durchgespieltes Beispiel: YouTube 01 (freigegeben 25.11.2026 nach drei Korrekturen).
+
+### YT-01 Ziel und Tempo
+Gilt für: YouTube · seit 19.11.2026 · Auftraggeber
+Regel: Videos, die sie selbst feiern, kein Podcast-Bild. Tempo „zwischen MrBeast und Tom Noske“. Erste 10–30 s kräftig schneiden (B-Roll, Text, Zoom, kurzer Beweis), danach in Wellen: dicht am Anfang jedes Punkts, dazwischen etwa ein Ereignis pro Minute. Keine 3 s stehende Grafik ohne Grund; nach einer Animation sofort 2–3 B-Rolls (Auftraggeber 24.11.).
+Warum: Bisherige Videos waren „ein Podcast, kein Video“.
+Erfüllt, wenn: im Hook alle paar Sekunden etwas passiert und danach keine Minute ohne Ereignis bleibt.
+
+### YT-02 Hybridmodell
+Gilt für: YouTube · seit 25.11.2026 · Auftraggeber
+Regel: Claude macht Rohschnitt, Füllwörter raus, B-Roll-Vorschläge und die Folien; Feinschliff und Farbe macht Abiel in Resolve. Rein von KI geschnittene Videos lehnt Auftraggeber ab. Erst die ersten fünf Minuten zeigen, dann den Rest.
+Warum: Qualität entsteht im Feinschliff.
+Erfüllt, wenn: die Timeline mit Originalclips an Abiel geht, nicht ein fertiger Render.
+
+### YT-03 Sneak Peek im Intro
+Gilt für: YouTube · seit 25.11.2026 · Auftraggeber
+Regel: Bei „in diesem Video zeige ich dir …“ 3–6 der stärksten Grafik-Stellen schnell hintereinander, kleiner (70–80 %) auf unscharfem Hintergrund, evtl. mit Glow: „voll mit Mehrwert“, aber nicht ablesbar, nicht zu schnell. Intro-B-Rolls: Sprecher fokussiert mit Menschen (Team, Kunden, S-Tier-Shots), nicht random.
+Warum: Der Anfang zeigt sofort, dass das Video Insights liefert.
+Erfüllt, wenn: das Intro eine erkennbare Vorschau enthält.
+
+### YT-04 Stiltabelle des Kanals
+Gilt für: YouTube · seit 20.11.2026 · Abiel (97 Varianten bewertet, Seite `~/Agentur Consulting/YouTube-Stil`, `bewertung.json`)
+Regel: **Fest** ist der Normalfall, **sparsam** heißt höchstens ein-, zweimal je Video mit Grund, **raus** wird nicht gebaut und nicht vorgeschlagen.
+
+| Bereich | Fest | Sparsam | Raus |
+|---|---|---|---|
+| Grundton der Grafik | dunkel; Sprecher füllt das Bild, Folie auf weichgezeichneter dunkler Fläche von links („Glas“) | dunkle feste Fläche mit Kante | hell wie die Website, gemischt |
+| Akzentfarbe | `#4d94ff` | fast einfarbig; Bernstein nur fürs Gegenbeispiel | Website-Blau unverändert |
+| Farbe des Bilds | neutral und klar (Abiel gradet) | – | kühl, warm, matt, hart, Teal |
+| Oberfläche | sauber, leichte Vignette | – | Kino-Balken, Schimmer, Filmkorn |
+| Schrift | Inter Tight 600, Betonung Newsreader kursiv | – | Funnel Display, Instrument Serif, Bricolage, Barlow Condensed, Manrope |
+| Betonung eines Worts | kursiv in Serif und blau | Marker, Unterstreichung | nur Farbe |
+| Untertitel | keine eingebrannten | einzelne Schlüsselwörter groß | durchgehende Zeile |
+| Text kommt ins Bild | Zeile für Zeile weich steigend; aus der Unschärfe (Kapitel); Wort für Wort (Schlüsselwörter) | hinter einer Kante hoch, Wisch von links | getippt, federnd |
+| Bewegung | ruhig und lang (~1,2 s) | knackig (0,4 s) | linear, federnd |
+| Zoom am Sprecher | langsame Fahrt, weicher Zoom aufs Stichwort | – | harter Sprung außerhalb des Hooks |
+| Übergang ins B-Roll | Kreuzblende; Zoom-Durchfahrt im Hook | Unschärfe-Blende an Kapiteln | harter Schnitt, Schieben, über Schwarz |
+| Sprecher und Folie | Glas von links; Folie im ganzen Bild | geteilt 50/50 | großer Text unten, 60/40, Sprecher im Fenster, Bauchbinde |
+| Folienstil | Linien und Schrift, Markierungen wie von Hand | – | Mono/Raster, Glas-Karten, ein Wort pro Bild |
+| Kapitelwechsel | Titel über weichgezeichnetem Sprecher; große Ziffer; Leiste mit allen Punkten | – | kleine Marke oben links |
+| Zahlen und Beweise | Zähler, maßstäbliche Balken, echtes Website-Fenster, Zahl groß über dem Sprecher | – | – |
+| B-Roll | ganzes Bild mit langsamer Fahrt; Karte über dem unscharfen Sprecher | ganzes Bild ohne Bewegung | neben dem Sprecher |
+| Musik | durchgehend leise, im Hook lauter; Bett „Fläche B“ | ruhiger Puls ohne Schlagzeug | keine Musik, nur im Hook, Kick-Puls, warme Fläche |
+| Geräusche | dezent bei Grafik; Akzent am Kapitelwechsel | – | jedes Bildereignis |
+
+Später geändert (gilt vor der Tabelle): Kleines oben raus (YT-10), Textanimation variieren (YT-11), Text nicht zu groß (YT-05), Musik je Kapitel (YT-13), Vignette nur, wenn sie nicht an einzelnen Ecken auffällt (Auftraggeber 24.11.).
+Warum: Abiels Bewertung, vom Auftraggeber bestätigt.
+Erfüllt, wenn: nichts aus „Raus“ im Video ist.
+
+### YT-05 Text nicht zu groß
+Gilt für: YouTube · seit 24.11.2026 · Auftraggeber
+Regel: Text nicht zu groß („95%“ war zu groß), nicht unten in der Ecke; für zwei Wörter nicht abdunkeln und den Sprecher verschieben; Zahlen statt „7-figure“-Wörter; Abdunkelung nicht bläulich. Grafik soll nach echtem Prozess aussehen, nichts Erfundenes (Prozess-Animationen der Website sind gut).
+Warum: Wirkte random und nach KI.
+Erfüllt, wenn: keine Abdunkelung nur für ein, zwei Wörter vorkommt.
+
+### YT-06 Farbe A-Roll
+Gilt für: YouTube · seit 25.11.2026 · Auftraggeber; Abiel 23.11.
+Regel: Kein Rauschen, keine Blockbildung in dunklen Stellen: lieber Helligkeit runter und entrauschen als dunkles Bild hochziehen. Nicht zu grün, etwas Magenta. Look über Referenzbild (`technik.md`); Abiel gradet.
+Warum: Auftraggeber: „A-Roll rauscht“.
+Erfüllt, wenn: dunkle Stellen im Standbild ruhig sind.
+
+### YT-07 Filmkorn bleibt draußen
+Gilt für: YouTube · seit 20.11.2026
+Regel: Filmkorn (Abiel: 7 Punkte) bleibt draußen, bis der Auftraggeber es für YouTube erlaubt; er hat es bei den Ads verboten.
+Warum: Auftraggeber vor Abiel.
+Erfüllt, wenn: kein Korn im Bild.
+
+### YT-08 Thumbnail
+Gilt für: YouTube · seit 25.11.2026 · Auftraggeber
+Regel: 2–3 Standbilder von Sprecher vorschlagen: Blick in die Kamera mit Geste, andere Pose, Blick aufs MacBook. Aufbau der ersten 30 s und Vorschaubild sind noch nicht festgelegt: zwei bis drei Varianten zeigen.
+Warum: Noch offen.
+Erfüllt, wenn: Varianten gezeigt wurden.
+
+### YT-09 Pacing im Detail
+Gilt für: YouTube · seit 24.11.2026 · Auftraggeber; Abiel 20.11.
+Regel: Nach einer Animation sofort 2–3 B-Rolls („klick klick klick“), mehr gute B-Rolls haben als Stellen; Jump-Cuts verdecken, indem die B-Roll 2 Bilder länger läuft. Keine zu schnellen Wechsel: Lücken unter 4 s zwischen zwei Visuals nicht füllen, ein Visual steht mindestens 2,6 s. Klick-Geräusche an schnellen Jump-Cuts im Intro.
+Warum: Auftraggeber: Pacing zu träge; Abiel: Text weg und eine Sekunde später wieder da wirkt unruhig.
+Erfüllt, wenn: kein Visual unter 2,6 s und keine stehende Grafik über 3 s ohne Grund.
+
+### YT-10 Kleines oben raus
+Gilt für: YouTube · seit 23.11.2026 · Abiel
+Regel: Keine kleinen Zeilen oben: Kopfzeilen auf Folien, „Punkt X von 4“, „In diesem Video“, Überzeilen, Quellenzeilen über Proof-Karten.
+Ersetzt: Kopfzeile und Leiste mit allen Punkten aus YT-04.
+Warum: Kleinkram oben wirkt nach Vorlage.
+Erfüllt, wenn: über dem eigentlichen Inhalt keine kleine Zeile steht.
+
+### YT-11 Textanimation variieren
+Gilt für: YouTube · seit 23.11.2026 · Abiel; Auftraggeber 24.11. („von unten rein ist ok“, weniger und minimalistischer)
+Regel: Nicht alles „von unten einfaden“: Bewegung je Art verschieden, insgesamt wenig und schlicht, wie von einem menschlichen Top-Editor.
+Warum: Gleiche Animation überall wirkt nach KI.
+Erfüllt, wenn: Folien, Zahlen und Kapitel verschiedene Einblendungen haben.
+
+### YT-12 Proof sofort im Hook
+Gilt für: YouTube · seit 23.11.2026 · Abiel
+Regel: Kein Fakten-Hook („95 %“) als erstes Bild; Proof kommt sofort.
+Warum: Abgelehnt am 23.11.
+Erfüllt, wenn: in den ersten Sekunden ein echter Beleg zu sehen ist.
+
+### YT-13 Musik je Kapitel
+Gilt für: YouTube · seit 24.11.2026 · Auftraggeber („21 min ohne Wechsel nervt“)
+Regel: Je Kapitel ein eigenes Stück, leise unter der Stimme, im Hook lauter. Weniger, leisere und verschiedene Whooshes (TON-05).
+Ersetzt: durchgehend ein Bett „Fläche B“ (YT-04).
+Warum: Monotonie über 20 Minuten.
+Erfüllt, wenn: an jedem Kapitelwechsel die Musik wechselt.
+
+### YT-14 Grafik getrennt, nichts einbrennen
+Gilt für: YouTube · seit 24.11.2026 · Abiel
+Regel: Grafik und UI nicht ins Video einbrennen: in Resolve als eigene Spur, ein- und ausschaltbar; das Projekt soll wie ein normales DaVinci-Projekt aussehen. Keine Platzhalter (z. B. Endkarte), die Abiel nicht kennt.
+Warum: Abiel schneidet und gradet weiter darin.
+Erfüllt, wenn: die Grafik auf eigener Spur liegt.
+
+### YT-15 Umsätze bei YouTube offen
+Gilt für: YouTube · seit 25.11.2026 · Auftraggeber
+Regel: Keine Umsätze auf Kunden-Karten (Auftraggeber 25.11.). Für Ads gilt seit 30.11. PRF-06 (Kundenumsätze von der Website erlaubt); ob das auch für YouTube gilt, ist offen: bis zur Klärung keine Umsätze und die Frage melden. Bei fremden Kundenergebnissen nicht die eigene Case Study zeigen.
+Warum: des Auftraggebers Aussage zu YouTube ist nicht widerrufen.
+Erfüllt, wenn: keine Umsatzzahl auf Kunden-Karten steht.

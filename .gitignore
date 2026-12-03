@@ -1,0 +1,16 @@
+# Schlüssel und Zugänge nie ins Repo
+keys.env
+*.env
+.env*
+# Medien und Zwischenstände
+*.mp4
+*.mov
+*.mp3
+*.wav
+*.jpg
+*.png
+cache/
+__pycache__/
+*.pyc
+.DS_Store
+node_modules/

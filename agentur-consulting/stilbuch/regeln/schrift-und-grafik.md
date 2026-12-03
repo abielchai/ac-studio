@@ -1,0 +1,62 @@
+# Schrift und Grafik (GRA)
+
+### GRA-01 Schrift und Farben
+Gilt für: Ad, Shortform · seit 01.12.2026 · Auftraggeber („Inter mit Schatten ist CapCut-Level“), Abiel
+Regel: SF Pro (560–740), Schlüsselwörter New York kursiv fett, kräftig, größer. Kein Schlagschatten, kein Balken hinter Schrift, keine Outline; ein weicher dunkler Schein darf Ebenen trennen. Hell `#F5F5F7`, Fläche `#F2F2F4`, Tinte `#1D1D1F`, Akzent `#3D8BFF`; Farbe sonst nur aus dem Inhalt (Belege, Aufnahme). YouTube: `regeln/youtube.md`.
+Ersetzt: Website-Schriften und „Farben, die anlocken“ für Ads (archiv).
+Warum: Standard-Schrift mit Schatten erkennt jeder als Vorlage.
+Erfüllt, wenn: keine Schrift einen Schlagschatten hat.
+
+### GRA-02 Schrift nie hinter oder am Kopf
+Gilt für: alle · seit 01.12.2026 · Abiel
+Regel: Schlüsselwörter stehen ganz frei, nie vom Kopf verdeckt (auch nicht als Stilmittel), waagerecht (nie auf einer Kurve).
+Warum: Abiel liest Verdecktes als „abgeschnitten“.
+Erfüllt, wenn: in keinem Standbild ein Buchstabe vom Sprecher verdeckt ist.
+
+### GRA-03 Komposition statt Ecke
+Gilt für: alle · seit 02.12.2026 · Auftraggeber („viel zu weit oben … unprofessionell“)
+Regel: Schrift ist mit dem Bild als Block komponiert, mittig oder bewusst neben dem Sprecher. Kein kleiner linksbündiger Block oben in der Ecke. Maß aus dem abgenommenen A02-Intro: Oberkante ~236 px, Block mittig, Bild direkt darunter. Wichtiges mittig, nicht am Rand.
+Warum: Ecken-Text wirkt wie ein Platzhalter.
+Erfüllt, wenn: kein Textblock in einer Ecke steht.
+
+### GRA-04 Wenig Text, Ebenen dürfen überlappen
+Gilt für: alle · seit 02.12.2026 · Auftraggeber, Abiel
+Regel: Je Moment ein Gedanke, höchstens drei Zeilen. Ebenen dürfen überlappen (Tiefe durch Größe, Unschärfe, Schatten des Raums); große Lücken wirken leer. Größen: Schlüsselwörter ab ~110 px, Nebenwörter ab ~56 px, auf dem Whiteboard nichts unter ~44 px.
+Warum: „viel zu viel“, „wie KI“.
+Erfüllt, wenn: kein Moment mehr als drei Zeilen zeigt.
+
+### GRA-05 Betonung gezielt
+Gilt für: alle · seit 02.12.2026 · Abiel
+Regel: Verlauf in Wörtern (`#FFFFFF → #A9CEFF → #3D8BFF`) höchstens einmal je Video. Zusammengehörige Schlüsselwörter alle markieren („persönlich“ und „individualisiert“). Keine Personenfotos in Ziffern oder Wörtern. Große Wörter nur, wenn sie etwas anderes sagen als die Caption; nie dasselbe Wort direkt unter der Caption.
+Warum: „nicht so geil“, „sieht nicht gut aus“; doppelter Text stört.
+Erfüllt, wenn: der Verlauf nur einmal vorkommt.
+
+### GRA-06 Whiteboard: erklärt und sieht premium aus
+Gilt für: alle · seit 01.12.2026 · Abiel
+Regel: Für Konzepte, Abläufe, Schritte, Vorher/Nachher. Helle Seite, kein Sprecher. Elemente nah beieinander und mittig, schlichte Symbole, Linien, Morphs; wo es echte Bilder gibt, echte Bilder (keine programmiert wirkenden Platzhalter-Karten). Kamera fährt von Station zu Station, jede Station ~1 s ruhig. Ein Argument bleibt im Whiteboard, bis ein echter Beleg kommt; dann weich in den Split. Dauer 5–10 s.
+Warum: Der Zuschauer versteht besser, und es sieht premium aus.
+Erfüllt, wenn: jede Whiteboard-Station etwas erklärt, das gerade gesagt wird.
+
+### GRA-07 Schrift am Sprecher
+Gilt für: Ad, Shortform · seit 01.12.2026 · Abiel
+Regel: Für Pointen, Gegensätze, Ein-Wort-Fragen: Kamera nah, Wörter im Sprechtakt neben dem Kopf, mindestens 3 s. Höchstens zwei- bis dreimal je Video, jedes Mal anders komponiert (gestapelt, ein Wort groß, links-rechts-Gegensatz). Glas (Karte mit Brechung) höchstens einmal, nie Schrift ins Glas quetschen.
+Warum: Gleich gebaute Momente wirken wie eine Vorlage.
+Erfüllt, wenn: keine zwei Schrift-Momente gleich aufgebaut sind.
+
+### GRA-08 Achterbahn: erste Hälfte zeigt, zweite Hälfte ruhiger
+Gilt für: Ad, Shortform · seit 02.12.2026 · Auftraggeber („wir haben es verstanden, dass du animieren kannst“)
+Regel: Intro „fast übertreibend“, erste Hälfte voll animiert. Ab der Mitte (bei 60–90 s ab ~35–45 s): Wörter blenden einfach ein (keine Buchstaben-Animation, nicht jedes Wort einzeln), Aufzählungen ohne Fall- oder Stapel-Effekt, mehr Sprecher, B-Roll, echte Aufnahmen, weniger Fahrten.
+Warum: Dauer-Animation ermüdet und wirkt angeberisch.
+Erfüllt, wenn: die zweite Hälfte deutlich weniger animierte Momente hat als die erste.
+
+### GRA-09 Satzkarten
+Gilt für: alle · seit 26.11.2026 · Auftraggeber, Abiel 27.11.
+Regel: Selten. Eine einfarbige Fläche mit dem Satz groß (~13 % der Bildbreite), mittig in x und y, Schlüsselwort betont. Der Satz steht für sich: an einer Sinngrenze beginnen und enden, Gegensätze zusammenlassen. Während einer Karte keine Captions. Kleine Schrift auf grauer Fläche nie.
+Warum: Fetzen versteht ohne Ton niemand.
+Erfüllt, wenn: man die Karte ohne Ton versteht.
+
+### GRA-10 Masse zeigen wie Apple
+Gilt für: Ad · seit 27.11.2026 · Abiel
+Regel: Mitteilungen oder Antworten nicht zu dritt, sondern sehr viele im schnellen Takt nach oben gescrollt, mit einem leisen Ton je Mitteilung.
+Warum: Masse ist der Beweis.
+Erfüllt, wenn: eine solche Folge deutlich mehr als drei Elemente zeigt.

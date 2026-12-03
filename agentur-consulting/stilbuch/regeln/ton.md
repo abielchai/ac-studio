@@ -1,0 +1,31 @@
+# Ton (TON)
+
+### TON-01 Studio-Stimme, ohne Hall
+Gilt für: alle · seit 19.11.2026 · Auftraggeber; gewählt 30.11. von Abiel
+Regel: Die Stimme klingt wie im Studio: enthallt + Expander (Kette in `technik.md` Ton), Atmer heraus. Bei jeder neuen Stimme eine Hörprobe vorher/nachher geben, bevor sie in die Timeline kommt.
+Warum: Abiel hört Hall sofort; Claude hört gar nichts.
+Erfüllt, wenn: Abiel die Hörprobe bestätigt hat.
+
+### TON-02 Claude kann nicht hören
+Gilt für: alle · seit 18.11.2026
+Regel: Ton nur messen (LUFS, Spitze, Abstand Sprache/Pause) und das klar sagen. Bei Musik und Geräuschen früh Proben zum Anhören geben.
+Warum: Gemessen ist nicht gehört.
+Erfüllt, wenn: jede Aussage über Ton sagt, ob gemessen oder gehört.
+
+### TON-03 Lautheit
+Gilt für: alle · seit 18.11.2026
+Regel: Ziel −14 LUFS, Spitze unter −1 dBFS. Mix vorher nachbauen und messen.
+Warum: Plattform-Norm.
+Erfüllt, wenn: der Export −14 ± 1 LUFS misst.
+
+### TON-04 Musik
+Gilt für: Ad, Shortform · seit 19.11.2026 · Auftraggeber
+Regel: Minimaler elektronischer Puls im Produktfilm-Stil, leise unter der Stimme. Leichtes Klavier abgelehnt. YouTube: `regeln/youtube.md`.
+Warum: „passt nicht zum Inhalt“.
+Erfüllt, wenn: Abiel die Musik nach Hörprobe gewählt hat.
+
+### TON-05 Geräusche: leise, trocken, abwechselnd
+Gilt für: alle · seit 01.12.2026 · Abiel
+Regel: Nur vorhandene ElevenLabs-Geräusche, nie selbst synthetisieren; neu erzeugen nur auf Abiels Auftrag. Trocken und klar (nicht dumpf, nicht „wässrig“, kein „Messer-Swush“), sehr leise, eines je sichtbarem Ereignis (Klick beim Erscheinen, tonaler Morph beim Formwechsel, Luft bei Fahrten). Nie dieselbe Datei zweimal hintereinander, mindestens drei Whoosh-Sorten, leicht verstimmt. Nicht jede Kleinigkeit vertonen.
+Warum: Erste Fassungen waren „viel zu laut“, dann „unter Wasser“, dann monoton.
+Erfüllt, wenn: keine Geräuschdatei direkt zweimal hintereinander liegt.

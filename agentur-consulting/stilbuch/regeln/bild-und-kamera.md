@@ -1,0 +1,50 @@
+# Bild und Kamera (BLD)
+
+### BLD-01 Haut nicht anfassen
+Gilt für: alle · seit 19.11.2026 · Auftraggeber („fast perfekt“)
+Regel: Jede Farbänderung lässt die Haut messbar gleich. Der Sprecher wirkt nie gelb oder orange; cinematisch und professionell.
+Warum: Die Haut ist abgenommen.
+Erfüllt, wenn: die Haut in HSV vor und nach der Änderung gleich misst (`technik.md` Bildkette).
+
+### BLD-02 Weiß ist weiß
+Gilt für: alle · seit 19.11.2026 · Auftraggeber
+Regel: Tisch, Wand, Säule ohne Grün- oder Blaustich und nicht grau. Fenster bleiben blau.
+Warum: Der Raum soll clean wirken.
+Erfüllt, wenn: Tisch und Säule im Standbild neutral messen.
+
+### BLD-03 Sauberes Bild
+Gilt für: alle · seit 19.11.2026 · Auftraggeber; Auftraggeber 24.11. (A-Roll rauscht)
+Regel: Kein Rauschen und kein Flackern in dunklen Flächen, kein Filmkorn. Gerade Linien bleiben gerade (kein Fisheye). Nur den Raum hinter dem Sprecher abdunkeln, Laptop und Tisch hell lassen.
+Warum: Rauschen und Biegung wirken billig.
+Erfüllt, wenn: die Decke im Standbild ruhig ist und die Säule gerade steht.
+
+### BLD-04 Farbe macht Abiel
+Gilt für: alle · seit 23.11.2026 · Abiel
+Regel: Abiel gradet selbst in Resolve. Die LUT ist nur Startpunkt. Vorschläge zur Farbe als Standbild-Vergleich, nie still einbauen.
+Warum: Farbe ist seine Entscheidung.
+Erfüllt, wenn: keine Farbänderung ohne gezeigten Vergleich.
+
+### BLD-05 Augen auf dem oberen Drittel
+Gilt für: alle · seit 19.11.2026 · Auftraggeber
+Regel: Im Vollbild liegen die Augen auf dem oberen Drittel, in jeder Zoomstufe auf gleicher Höhe; nie den Kopf in die Bildmitte. Steht Schrift neben ihm, bleibt sein Gesicht im mittleren Drittel (nicht zu weit links).
+Warum: Ruhiger Bildaufbau.
+Erfüllt, wenn: die Augenlinie in allen Standbildern gleich hoch liegt.
+
+### BLD-06 Split: Beleg oben, Sprecher unten
+Gilt für: Ad, Shortform · seit 28.11.2026 · Auftraggeber (Vorbild-Ad); 30.11. „Blau im Split weg“; 01.12. „Kopf höher“
+Regel: Oben das ganze Fenster auf heller Fläche (nicht blau), unten der Sprecher. Kopf nicht anschneiden: ~90 px Luft über dem Haar, Augen bei etwa 69 % der Bildhöhe; unten verdeckt die Instagram-Leiste. Leerraum zusammenschieben. Ein Handy (z. B. Sprecher scrollt durch Termine) steht im Split immer oben, ganz im Rahmen, Sprecher unten.
+Ersetzt: Fenster hinter dem freigestellten Sprecher als Grundform (27.11.); Freistellung mit hellem Rand ist schlechter als ein Split (Auftraggeber 01.12.).
+Warum: Der Split zeigt Beleg und Mensch zugleich.
+Erfüllt, wenn: in jedem Split-Standbild Luft über dem Haar bleibt und das Fenster ganz im Bild ist.
+
+### BLD-07 Instagram-Sperrzonen
+Gilt für: Ad, Shortform · seit 27.11.2026
+Regel: Keine Schrift in den obersten ~250 px (Kopfleiste); unten verdeckt die Leiste mit Text und Knöpfen. Kamerafahrten so begrenzen, dass Schlüsselwörter darunter bleiben.
+Warum: Dort ist im Feed nichts zu lesen.
+Erfüllt, wenn: kein Schlüsselwort über y ≈ 250 steht.
+
+### BLD-08 Schwaches Material nie bildfüllend
+Gilt für: alle · seit 27.11.2026 · Abiel
+Regel: Handyvideos in 480p und ähnliches nicht bildfüllend „hinklatschen“: als kleineres Fenster im Split zeigen.
+Warum: Unschärfe im Vollbild wirkt wie ein Fehler.
+Erfüllt, wenn: kein Clip unter 1080 px Höhe bildfüllend steht.

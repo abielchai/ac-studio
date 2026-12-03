@@ -1,0 +1,74 @@
+# Schnitt und Bewegung (SCH)
+
+### SCH-01 Ruhig, für echte Menschen
+Gilt für: alle · seit 19.11.2026 · Auftraggeber
+Regel: Clean, minimalistisch, an Apple orientiert. Kein schneller Dopamin-Schnitt, kein KI-Look. Maßstab „Apple würde es selbst annehmen“ (Abiel 01.12.).
+Warum: Zielgruppe sind Agenturinhaber, nicht Scroller.
+Erfüllt, wenn: jede Bewegung einen Grund hat (siehe SCH-06).
+
+### SCH-02 Takt: alle 3–4 Sekunden etwas Neues
+Gilt für: Ad, Shortform · seit 28.11.2026 · Auftraggeber, Abiel
+Regel: Keine Stelle länger als ~4 s ohne Bildwechsel, außer einer bewussten Sprecher-Strecke. Ein Beleg steht mindestens 2 s. Im Intro anfangs höchstens ~1 s je Bild.
+Warum: Auftraggeber: „mehr zeigen“.
+Erfüllt, wenn: der Kontaktbogen alle 3–4 s ein neues Bild zeigt.
+
+### SCH-03 Formen wechseln, Machart bleibt
+Gilt für: Ad, Shortform · seit 01.12.2026 · Abiel, Auftraggeber
+Regel: Formen: Intro, Whiteboard, Split mit echtem Beleg, B-Roll, Sprecher nah mit Schrift im Raum, Sprecher pur, CTA. Nie zweimal dieselbe Form hintereinander, mindestens vier verschiedene je Video. Schrift, Farben, Kurve und Tempo bleiben gleich. Vor jedem Moment fragen: Was soll der Zuschauer hier verstehen, und welche Form zeigt genau das?
+Warum: Abwechslung in der Form, Ruhe in der Machart = „premium“ statt „Effekt-Sammlung“.
+Erfüllt, wenn: keine Form direkt zweimal hintereinander steht.
+
+### SCH-04 Sprecher nie nur kurz
+Gilt für: alle · seit 01.12.2026 · Abiel („bitte merken“)
+Regel: Sprecher pur nur als bewusste Ruhe ab 2–2,5 s, mit sehr langsamer Fahrt. Nie als Blitzer zwischen zwei anderen Formen; dann direkt von Form zu Form. Länger als ~6 s nur, wenn nichts Passendes existiert.
+Warum: Kurze Sprecher-Blitzer wirken schlecht geschnitten.
+Erfüllt, wenn: kein Sprecher-Stück unter 2 s in der Timeline liegt.
+
+### SCH-05 Direkt von Form zu Form
+Gilt für: alle · seit 01.12.2026 · Abiel
+Regel: Nach einem Grafik-Moment nicht erst zurück ins Normale zoomen. Die neue Form schiebt sich über die alte, die alte läuft darunter weiter (kein Standbild). Text → Split immer als Bewegung, nie als harter Schnitt („nicht wie ein fetter Cut“). Kein Zoom in eine Karte oder ein Video als Übergang. Keine Kreis-Blende. Ende eines Intros ohne Rauszoomen.
+Warum: Rückwege und eingefrorene Bilder wirken gebastelt.
+Erfüllt, wenn: an keinem Übergang ein Standbild oder Rauszoomen liegt.
+
+### SCH-06 Wenig, aber richtig animieren
+Gilt für: alle · seit 01.12.2026 · Auftraggeber („riecht nach KI“), Abiel
+Regel: Je Szene eine führende Bewegung. Beiwerk steht oder blendet kurz ein. Kein Federn, kein Puls, kein Hereinploppen, keine Deko ohne Aufgabe. Nach zwei bis drei animierten Momenten eine Pause (B-Roll, Sprecher ohne Grafik). Effekte wie der Mac-Bildschirm höchstens einmal je Video.
+Warum: Zu viel Animiertes wirkt wie generiert.
+Erfüllt, wenn: in keiner Szene zwei Dinge gleichzeitig um Aufmerksamkeit kämpfen.
+
+### SCH-07 Kamerafahrten mit überzeichneter S-Kurve
+Gilt für: alle · seit 02.12.2026 · Abiel, Auftraggeber
+Regel: Sehr langsam anfahren, kurz schnell, sehr lang auslaufen: `expo.inOut` bzw. bezier(0.85, 0, 0.15, 1). Lange Fahrten mindestens 1,2 s (36 Bilder); Whiteboard-Fahrten nicht zu schnell, Richtung und Abstand wechseln. Zoom logarithmisch. Einblendungen und Schrift: weich an, lang aus (`cubic-bezier(0.3, 0, 0, 1)`, ~1 s), Deckkraft kürzer.
+Ersetzt: Fahrten 0,75–1,15 s mit Smootherstep (archiv).
+Warum: „glatteis-smooth“, „ein bisschen dramatisch“.
+Erfüllt, wenn: jede Fahrt die Kurve nutzt und lange Fahrten ≥ 36 Bilder dauern.
+
+### SCH-08 Bewegungsunschärfe bei jeder langen oder starken Fahrt
+Gilt für: alle · seit 01.12.2026 · Abiel
+Regel: Wo die Kamera fährt, Bewegungsunschärfe (Technik: `technik.md` Kamera); im Stillstand alles scharf. Der Sprecher bleibt beim Sprechen nahezu scharf und wird bei Übergängen nicht weichgezeichnet. Dazu ein Luftgeräusch, lautester Punkt auf dem schnellsten Bild.
+Warum: Ohne Unschärfe sieht man einzelne Kopien; ein unscharfer Sprecher wirkt „random“.
+Erfüllt, wenn: an Bildfolgen der schnellsten Fahrt keine Kopien sichtbar sind.
+
+### SCH-09 Nie Stillstand, nie Sprung am Sprecher
+Gilt für: alle · seit 27.11.2026 · Abiel, Auftraggeber („harte Zooms wirken KI-isch“)
+Regel: Am Sprecher wird immer gefahren, mit leichter Drift, auch im Split. Zwei Einstellungen desselben Sprechers nie hart aneinander. Hart geschnitten wird nur beim Wechsel der Bildform. Harter Sprung bei YouTube nur im Hook.
+Warum: Zoom-Sprünge erkennt Auftraggeber sofort als Claude.
+Erfüllt, wenn: an jeder Naht Größe und Lage gleich sind (Bildunterschied gemessen, `technik.md` Prüfen).
+
+### SCH-10 Take-Schnitte unsichtbar
+Gilt für: alle · seit 22.11.2026 · Abiel
+Regel: Einen Schnitt, der nur 5–12 Bilder Atempause entfernt, lieber zurücknehmen. Übrige Take-Schnitte liegen unter einer B-Roll, die inhaltlich passt; die B-Roll beginnt etwas vor dem Schnitt und endet etwas danach (YouTube 0,4 s, Ads 2–4 Bilder vor dem Ton-Schnitt). Kein Schnitt kurz vor einer B-Roll.
+Warum: Ein Schnitt direkt vor der B-Roll wirkt hektisch.
+Erfüllt, wenn: 1,8 s vor bis 0,25 s nach jedem B-Roll-Einstieg und 0,25 s vor bis 0,8 s nach dem Ausstieg kein sichtbarer Schnitt liegt.
+
+### SCH-11 Atmer und Pausen
+Gilt für: alle · seit 18.11.2026 · Abiel
+Regel: Atmer heraus, Pausen ab 0,3 s zwischen zwei Wörtern auf ~0,15 s kürzen (Werte `technik.md` Ton). Gleich zu Beginn schneiden, nicht am Ende.
+Warum: Später verschieben sich alle Zeiten.
+Erfüllt, wenn: keine Pause über 0,3 s im Schnitt bleibt, außer bewusst gesetzt.
+
+### SCH-12 Lesbar stehen lassen
+Gilt für: alle · seit 01.12.2026 · Abiel („merk dir das bitte als Regel“)
+Regel: Was gezeigt wird, steht lange genug: Faustregel 0,5 s + 0,3 s je Wort, mindestens 1 s; jedes Schlüsselwort mindestens 30 Bilder voll scharf (messen). Eine Station unter 1 s ist zu kurz; lieber bis zum nächsten Bildwechsel halten.
+Warum: Der Zuschauer braucht Zeit zum Lesen und Nachdenken.
+Erfüllt, wenn: die Messung je Schlüsselwort ≥ 30 Bilder ergibt.

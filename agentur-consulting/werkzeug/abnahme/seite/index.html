@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abnahme · AC Studio</title>
+<link rel="icon" href="/abnahme/logo.svg">
+<script>if(/[?&]im=/.test(location.search))document.documentElement.classList.add("im")</script>
+<style>
+:root{
+  --bg:#000;--fl:#0e0e10;--fl2:#17171a;--fl3:#222226;--linie:rgba(255,255,255,.07);
+  --text:#f5f5f7;--grau:#8e8e93;--grau2:#55555a;--ak:#14A8FF;--akw:rgba(20,168,255,.14);
+  --r:22px;--kurve:cubic-bezier(.3,0,0,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--text);font:14px/1.45 -apple-system,"SF Pro Text",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;font-feature-settings:"tnum" 1}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+textarea,input{font:inherit;color:inherit}
+.zahl{font-variant-numeric:tabular-nums}
+
+/* Kopf */
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:14px;height:64px;padding:0 28px;
+  background:rgba(0,0,0,.72);backdrop-filter:blur(24px) saturate(1.4);-webkit-backdrop-filter:blur(24px) saturate(1.4)}
+.marke{display:flex;align-items:center;gap:11px;font-weight:600;font-size:16px;letter-spacing:-.01em}
+.marke img{height:22px}
+.marke a{color:var(--grau);font-weight:500;text-decoration:none;font-size:13px;margin-left:4px}
+.marke a:hover{color:var(--text)}
+.platz{flex:1}
+.segment{display:flex;background:var(--fl2);border-radius:999px;padding:3px}
+.segment button{padding:6px 14px;border-radius:999px;color:var(--grau);font-size:13px;font-weight:500;transition:.25s var(--kurve)}
+.segment button.an{background:var(--fl3);color:var(--text)}
+
+/* Übersicht */
+main{padding:12px 28px 60px;max-width:1500px;margin:0 auto}
+.gross{font-size:34px;font-weight:600;letter-spacing:-.025em;margin:18px 0 4px}
+.unter{color:var(--grau);margin-bottom:28px}
+.raster{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px;align-items:start}
+.karte{background:var(--fl);border-radius:var(--r);padding:8px 8px 14px;cursor:pointer;
+  transition:transform .4s var(--kurve),background .3s}
+.karte:hover{transform:translateY(-3px);background:var(--fl2)}
+.karte.quer{grid-column:span 2}
+.bild{position:relative;border-radius:16px;overflow:hidden;background:#111;aspect-ratio:9/16}
+.quer .bild{aspect-ratio:16/9}
+.bild img{width:100%;height:100%;object-fit:cover;display:block}
+.chip{position:absolute;left:10px;top:10px;display:flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;
+  font-size:11.5px;font-weight:600;background:rgba(0,0,0,.55);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.punkt{width:7px;height:7px;border-radius:50%;background:var(--ak)}
+.punkt.weiss{background:var(--text)}.punkt.aus{background:var(--grau2)}
+.punkt.puls{animation:puls 1.6s ease-in-out infinite}
+@keyframes puls{50%{opacity:.25}}
+.anzahl{position:absolute;right:10px;top:10px;min-width:24px;height:24px;padding:0 7px;border-radius:12px;display:grid;place-items:center;
+  font-size:12px;font-weight:600;background:var(--ak);color:#000}
+.dauer{position:absolute;right:10px;bottom:10px;font-size:11.5px;font-weight:600;padding:3px 8px;border-radius:8px;background:rgba(0,0,0,.55)}
+.karte h3{font-size:15px;font-weight:600;letter-spacing:-.01em;margin:12px 6px 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meta{color:var(--grau);font-size:12.5px;margin:0 6px}
+.leer{margin:16vh auto;text-align:center;color:var(--grau);max-width:340px}
+.leer img{height:44px;opacity:.9;margin-bottom:18px}
+.leer b{display:block;color:var(--text);font-size:19px;font-weight:600;margin-bottom:6px}
+
+/* Detail */
+.detail{display:grid;grid-template-columns:minmax(0,1fr) 384px;gap:22px;padding:4px 28px 24px;height:calc(100vh - 64px)}
+.buehne{display:flex;flex-direction:column;min-height:0}
+.titelzeile{display:flex;align-items:center;gap:14px;margin:6px 0 16px}
+.zurueck{width:36px;height:36px;border-radius:50%;background:var(--fl2);display:grid;place-items:center;transition:.25s}
+.zurueck:hover{background:var(--fl3)}
+.titelzeile h2{font-size:21px;font-weight:600;letter-spacing:-.02em}
+.titelzeile .meta{margin:0}
+.versionen{display:flex;gap:6px;margin-left:auto}
+.versionen button{padding:6px 12px;border-radius:999px;background:var(--fl2);color:var(--grau);font-size:12.5px;font-weight:600}
+.versionen button.an{background:var(--text);color:#000}
+.film{flex:1;min-height:0;display:grid;place-items:center;background:var(--fl);border-radius:28px;overflow:hidden;position:relative}
+.film video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;outline:none}
+.groesser{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;opacity:0;transition:opacity .3s}
+.groesser div{width:64px;height:64px;border-radius:50%;background:rgba(0,0,0,.45);backdrop-filter:blur(14px);display:grid;place-items:center}
+.film.start .groesser{opacity:1}
+.steuer{display:flex;align-items:center;gap:14px;padding:16px 4px 2px}
+.abspiel{width:40px;height:40px;border-radius:50%;background:var(--text);color:#000;display:grid;place-items:center;flex:none}
+.zeit{font-size:13px;color:var(--grau);min-width:118px}
+.zeit b{color:var(--text);font-weight:600}
+.leiste{position:relative;flex:1;height:34px;cursor:pointer;touch-action:none}
+.spur{position:absolute;left:0;right:0;top:20px;height:5px;border-radius:3px;background:var(--fl3);overflow:hidden}
+.voll{position:absolute;left:0;top:0;bottom:0;background:var(--text);border-radius:3px}
+.kopf{position:absolute;top:15px;width:15px;height:15px;margin-left:-7.5px;border-radius:50%;background:var(--text);
+  box-shadow:0 0 0 4px rgba(255,255,255,.08);pointer-events:none}
+.marke-k{position:absolute;top:2px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--ak);
+  box-shadow:0 0 0 3px var(--bg);transition:transform .2s var(--kurve)}
+.marke-k.erl{background:var(--grau2)}
+.marke-k:hover{transform:scale(1.35)}
+.bereich{position:absolute;top:20px;height:5px;background:var(--ak);opacity:.55;border-radius:3px}
+.tipp{position:absolute;top:-20px;transform:translateX(-50%);font-size:11.5px;font-weight:600;padding:3px 7px;border-radius:7px;
+  background:var(--fl3);opacity:0;transition:opacity .15s;pointer-events:none;white-space:nowrap}
+.leiste:hover .tipp{opacity:1}
+
+/* Seitenleiste */
+aside{display:flex;flex-direction:column;min-height:0;background:var(--fl);border-radius:28px;padding:20px 18px 18px}
+.kopfzeile{display:flex;align-items:center;justify-content:space-between;margin:0 4px 12px}
+.kopfzeile h4{font-size:17px;font-weight:600;letter-spacing:-.01em}
+.kopfzeile>span{display:flex;align-items:center;gap:6px;color:var(--grau);font-size:12.5px}
+.pruefung{font-size:12.5px;color:var(--grau);background:var(--fl2);border-radius:14px;padding:10px 12px;margin-bottom:12px;cursor:pointer;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pruefung.auf{display:block}
+.pruefung b{color:var(--text);font-weight:600}
+.liste{flex:1;overflow:auto;margin:0 -6px;padding:0 6px;scrollbar-width:thin}
+.k{position:relative;padding:12px;border-radius:16px;cursor:pointer;transition:background .2s}
+.k:hover{background:var(--fl2)}
+.k.aktiv{background:var(--fl2)}
+.k .z{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--grau)}
+.k .t{color:var(--ak);font-weight:600}
+.k .alle{font-size:10.5px;font-weight:600;color:var(--ak);background:var(--akw);padding:1px 7px;border-radius:999px}
+.k p{margin-top:4px;font-size:14px;white-space:pre-wrap}
+.k.erl p{color:var(--grau)}
+.k .claude{margin-top:8px;padding-left:10px;border-left:2px solid var(--fl3);font-size:12.5px;color:var(--grau)}
+.k .claude b{color:var(--text);font-weight:600}
+.k .weg{position:absolute;right:10px;top:10px;width:24px;height:24px;border-radius:50%;color:var(--grau);opacity:0;display:grid;place-items:center}
+.k:hover .weg{opacity:1}.k .weg:hover{background:var(--fl3);color:var(--text)}
+.nichts{color:var(--grau2);text-align:center;padding:36px 12px;font-size:13px}
+
+.schreiben{margin-top:12px;background:var(--fl2);border-radius:18px;padding:10px 12px 10px;transition:box-shadow .25s}
+.schreiben:focus-within{box-shadow:0 0 0 1.5px var(--ak)}
+.schreiben .oben{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--grau)}
+.pille{padding:3px 9px;border-radius:999px;background:var(--fl3);font-weight:600;color:var(--text)}
+.pille.ak{background:var(--akw);color:var(--ak)}
+.klein{font-size:12px;color:var(--grau);padding:3px 8px;border-radius:999px}
+.klein:hover{color:var(--text);background:var(--fl3)}
+.schreiben textarea{width:100%;background:none;border:0;outline:0;resize:none;min-height:44px;max-height:140px;padding:8px 0 4px;font-size:14px}
+.schreiben textarea::placeholder{color:var(--grau2)}
+.schreiben .unten{display:flex;align-items:center;gap:8px}
+.schalter{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--grau);cursor:pointer;user-select:none}
+.schalter i{width:28px;height:17px;border-radius:9px;background:var(--fl3);position:relative;transition:.25s var(--kurve)}
+.schalter i:after{content:"";position:absolute;left:2px;top:2px;width:13px;height:13px;border-radius:50%;background:var(--grau);transition:.25s var(--kurve)}
+.schalter.an i{background:var(--ak)}.schalter.an i:after{left:13px;background:#fff}
+.wer{display:flex;background:var(--fl3);border-radius:999px;padding:2px;margin-left:auto}
+.wer button{font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:999px;color:var(--grau)}
+.wer button.an{background:var(--text);color:#000}
+.senden{width:30px;height:30px;border-radius:50%;background:var(--ak);color:#000;display:grid;place-items:center;transition:opacity .2s}
+.senden:disabled{opacity:.3;cursor:default}
+
+.knoepfe{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:12px}
+.haupt{height:46px;border-radius:15px;background:var(--ak);color:#000;font-weight:600;font-size:14.5px;transition:transform .2s var(--kurve),opacity .2s}
+.haupt:active{transform:scale(.98)}
+.haupt:disabled{opacity:.35;cursor:default}
+.neben{height:46px;padding:0 18px;border-radius:15px;background:var(--fl2);font-weight:600;font-size:14px}
+.neben:hover{background:var(--fl3)}
+.lage{display:flex;align-items:center;gap:9px;justify-content:center;height:46px;margin-top:12px;border-radius:15px;background:var(--fl2);
+  color:var(--grau);font-size:13.5px}
+.lage b{color:var(--text);font-weight:600}
+
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;padding:11px 18px;border-radius:14px;background:var(--fl3);
+  font-weight:500;transition:.35s var(--kurve);pointer-events:none;z-index:9}
+.toast.da{opacity:1;transform:translate(-50%,0)}
+.tasten{color:var(--grau2);font-size:11.5px;text-align:center;margin-top:10px}
+kbd{font:inherit;color:var(--grau);background:var(--fl2);border-radius:5px;padding:0 5px}
+.im .marke{visibility:hidden}.im header{background:rgba(0,0,0,.6)}
+@media (max-width:980px){.detail{grid-template-columns:1fr;height:auto}.film{flex:none;height:62vh}aside{min-height:520px}}
+@media (max-width:600px){header{padding:0 16px}main{padding:8px 16px 40px}.detail{padding:4px 12px 20px}
+  .marke a{display:none}.segment button{padding:6px 10px}.gross{font-size:28px}
+  .raster{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.karte{padding:6px 6px 12px;border-radius:18px}.bild{border-radius:13px}
+  .karte h3{font-size:13.5px}.tasten{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="marke"><img src="/abnahme/logo.svg" alt=""><span>Abnahme</span><a href="/">Studio</a></div>
+  <div class="platz"></div>
+  <div class="segment" id="filter"></div>
+</header>
+<div id="app"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const IC={
+  play:'<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg>',
+  pause:'<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><rect x="5.5" y="4" width="4.5" height="16" rx="1.5"/><rect x="14" y="4" width="4.5" height="16" rx="1.5"/></svg>',
+  playGross:'<svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg>',
+  zurueck:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
+  hoch:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></svg>',
+  x:'<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+};
+const ART={ad:"Ad",shortform:"Shortform",longform:"YouTube"};
+const STAT={neu:["Neu",""],kommentiert:["Bei Claude","puls"],"in-arbeit":["In Arbeit","puls"],abgenommen:["Abgenommen","aus"]};
+let L=[],FILTER=localStorage.abFilter||"offen",WER=localStorage.abWer||"Abiel",V=null;
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const zt=t=>{t=Math.max(0,+t||0);const m=Math.floor(t/60),s=t-m*60;return m+":"+(s<10?"0":"")+s.toFixed(2)};
+const kurz=t=>{t=Math.round(+t||0);return Math.floor(t/60)+":"+String(t%60).padStart(2,"0")};
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("da");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("da"),2200)}
+async function laden(){try{L=await(await fetch("/api/abnahme",{cache:"no-store"})).json()}catch(e){}}
+async function aktion(d){const r=await fetch("/api/abnahme",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(d)});
+  const j=await r.json();if(!r.ok)throw new Error(j.fehler||"Fehler");await laden();return j}
+const offen=v=>(v.kommentare||[]).filter(k=>!k.erledigt).length;
+const hoch=v=>(v.hoehe||16)>(v.breite||9);
+
+/* ---------------- Übersicht */
+function gruppen(){
+  const g={};for(const v of L){(g[v.gruppe]=g[v.gruppe]||[]).push(v)}
+  return Object.values(g).map(vs=>{vs.sort((a,b)=>a.erstellt<b.erstellt?-1:1);return{neu:vs[vs.length-1],alle:vs}})
+    .sort((a,b)=>{const x=(b.neu.erstellt||"").slice(0,13),y=(a.neu.erstellt||"").slice(0,13);   // neueste Stunde zuerst, darin nach Titel
+      return x!=y?(x<y?-1:1):a.neu.titel.localeCompare(b.neu.titel,"de",{numeric:true})})}
+function filterZeigen(){
+  const f=[["offen","Offen"],["alle","Alle"],["abgenommen","Abgenommen"]];
+  $("#filter").innerHTML=f.map(([id,n])=>`<button class="${FILTER==id?"an":""}" data-f="${id}">${n}</button>`).join("");
+  $("#filter").onclick=e=>{const b=e.target.closest("button");if(!b)return;FILTER=localStorage.abFilter=b.dataset.f;uebersicht()};
+  $("#filter").style.display=V?"none":"flex"}
+function uebersicht(){
+  V=null;filterZeigen();
+  const gs=gruppen(),sicht=gs.filter(g=>FILTER=="alle"||(FILTER=="offen"?g.neu.status!="abgenommen":g.neu.status=="abgenommen"));
+  const warten=gs.filter(g=>g.neu.status=="neu").length,dran=gs.filter(g=>["kommentiert","in-arbeit"].includes(g.neu.status)).length;
+  if(!L.length){$("#app").innerHTML=`<main><div class="leer"><img src="/abnahme/logo.svg" alt=""><b>Noch keine Videos</b>Sobald ein Video exportiert ist, erscheint es hier und öffnet sich von selbst.</div></main>`;return}
+  const satz=warten?`${warten} ${warten==1?"Video wartet":"Videos warten"} auf dich`:dran?`Claude arbeitet an ${dran==1?"einem Video":dran+" Videos"}`:"Alles abgenommen";
+  const unter=[dran&&warten?`${dran} bei Claude`:"",`${gs.length} ${gs.length==1?"Video":"Videos"} insgesamt`].filter(Boolean).join(" · ");
+  $("#app").innerHTML=`<main><div class="gross">${satz}</div><div class="unter">${unter}</div>
+    <div class="raster">${sicht.map(({neu:v,alle})=>{const [sn,sk]=STAT[v.status]||STAT.neu,o=offen(v);
+      return`<div class="karte ${hoch(v)?"":"quer"}" data-id="${esc(v.id)}"><div class="bild"><img loading="lazy" src="/media/abnahme/poster/${encodeURIComponent(v.id)}" alt="">
+      <div class="chip"><i class="punkt ${sk}"></i>${sn}</div>${o?`<div class="anzahl">${o}</div>`:""}<div class="dauer zahl">${kurz(v.dauer)}</div></div>
+      <h3>${esc(v.titel)}</h3><div class="meta">${ART[v.art]||v.art} · ${esc(v.version)}${alle.length>1?` · ${alle.length} Versionen`:""}</div></div>`}).join("")
+      ||`<div class="leer" style="grid-column:1/-1;margin:8vh auto">Hier ist gerade nichts.</div>`}</div></main>`;
+  $("#app").onclick=e=>{const k=e.target.closest(".karte");if(k)location.hash="#/v/"+encodeURIComponent(k.dataset.id)}}
+
+/* ---------------- Detail */
+let vid,bisT=null,festT=null,alle=false,aktivK=null;
+function detail(id){
+  const v=L.find(x=>x.id==id);if(!v){location.hash="#/";return}
+  V=v;filterZeigen();bisT=null;festT=null;alle=false;
+  const vers=L.filter(x=>x.gruppe==v.gruppe).sort((a,b)=>a.erstellt<b.erstellt?-1:1);
+  $("#app").innerHTML=`<div class="detail"><section class="buehne">
+    <div class="titelzeile"><button class="zurueck" id="zur" title="Alle Videos (Esc)">${IC.zurueck}</button>
+      <div><h2>${esc(v.titel)}</h2><div class="meta">${ART[v.art]||v.art} · ${kurz(v.dauer)}${v.breite?` · ${v.breite}×${v.hoehe}`:""}</div></div>
+      <div class="versionen">${vers.map(x=>`<button class="${x.id==v.id?"an":""}" data-id="${esc(x.id)}">${esc(x.version)}</button>`).join("")}</div></div>
+    <div class="film start" id="film"><video id="vid" src="/media/abnahme/video/${encodeURIComponent(v.id)}" preload="auto" playsinline></video>
+      <div class="groesser"><div>${IC.playGross}</div></div></div>
+    <div class="steuer"><button class="abspiel" id="ab">${IC.play}</button>
+      <div class="zeit zahl"><b id="jetzt">0:00.00</b> / ${zt(v.dauer)}</div>
+      <div class="leiste" id="leiste"><div class="spur"><div class="voll" id="voll"></div></div><div id="marken"></div><div class="kopf" id="kopf"></div><div class="tipp zahl" id="tipp"></div></div>
+    </div></section>
+    <aside><div class="kopfzeile"><h4>Kommentare</h4><span><span id="zahl"></span><button class="klein" id="kopieren" title="Alle Kommentare als Text kopieren">Kopieren</button></span></div>
+      ${v.pruefung?`<div class="pruefung" id="pruef"><b>Claude hat geprüft:</b> ${esc(v.pruefung)}</div>`:""}
+      <div class="liste" id="liste"></div>
+      <div id="unten"></div>
+    </aside></div>`;
+  vid=$("#vid");
+  const fps=v.fps||29.97,film=$("#film");
+  const spiel=()=>vid.paused?vid.play():vid.pause();
+  $("#ab").onclick=spiel;film.onclick=spiel;
+  vid.onplay=()=>{$("#ab").innerHTML=IC.pause;film.classList.remove("start")};
+  vid.onpause=()=>{$("#ab").innerHTML=IC.play};
+  vid.onseeking=()=>film.classList.remove("start");
+  const lauf=()=>{const d=vid.duration||v.dauer||1,p=vid.currentTime/d*100;$("#voll").style.width=p+"%";$("#kopf").style.left=p+"%";
+    $("#jetzt").textContent=zt(vid.currentTime);if(festT==null)zeitZeigen()};
+  vid.ontimeupdate=lauf;vid.onseeked=lauf;
+  (function tick(){if(V&&V.id==v.id){if(!vid.paused)lauf();requestAnimationFrame(tick)}})();
+  const le=$("#leiste"),zuT=e=>{const r=le.getBoundingClientRect();return Math.min(1,Math.max(0,(e.clientX-r.left)/r.width))*(vid.duration||v.dauer)};
+  le.onpointermove=e=>{const r=le.getBoundingClientRect(),t=zuT(e);$("#tipp").style.left=(e.clientX-r.left)+"px";$("#tipp").textContent=zt(t);if(le._z)vid.currentTime=t};
+  le.onpointerdown=e=>{const m=e.target.closest(".marke-k");if(m){springe(+m.dataset.t,m.dataset.k);return}le._z=1;le.setPointerCapture(e.pointerId);vid.currentTime=zuT(e)};
+  le.onpointerup=()=>le._z=0;
+  $("#zur").onclick=()=>location.hash="#/";
+  document.querySelector(".versionen").onclick=e=>{const b=e.target.closest("button");if(b)location.hash="#/v/"+encodeURIComponent(b.dataset.id)};
+  const pr=$("#pruef");if(pr)pr.onclick=()=>pr.classList.toggle("auf");
+  $("#kopieren").onclick=kopieren;
+  vid._fps=fps;
+  kommentareZeigen();untenZeigen()}
+function springe(t,k){vid.currentTime=t;vid.pause();aktivK=k;kommentareZeigen()}
+function kommentareZeigen(){
+  const v=V,ks=v.kommentare||[],d=v.dauer||1;
+  $("#zahl").textContent=ks.length?`${offen(v)} offen · ${ks.length}`:"";
+  $("#marken").innerHTML=ks.map(k=>(k.bis!=null?`<div class="bereich" style="left:${k.t/d*100}%;width:${Math.max(.4,(k.bis-k.t)/d*100)}%"></div>`:"")+
+    `<div class="marke-k ${k.erledigt?"erl":""}" data-t="${k.t}" data-k="${k.id}" style="left:${k.t/d*100}%" title="${esc(k.text)}"></div>`).join("");
+  $("#liste").innerHTML=ks.length?ks.map(k=>`<div class="k ${k.erledigt?"erl":""} ${aktivK==k.id?"aktiv":""}" data-t="${k.t}" data-k="${k.id}">
+      <div class="z"><span class="t zahl">${zt(k.t)}${k.bis!=null?" – "+zt(k.bis):""}</span><span>${esc(k.von)}</span>${k.alle?'<span class="alle">Alle Videos</span>':""}</div>
+      <p>${esc(k.text)}</p>${k.erledigt?`<div class="claude"><b>Claude</b> · ${esc(k.erledigt)}</div>`:""}
+      ${!k.erledigt&&!["kommentiert","in-arbeit"].includes(v.status)?`<button class="weg" data-weg="${k.id}" title="Löschen">${IC.x}</button>`:""}</div>`).join("")
+    :`<div class="nichts">Noch keine Kommentare.<br>Drück <kbd>C</kbd> oder klick unten ins Feld, die Zeit wird automatisch eingetragen.</div>`;
+  $("#liste").onclick=async e=>{const w=e.target.closest("[data-weg]");
+    if(w){e.stopPropagation();await aktion({aktion:"kommentar_weg",id:V.id,kid:w.dataset.weg});V=L.find(x=>x.id==V.id);kommentareZeigen();untenZeigen();return}
+    const k=e.target.closest(".k");if(k)springe(+k.dataset.t,k.dataset.k)}}
+function zeitZeigen(){const z=$("#bei");if(!z)return;const t=festT??vid.currentTime;
+  z.textContent=zt(t)+(bisT!=null?" – "+zt(bisT):"");$("#bis").textContent=bisT!=null?"Bereich weg":"bis …"}
+function untenZeigen(){
+  const v=V,u=$("#unten"),o=offen(v);
+  if(v.status=="kommentiert"||v.status=="in-arbeit"){
+    u.innerHTML=`<div class="lage"><i class="punkt puls"></i><b>${v.status=="kommentiert"?"Bei Claude":"Claude arbeitet daran"}</b> · ${o} offen</div>
+      <div class="tasten"><button class="klein" id="wieder">Weitere Kommentare</button></div>`;
+    $("#wieder").onclick=async()=>{await aktion({aktion:"zurueck",id:v.id});V=L.find(x=>x.id==v.id);kommentareZeigen();untenZeigen()};return}
+  if(v.status=="abgenommen"){
+    u.innerHTML=`<div class="lage"><i class="punkt aus"></i><b>Abgenommen</b></div><div class="tasten"><button class="klein" id="wieder">Wieder öffnen</button></div>`;
+    $("#wieder").onclick=async()=>{await aktion({aktion:"zurueck",id:v.id});V=L.find(x=>x.id==v.id);untenZeigen()};return}
+  u.innerHTML=`<div class="schreiben"><div class="oben"><span>bei</span><span class="pille ak zahl" id="bei">0:00.00</span><button class="klein" id="bis">bis …</button></div>
+    <textarea id="text" rows="2" placeholder="Was soll anders sein?"></textarea>
+    <div class="unten"><div class="schalter ${alle?"an":""}" id="alle"><i></i>Gilt für alle Videos</div>
+      <div class="wer" id="wer">${["Abiel","Auftraggeber"].map(n=>`<button class="${WER==n?"an":""}">${n}</button>`).join("")}</div>
+      <button class="senden" id="senden" disabled title="Senden (Enter)">${IC.hoch}</button></div></div>
+    <div class="knoepfe"><button class="haupt" id="fertig" ${o?"":"disabled"}>Fertig kommentiert</button><button class="neben" id="abnehmen">Abnehmen</button></div>
+    <div class="tasten"><kbd>Leertaste</kbd> Play · <kbd>C</kbd> Kommentar · <kbd>←</kbd><kbd>→</kbd> Bild · <kbd>J</kbd><kbd>L</kbd> 1 s</div>`;
+  const ta=$("#text"),se=$("#senden");
+  ta.onfocus=()=>{if(festT==null){vid.pause();festT=vid.currentTime;zeitZeigen()}};
+  ta.oninput=()=>{se.disabled=!ta.value.trim();ta.style.height="auto";ta.style.height=ta.scrollHeight+"px"};
+  ta.onkeydown=e=>{if(e.key=="Enter"&&!e.shiftKey){e.preventDefault();senden()}if(e.key=="Escape"){ta.blur();if(!ta.value.trim()){festT=null;bisT=null;zeitZeigen()}}};
+  $("#bis").onclick=()=>{if(bisT!=null)bisT=null;else{if(festT==null)festT=vid.currentTime;bisT=Math.max(vid.currentTime,festT+.5);if(bisT>(vid.duration||1e9))bisT=vid.duration}zeitZeigen();ta.focus()};
+  $("#alle").onclick=()=>{alle=!alle;$("#alle").classList.toggle("an",alle)};
+  $("#wer").onclick=e=>{const b=e.target.closest("button");if(!b)return;WER=localStorage.abWer=b.textContent;untenZeigen()};
+  se.onclick=senden;
+  $("#fertig").onclick=async()=>{await aktion({aktion:"fertig",id:v.id});V=L.find(x=>x.id==v.id);toast("An Claude übergeben");kommentareZeigen();untenZeigen()};
+  $("#abnehmen").onclick=async()=>{if(o&&!confirmLeicht())return;await aktion({aktion:"abnehmen",id:v.id});toast("Abgenommen");V=L.find(x=>x.id==v.id);untenZeigen()};
+  zeitZeigen()}
+async function kopieren(){
+  const v=V,ks=v.kommentare||[];if(!ks.length){toast("Noch keine Kommentare");return}
+  const z=[`${v.titel} ${v.version} (${ART[v.art]||v.art}) · ${v.datei||""}`,`Abnahme: http://localhost:8800/abnahme#/v/${v.id}`,""]
+    .concat(ks.map(k=>`${zt(k.t)}${k.bis!=null?"–"+zt(k.bis):""}  ${k.alle?"[gilt für alle Videos] ":""}${k.text}  (${k.von})${k.erledigt?"  → erledigt: "+k.erledigt:""}`));
+  try{await navigator.clipboard.writeText(z.join("\n"))}catch(e){const t=document.createElement("textarea");t.value=z.join("\n");document.body.append(t);t.select();document.execCommand("copy");t.remove()}
+  toast("Kommentare kopiert")}
+let warnung=0;function confirmLeicht(){if(Date.now()-warnung<4000)return true;warnung=Date.now();toast("Noch offene Kommentare. Nochmal klicken zum Abnehmen.");return false}
+async function senden(){
+  const ta=$("#text");const text=ta.value.trim();if(!text)return;
+  const t=festT??vid.currentTime;
+  try{await aktion({aktion:"kommentar",id:V.id,von:WER,t,bis:bisT,text,alle})}catch(e){toast(e.message);return}
+  V=L.find(x=>x.id==V.id);festT=null;bisT=null;alle=false;kommentareZeigen();untenZeigen()}
+
+/* ---------------- Tasten, Router, Aktualisierung */
+document.addEventListener("keydown",e=>{
+  if(!V||e.target.matches("textarea,input")||e.metaKey||e.ctrlKey)return;
+  const f=1/(vid._fps||29.97),k=e.key.toLowerCase();
+  if(k==" "){e.preventDefault();vid.paused?vid.play():vid.pause()}
+  else if(k=="k")vid.pause();
+  else if(k=="j")vid.currentTime-=1;
+  else if(k=="l")vid.currentTime+=1;
+  else if(k=="arrowleft"){e.preventDefault();vid.pause();vid.currentTime-=e.shiftKey?1:f}
+  else if(k=="arrowright"){e.preventDefault();vid.pause();vid.currentTime+=e.shiftKey?1:f}
+  else if(k=="c"){e.preventDefault();const t=$("#text");if(t)t.focus()}
+  else if(k=="escape")location.hash="#/"});
+function route(){const m=location.hash.match(/^#\/v\/(.+)$/);m?detail(decodeURIComponent(m[1])):uebersicht()}
+window.onhashchange=route;
+(async()=>{await laden();route();
+  setInterval(async()=>{const alt=JSON.stringify(L);await laden();if(JSON.stringify(L)==alt)return;
+    if(!V)return uebersicht();
+    const neu=L.find(x=>x.id==V.id);if(!neu)return;const tippt=document.activeElement&&document.activeElement.id=="text";
+    V=neu;kommentareZeigen();if(!tippt)untenZeigen()},4000)})();
+</script>
+</body>
+</html>

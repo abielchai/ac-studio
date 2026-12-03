@@ -1,0 +1,7 @@
+{
+  "name": "agentur-consulting",
+  "version": "0.6.0",
+  "description": "Video-Workflows für Agentur Consulting: Ads, Shortform und Longform in DaVinci Resolve schneiden, passende B-Rolls finden, fertige Videos zur Abnahme zeigen und aus jedem Feedback das Stilbuch verbessern – alles läuft von selbst.",
+  "author": { "name": "Abiel Chai" },
+  "keywords": ["video", "davinci-resolve", "ads", "reels", "youtube", "agentur-consulting"]
+}

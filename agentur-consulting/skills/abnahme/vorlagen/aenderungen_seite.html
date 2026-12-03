@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ad 01 · Version A · Änderungen</title>
+<style>
+  @font-face { font-family: "Funnel Display"; src: url("fonts/FunnelDisplay_wght.ttf") format("truetype"); font-weight: 300 800; font-display: swap; }
+  @font-face { font-family: "Inter Tight"; src: url("fonts/InterTight_wght.ttf") format("truetype"); font-weight: 100 900; font-display: swap; }
+  :root { --bg: #f8f8f9; --ink: #0a0a0a; --mute: #5c6068; --soft: #9aa0a8; --blue: #0062f5; --line: rgba(0, 0, 0, 0.08); }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--ink); font: 16px/1.45 "Inter Tight", "Segoe UI", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  main { max-width: 1280px; margin: 0 auto; padding: 44px 32px 72px; }
+  .eye { display: flex; align-items: center; gap: 9px; color: var(--mute); font-size: 14.5px; }
+  .eye::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--blue); }
+  h1, h2 { font-family: "Funnel Display", sans-serif; font-weight: 600; letter-spacing: -0.035em; text-wrap: balance; }
+  h1 { font-size: clamp(34px, 4.4vw, 54px); line-height: 1.04; margin-top: 14px; max-width: 900px; }
+  h2 { font-size: clamp(28px, 3.2vw, 40px); line-height: 1.06; margin-top: 12px; }
+  h1 span, h2 span { color: var(--soft); }
+  header { display: flex; align-items: flex-end; justify-content: space-between; gap: 28px; flex-wrap: wrap; margin-bottom: 30px; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; height: 46px; padding: 0 20px 1px; border-radius: 999px; background: var(--blue); color: #fff; font-weight: 600; font-size: 15.5px; text-decoration: none; white-space: nowrap; box-shadow: 0 8px 22px rgba(0, 98, 245, 0.28); transition: transform 0.16s ease, box-shadow 0.16s ease; }
+  .btn:hover { transform: translateY(-1px); box-shadow: 0 12px 26px rgba(0, 98, 245, 0.34); }
+  .btn:active { transform: scale(0.97); }
+  .btn svg { width: 15px; height: 15px; }
+  .hint { margin-top: 8px; color: var(--mute); font-size: 13.5px; text-align: right; }
+
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .card { background: #fff; border-radius: 28px; padding: 26px 26px 24px; box-shadow: 0 0 0 0.5px var(--line), 0 10px 30px rgba(10, 20, 50, 0.05); }
+  .head { display: grid; grid-template-columns: auto 1fr; column-gap: 14px; align-items: baseline; margin-bottom: 18px; }
+  .num { font: 600 15px/1 "Funnel Display", sans-serif; color: var(--blue); letter-spacing: 0; font-variant-numeric: tabular-nums; }
+  .head h3 { font: 600 23px/1.12 "Funnel Display", sans-serif; letter-spacing: -0.03em; }
+  .head p { grid-column: 2; margin-top: 6px; color: var(--mute); font-size: 15px; max-width: 46ch; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  figure { position: relative; min-width: 0; }
+  .m { position: relative; aspect-ratio: 9 / 16; border-radius: 18px; overflow: hidden; background: #0b0d12; box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.1); }
+  .m.sq { aspect-ratio: 1 / 1; }
+  .m video, .m img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .tag { position: absolute; left: 10px; top: 10px; z-index: 2; padding: 4px 10px 5px; border-radius: 999px; font-size: 12.5px; font-weight: 600; background: rgba(20, 22, 28, 0.62); color: #fff; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+  .tag.new { background: var(--blue); }
+  .pair[data-sync] .m { cursor: pointer; }
+  .aud { display: grid; gap: 12px; }
+  .aud div { display: grid; grid-template-columns: 78px 1fr; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 18px; background: var(--bg); }
+  .aud b { font-size: 13.5px; font-weight: 600; color: var(--mute); }
+  .aud .n b { color: var(--blue); }
+  .aud audio { width: 100%; height: 36px; }
+
+  .sec { margin: 64px 0 24px; }
+  .tests { display: grid; gap: 20px; }
+  .test { display: grid; grid-template-columns: 270px 1fr; gap: 30px; align-items: start; }
+  .test .head { display: block; margin: 4px 0 0; }
+  .test .head h3 { margin-top: 10px; font-size: 26px; }
+  .test .head p { margin-top: 10px; }
+  .test .where { margin-top: 14px; display: inline-block; padding: 5px 11px 6px; border-radius: 999px; background: var(--bg); color: var(--mute); font-size: 13px; }
+  .tri { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  figcaption { display: flex; gap: 8px; align-items: baseline; margin: 11px 2px 0; font-size: 14.5px; color: var(--mute); }
+  figcaption b { font: 600 17px/1 "Funnel Display", sans-serif; color: var(--blue); }
+  figcaption strong { color: var(--ink); font-weight: 600; white-space: nowrap; }
+  figcaption span { min-width: 0; }
+  footer { margin-top: 34px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--mute); font-size: 14.5px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  @media (max-width: 980px) { .grid { grid-template-columns: 1fr; } .test { grid-template-columns: 1fr; gap: 18px; } .hint { text-align: left; } }
+  @media (max-width: 620px) { main { padding: 28px 16px 48px; } .tri { grid-template-columns: 1fr 1fr; } .card { padding: 20px 18px; border-radius: 22px; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <div class="eye">Ad 01 · Version A · nach dem Meeting</div>
+      <h1>Sieben Änderungen im Video, <span>drei Vorschläge zum Testen.</span></h1>
+    </div>
+    <div>
+      <a class="btn" href="http://localhost:3002/#project/Ad01_A" target="_blank" rel="noopener">Ganzes Video in HyperFrames öffnen
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4" /></svg></a>
+      <p class="hint">Links vorher, rechts nachher. Klick startet oder stoppt ein Paar.</p>
+    </div>
+  </header>
+
+  <div class="grid">
+    <section class="card">
+      <div class="head"><span class="num">01</span><h3>Weichere Kamerafahrt</h3><p>Vom Kalender zum Sprecher in 1,15 s statt 0,55 s. Sanfter Start und Stopp, leichte Bewegungsunschärfe.</p></div>
+      <div class="pair" data-sync>
+        <figure><div class="m"><span class="tag">Vorher</span><video src="media/1_fahrt_alt.mp4" muted playsinline preload="auto"></video></div></figure>
+        <figure><div class="m"><span class="tag new">Nachher</span><video src="media/1_fahrt_neu.mp4" muted playsinline preload="auto"></video></div></figure>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="head"><span class="num">02</span><h3>Augen auf dem oberen Drittel</h3><p>Die Kamera folgt dem Gesicht. Die Augenhöhe bleibt in jeder Zoomstufe gleich, Captions liegen nicht mehr auf dem Gesicht.</p></div>
+      <div class="pair" data-sync>
+        <figure><div class="m"><span class="tag">Vorher</span><video src="media/2_bild_alt.mp4" muted playsinline preload="auto"></video></div></figure>
+        <figure><div class="m"><span class="tag new">Nachher</span><video src="media/2_bild_neu.mp4" muted playsinline preload="auto"></video></div></figure>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="head"><span class="num">03</span><h3>Neutrales Weiß</h3><p>N-Log-LUT direkt vom Original, gleicher Look. Tisch und Säule sind grau statt grünblau, die Haut ist unverändert.</p></div>
+      <div class="pair">
+        <figure><div class="m"><span class="tag">Vorher</span><img src="media/3_farbe_alt.jpg" alt="Vorher: Tisch und Säule grünblau" loading="lazy"></div></figure>
+        <figure><div class="m"><span class="tag new">Nachher</span><img src="media/3_farbe_neu.jpg" alt="Nachher: Tisch und Säule neutral grau" loading="lazy"></div></figure>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="head"><span class="num">05</span><h3>Gerade Linien</h3><p>Objektivkorrektur. Die Säule steht senkrecht, die Tischkante ist gerade. Gelb sind Hilfslinien.</p></div>
+      <div class="pair">
+        <figure><div class="m"><span class="tag">Vorher</span><img src="media/5_objektiv_alt.jpg" alt="Vorher: Säule gebogen" loading="lazy"></div></figure>
+        <figure><div class="m"><span class="tag new">Nachher</span><img src="media/5_objektiv_neu.jpg" alt="Nachher: Säule senkrecht" loading="lazy"></div></figure>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="head"><span class="num">04</span><h3>Weniger Rauschen</h3><p>Entrauscht und entflackert, Filmkorn entfernt. Ausschnitt der Decke in 100 %, stark aufgehellt.</p></div>
+      <div class="pair" data-sync>
+        <figure><div class="m sq"><span class="tag">Vorher</span><video src="media/4_rauschen_alt.mp4" muted playsinline preload="auto"></video></div></figure>
+        <figure><div class="m sq"><span class="tag new">Nachher</span><video src="media/4_rauschen_neu.mp4" muted playsinline preload="auto"></video></div></figure>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="head"><span class="num">07</span><h3>Stimme ohne Raumhall</h3><p>Enthallt mit dem Voice Isolator, danach gleiche Bearbeitung wie vorher. Lautheit unverändert bei −14 LUFS.</p></div>
+      <div class="aud">
+        <div><b>Vorher</b><audio src="media/7_ton_alt.m4a" controls preload="metadata"></audio></div>
+        <div class="n"><b>Nachher</b><audio src="media/7_ton_neu.m4a" controls preload="metadata"></audio></div>
+      </div>
+    </section>
+
+    <section class="card" style="grid-column: 1 / -1">
+      <div class="head"><span class="num">06</span><h3>Captions in zwei Zeilen</h3><p>Zeilen über 72 % der Bildbreite brechen in zwei ausgewogene Zeilen um. Betrifft 22 von 55 Captions.</p></div>
+      <div class="pair" data-sync style="max-width: 580px">
+        <figure><div class="m"><span class="tag">Vorher</span><video src="media/6_captions_alt.mp4" muted playsinline preload="auto"></video></div></figure>
+        <figure><div class="m"><span class="tag new">Nachher</span><video src="media/6_captions_neu.mp4" muted playsinline preload="auto"></video></div></figure>
+      </div>
+    </section>
+  </div>
+
+  <div class="sec">
+    <div class="eye">Noch nicht im Video</div>
+    <h2>Drei Vorschläge, <span>je drei Varianten.</span></h2>
+  </div>
+
+  <div class="tests">
+    <section class="card test">
+      <div class="head"><span class="num">08</span><h3>Beweise von der Website</h3><p>Echte Ergebnisse aus den Case Studies, während er über die Agenturen spricht.</p><span class="where">52–59 s · „… zum Marktführer geworden“</span></div>
+      <div class="tri">
+        <figure><div class="m"><video src="media/8a_beweis_echte_seite.mp4" poster="media/8a_beweis_echte_seite.jpg" controls playsinline preload="none"></video></div><figcaption><b>A</b><span><strong>Echte Seite</strong> · Aufnahme, Zoom auf die Zahlen</span></figcaption></figure>
+        <figure><div class="m"><video src="media/8b_beweis_eigene_karte.mp4" poster="media/8b_beweis_eigene_karte.jpg" controls playsinline preload="none"></video></div><figcaption><b>B</b><span><strong>Eigene Karte</strong> · nachgebaut, Zahl zählt hoch</span></figcaption></figure>
+        <figure><div class="m"><video src="media/8c_beweis_drei_karten.mp4" poster="media/8c_beweis_drei_karten.jpg" controls playsinline preload="none"></video></div><figcaption><b>C</b><span><strong>Drei Karten</strong> · drei Ergebnisse nacheinander</span></figcaption></figure>
+      </div>
+    </section>
+
+    <section class="card test">
+      <div class="head"><span class="num">09</span><h3>Kundenseite hinter dem Sprecher</h3><p>Er scrollt die Seite auf dem Laptop. Dieselbe Seite läuft groß hinter ihm und blendet nach unten weich aus.</p><span class="where">47–52 s · „… über 100 weitere Agenturen“</span></div>
+      <div class="tri">
+        <figure><div class="m"><video src="media/9a_seite_synchron.mp4" poster="media/9a_seite_synchron.jpg" controls playsinline preload="none"></video></div><figcaption><b>A</b><span><strong>Synchron</strong> · scrollt genau wie der Laptop</span></figcaption></figure>
+        <figure><div class="m"><video src="media/9b_seite_ruhig.mp4" poster="media/9b_seite_ruhig.jpg" controls playsinline preload="none"></video></div><figcaption><b>B</b><span><strong>Ruhig</strong> · langsames, gleichmäßiges Scrollen</span></figcaption></figure>
+        <figure><div class="m"><video src="media/9c_seite_fenster.mp4" poster="media/9c_seite_fenster.jpg" controls playsinline preload="none"></video></div><figcaption><b>C</b><span><strong>Fenster</strong> · als schwebendes Browserfenster</span></figcaption></figure>
+      </div>
+    </section>
+
+    <section class="card test">
+      <div class="head"><span class="num">10</span><h3>Graue Karte über dem harten Schnitt</h3><p>Fläche in #f5f5f7, der gesprochene Satz erscheint Wort für Wort. Verdeckt den Schnitt zwischen den zwei Takes.</p><span class="where">39,9 s · „Das wiederum führt dazu …“</span></div>
+      <div class="tri">
+        <figure><div class="m"><video src="media/10a_karte_ganzer_satz.mp4" poster="media/10a_karte_ganzer_satz.jpg" controls playsinline preload="none"></video></div><figcaption><b>A</b><span><strong>Ganzer Satz</strong> · baut sich auf und bleibt stehen</span></figcaption></figure>
+        <figure><div class="m"><video src="media/10b_karte_zeile_fuer_zeile.mp4" poster="media/10b_karte_zeile_fuer_zeile.jpg" controls playsinline preload="none"></video></div><figcaption><b>B</b><span><strong>Zeile für Zeile</strong> · Wörter färben sich beim Sprechen</span></figcaption></figure>
+        <figure><div class="m"><video src="media/10c_karte_kurz.mp4" poster="media/10c_karte_kurz.jpg" controls playsinline preload="none"></video></div><figcaption><b>C</b><span><strong>Kurz</strong> · erste Satzhälfte, dann zurück zum Sprecher</span></figcaption></figure>
+      </div>
+    </section>
+  </div>
+
+  <footer><span>01–07 sind in Version A eingebaut. 08–10 sind Tests und noch nicht im Video.</span><span>Stand 19.11.2026</span></footer>
+</main>
+<script>
+  // before/after pairs run in step: one click starts or stops both, they restart together
+  document.querySelectorAll(".pair[data-sync]").forEach((pair) => {
+    const [a, b] = pair.querySelectorAll("video");
+    const play = () => { b.currentTime = a.currentTime; a.play().catch(() => {}); b.play().catch(() => {}); };
+    const stop = () => { a.pause(); b.pause(); };
+    pair.addEventListener("click", () => (a.paused ? play() : stop()));
+    a.addEventListener("ended", () => { a.currentTime = 0; b.currentTime = 0; play(); });
+    a.addEventListener("timeupdate", () => { if (!a.paused && Math.abs(b.currentTime - a.currentTime) > 0.12) b.currentTime = a.currentTime; });
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
+      new IntersectionObserver((es) => es.forEach((e) => (e.isIntersecting ? play() : stop())), { threshold: 0.55 }).observe(pair);
+  });
+  // only one clip with sound at a time
+  const loud = [...document.querySelectorAll(".tri video, audio")];
+  loud.forEach((v) => v.addEventListener("play", () => loud.forEach((o) => { if (o !== v) o.pause(); })));
+</script>
+</body>
+</html>

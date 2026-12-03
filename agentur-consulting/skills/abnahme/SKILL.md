@@ -1,0 +1,78 @@
+---
+name: abnahme
+description: Legt jedes fertige Video von Agentur Consulting (Ad, Reel, Short, YouTube, jede neue Version) auf die Abnahme-Seite im AC Studio, öffnet sie im eingebauten Browser und wartet, bis Abiel oder Auftraggeber dort „Fertig kommentiert“ drücken; dann gehen die Kommentare an den Skill feedback. Greift von selbst direkt nach jedem Export oder Probe-Export, ohne dass Abiel es sagt, und wenn er fragt, was zur Abnahme bereitliegt.
+---
+
+# Abnahme
+
+Abiel sagt nie „zeig mir das“. Nach jedem Export läuft dieser Skill von selbst, ganz ohne Rückfrage.
+
+**Die Seite:** `http://localhost:8800/abnahme` (Teil des AC Studio, dunkel, wie Frame.io): Übersicht aller Videos, Unterseite mit
+Player, Kommentare mit Zeit direkt auf der Abspielleiste, Knöpfe „Fertig kommentiert“ und „Abnehmen“. Sie ist fertig gebaut und wird
+nie neu programmiert. Code: `werkzeug/abnahme/` (`abnahme.py` = Daten und Befehle, `seite/` = Oberfläche). Daten:
+`~/Agentur Consulting/AC Studio/daten/abnahme.json`. Immer über `abnahme.py` schreiben (Sperre), nie die Datei von Hand ändern.
+
+`A="${CLAUDE_PLUGIN_ROOT}/werkzeug/abnahme/abnahme.py"` (Arbeitskopie: `~/Agentur Consulting/Plugin/agentur-consulting/werkzeug/abnahme/abnahme.py`)
+
+## 1. Nach jedem Export: eintragen, öffnen, warten
+
+1. **Eintragen**, je fertigem Video eine Zeile:
+   ```bash
+   python3 "$A" neu --datei "<export.mp4|mov>" --titel "A03 9 Recruiting-Agenturen" --art ad --version v31 \
+     --projekt "<projektordner>" --pruefung "<ehrlich: was geprüft, was nur gemessen, was offen>"
+   ```
+   - `--art`: `ad`, `shortform`, `longform`. Gleicher Titel = gleiche Gruppe: die Seite zeigt Versionen als Pillen (v30, v31 …), die
+     Vorgängerversion wird von selbst verknüpft.
+   - Vorschaubild und, wenn nötig, eine abspielbare H.264-Fassung (ProRes/DNx) legt der Befehl selbst im Cache an; das Original bleibt
+     unberührt. Ausgabe: `{"id": …, "url": …}`.
+   - Mehrere Videos einer Runde: alle eintragen, dann die Übersicht öffnen statt einer Unterseite.
+2. **Öffnen** im eingebauten Browser (`mcp__Claude_Browser__navigate`) die `url` aus der Ausgabe
+   (bei mehreren: `http://localhost:8800/abnahme`). Lädt die Seite nicht, ist das AC Studio aus:
+   `launchctl kickstart -k gui/$(id -u)/de.agentur-consulting.studio`.
+3. **Warten** im Hintergrund (Bash mit `run_in_background`, kein Abfragen in einer Schleife):
+   `python3 "$A" warte <id>` (je Video; bis 8 Stunden). Der Befehl endet, sobald auf der Seite „Fertig kommentiert“ oder
+   „Abnehmen“ gedrückt wird, und Claude wird damit von selbst geweckt.
+4. **Ein Satz an Abiel**: das Video liegt auf der Seite, dazu die ehrliche Prüf-Liste (was nicht geprüft ist). Keine Tabellen,
+   keine Kontaktbögen mehr, außer er fragt.
+
+Der Hook `nach_export` erinnert daran nach jedem erkannten Export und nach `abnahme.py neu`.
+
+## 2. „Fertig kommentiert“: einarbeiten
+
+Die Ausgabe von `warte` beginnt mit `FERTIG KOMMENTIERT` und listet je Kommentar Zeit, Text, wer, `id`. Kommt sie in einer neuen
+Session an, meldet sie der Hook bei der nächsten Nachricht (`python3 "$A" offen` zeigt dasselbe als JSON).
+
+1. **Skill `feedback`**: jeden Kommentar einsortieren (Regel ins Stilbuch, wenn er über dieses Video hinaus gilt; „Gilt für alle
+   Videos“ ist immer eine Regel), Aufgaben ableiten.
+2. Mehrere Punkte: ARB-06 (Plan nennen, ein Muster zeigen). Arbeitet Abiel in der Timeline, ARB-02/03 beachten.
+3. Je erledigtem Kommentar kurz beantworten, was daraus wurde (die Antwort erscheint auf der Seite grau unter dem Kommentar):
+   `python3 "$A" antwort <video-id> <kommentar-id> "Schrift auf 64 px, Regel GRA-11 neu"`
+   Nicht Machbares auch beantworten, mit Grund. Solange Kommentare unbeantwortet sind, lässt der Stop-Hook Claude nicht aufhören.
+4. Die überarbeitete Fassung ist ein neuer Export: wieder Abschnitt 1 mit gleichem Titel und nächster Version. So entsteht die
+   Versionskette auf der Seite.
+
+## 3. „Abnehmen“
+
+Endet `warte` mit `ABGENOMMEN`, oder sagt Abiel im Chat „passt“, „abgenommen“, „kann raus“
+(dann `python3 "$A" status <id> abgenommen`):
+
+- Erst jetzt darf das Video an Auftraggeber (ARB-09). Fertige Datei nach `~/Agentur Consulting/<Ads|YouTube|Reels>` kopieren.
+- Für Auftraggeber bei Bedarf eine einzelne HTML-Datei packen (`werkzeug/medien/pack_media.py`, `pack_page.py`; Vorher/Nachher mit
+  `compare_clips.py` und `vorlagen/aenderungen_seite.html`). Schicken tut Abiel.
+- Stand in `Arbeitsdateien/NOTIZEN.md` des Projekts eintragen (ARB-11).
+
+## Kommentare aus dem Chat
+
+Schreibt Abiel Kommentare im Chat statt auf der Seite („0:12 Schrift zu klein“): genauso Skill `feedback`; für die Übersicht kann
+Claude sie mit der Schnittstelle der Seite eintragen (`POST /api/abnahme` mit `{"aktion":"kommentar","id":…,"von":"Abiel","t":12,"text":…}`).
+
+## Befehle
+
+| Befehl | Zweck |
+|---|---|
+| `neu --datei --titel --art --version [--projekt --pruefung --gruppe]` | Video eintragen |
+| `liste` | alle Videos mit Status |
+| `offen` | unbeantwortete Kommentare (JSON) |
+| `warte <id> [--minuten 480]` | blockiert bis „Fertig kommentiert“ / „Abnehmen“ |
+| `antwort <id> <kid> "<text>"` | Claudes Antwort auf einen Kommentar |
+| `status <id> neu\|kommentiert\|in-arbeit\|abgenommen` | Status setzen |

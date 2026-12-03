@@ -1,0 +1,12 @@
+{
+  "name": "agentur-consulting",
+  "owner": { "name": "Abiel Chai" },
+  "description": "Video-Workflows für Agentur Consulting.",
+  "plugins": [
+    {
+      "name": "agentur-consulting",
+      "source": "./agentur-consulting",
+      "description": "Sechs Skills (ad, shortform, longform, b-roll, abnahme, feedback), ein Stilbuch mit allen Hausregeln, Werkzeug für Resolve und Hooks, die alles von selbst auslösen."
+    }
+  ]
+}
