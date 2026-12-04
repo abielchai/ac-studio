@@ -45,6 +45,8 @@ Abiel 04.12.2026: „Direkt MKL ist am besten“.
 - Verglichen und schlechter: Reinhard (Lab), HM-MKL-HM (färbt den weißen Tisch rosa), Hauslook + Angleich, MKL + Helligkeitskurve
   (+ Haut 50 %): näher an den Messwerten der Referenz (Haut L 58 statt 65, Referenz 49), aber nicht gewählt.
 - Eine LUT aus einem Standbild trägt den ganzen Clip (geprüft bei 95, 160, 610 s von DSC_1578).
+- **Zwei Kameras**: für den zweiten Winkel eine eigene LUT mit demselben Verfahren auf **dieselbe** Referenz rechnen (Cam B 1579 an Abiels
+  Bild), dann passen A und B im Wechsel zusammen (Standbilder VSL v2, 04.12.). LUT je Clip auf Node 1, auch auf abgeschalteten Winkeln.
 - `AC_NLog_to_Look_w2.cube` (Hauslook der Ads) passt nicht auf den Dreh vom 30.11. (Cam A, Tageslicht): Fenster ausgefressen, Haut L 95.
 
 ## Ton
@@ -173,6 +175,10 @@ Abiel 04.12.2026: „Direkt MKL ist am besten“.
   Yellow, Red, Pink, Purple, Fuchsia, Rose, Lavender, Sky, Mint, Lemon, Sand, Cocoa, Cream. Nach dem Bau Markerzahl gegen Plan prüfen.
 - `SetCurrentTimecode` vor `ExportCurrentFrameAsStill`: etwa 1 s warten und den Timecode ein zweites Mal setzen, sonst zeigt das Standbild
   teils noch den alten Stand (Zoom fehlte). Timeline 29,97 ohne Drop-Frame: Timecode `HH:MM:SS:FF` mit 30 Bildern je Sekunde rechnen.
+- `ExportCurrentFrameAsStill` auf die exFAT-Platte (X10 PRO) liefert ein leeres Ergebnis: erst in einen lokalen Temp-Ordner, dann kopieren
+  (Muster `03. YouTube/03 - VSL …/Arbeitsdateien/standbilder.py`, Kontaktbogen mit Beschriftung).
+- Neue `.cube`-Datei im LUT-Ordner: vorher `project.RefreshLUTList()`, sonst gibt `SetLUT` still `False` (04.12.: alle Cam-B-Clips ohne LUT).
+  Nach dem Setzen `GetNodeGraph().GetLUT(1)` je Clip zählen.
 - **Bewegte Aufnahmen weichzeichnen** (Mini-VSL, scrollende Seite): in der Originalaufnahme Bild für Bild die Stellen suchen und weichzeichnen,
   erst danach verkleinern; ein Kreis, der scharf bleiben soll (Sprecher), wird je Bild gefunden und ausgespart. Vorlage
   `02. Ads/Batch Nov 26/Ads v30/A09/anon.py`. Ergebnis immer in voller Auflösung prüfen: im Kontaktbogen wirkt Text unlesbar, der es nicht ist.
