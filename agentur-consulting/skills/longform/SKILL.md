@@ -71,6 +71,9 @@ Einzelheiten zu jedem Schritt, Spuren und Messwerten: `ablauf.md` neben dieser D
 - Schnitte zählen: welche liegen unter B-Roll, welche sind sichtbar. Liste der sichtbaren Schnitte mit Zeit in die NOTIZEN.md.
 - Keine B-Roll endet kurz vor einem Schnitt; Werte und Regel im Stilbuch.
 - `luecken.py`: längste Strecken nur Sprecher mit dem Text dort.
+- **Bilderbogen aller B-Rolls in Reihenfolge** (ein Mittelbild je Clip mit Zeit und Stelle) ansehen: gleiche Motive oder dieselbe Person direkt
+  hintereinander (BRL-02, z. B. drei Konferenztisch-Runden) und beliebige Motive (BRL-01) findet nur das Auge; eine Messung nach Drehserie meldet
+  höchstens Verdacht (VSL Danke-Seite 04.12.: sechs Clips getauscht, einer gestrichen).
 - Zwei gleiche Clips im Video, Bildschirm-Clips mit lesbaren Klarnamen, verwackelte Clips: als Liste an Abiel.
 - Ton: Gesamtlautheit, Spitze, Musik je Abschnitt, Sprünge an den Kapitelwechseln (`mix_probe.py`).
 - Im Abschluss sagen, was nur gemessen und nicht gesehen oder gehört wurde, und Zwischenstände als Zwischenstand kennzeichnen.

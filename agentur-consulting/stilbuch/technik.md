@@ -155,6 +155,13 @@ Der Look selbst: `make_lut.py <neutral> <weiss> <suffix>` baut die LUT aus dem a
 
 - **Spuren abschalten geht nur auf der Edit-Seite:** Steht Resolve auf Deliver, schlägt `SetTrackEnable` still fehl („alte Spur V2 ließ
   sich nicht abschalten“). Vorher `OpenPage("edit")`; `v30_setze.py` macht das seit 02.12. selbst.
+- **Clips mit anderer Bildrate** (50-fps-B-Roll auf 29,97-Timeline, gemessen 04.12.): `AppendToTimeline` rundet die Länge auf der Timeline
+  **ab**. Mit `round(n_tl * f / FPS)` Quellbildern fehlte je Clip ein Bild, zwischen zwei B-Rolls blitzte 1 Bild Sprecher auf. Quellbilder
+  deshalb mit `ceil(n_tl * f / FPS)` rechnen und danach Ist-Lage und -Länge jeder Spur gegen den Plan vergleichen (`pruefe.py` der VSL).
+- **Markerfarben:** `AddMarker` mit einer Farbe, die Resolve nicht kennt (z. B. „Orange“), schlägt still fehl. Gültig: Blue, Cyan, Green,
+  Yellow, Red, Pink, Purple, Fuchsia, Rose, Lavender, Sky, Mint, Lemon, Sand, Cocoa, Cream. Nach dem Bau Markerzahl gegen Plan prüfen.
+- `SetCurrentTimecode` vor `ExportCurrentFrameAsStill`: etwa 1 s warten und den Timecode ein zweites Mal setzen, sonst zeigt das Standbild
+  teils noch den alten Stand (Zoom fehlte). Timeline 29,97 ohne Drop-Frame: Timecode `HH:MM:SS:FF` mit 30 Bildern je Sekunde rechnen.
 - **Bewegte Aufnahmen weichzeichnen** (Mini-VSL, scrollende Seite): in der Originalaufnahme Bild für Bild die Stellen suchen und weichzeichnen,
   erst danach verkleinern; ein Kreis, der scharf bleiben soll (Sprecher), wird je Bild gefunden und ausgespart. Vorlage
   `02. Ads/Batch Nov 26/Ads v30/A09/anon.py`. Ergebnis immer in voller Auflösung prüfen: im Kontaktbogen wirkt Text unlesbar, der es nicht ist.
