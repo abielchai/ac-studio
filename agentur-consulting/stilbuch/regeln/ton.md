@@ -4,7 +4,8 @@
 Gilt für: alle · seit 19.11.2026 · Auftraggeber; gewählt 30.11. von Abiel
 Regel: Die Stimme klingt wie im Studio: enthallt + Expander (Kette in `technik.md` Ton), Atmer heraus. Bei jeder neuen Stimme eine Hörprobe vorher/nachher geben, bevor sie in die Timeline kommt.
 Warum: Abiel hört Hall sofort; Claude hört gar nichts.
-Erfüllt, wenn: Abiel die Hörprobe bestätigt hat.
+Bekräftigt: Abiel 04.12. (VSL v2, nur Hochpass + leichtes Entrauschen): „Das Audio ist schrecklich. Da bitte irgendwie Studio Sound mit reinbekommen, damit das geil klingt.“ Keine Timeline mit rohem Kameraton als Stimme.
+Erfüllt, wenn: Abiel die Hörprobe bestätigt hat und die Stimme in der Timeline durch die Studio-Kette gelaufen ist.
 
 ### TON-02 Claude kann nicht hören
 Gilt für: alle · seit 18.11.2026

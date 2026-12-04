@@ -20,9 +20,9 @@ Erfüllt, wenn: keine Form direkt zweimal hintereinander steht.
 
 ### SCH-04 Sprecher nie nur kurz
 Gilt für: alle · seit 01.12.2026 · Abiel („bitte merken“)
-Regel: Sprecher pur nur als bewusste Ruhe ab 2–2,5 s, mit sehr langsamer Fahrt. Nie als Blitzer zwischen zwei anderen Formen; dann direkt von Form zu Form. Länger als ~6 s nur, wenn nichts Passendes existiert.
-Warum: Kurze Sprecher-Blitzer wirken schlecht geschnitten.
-Erfüllt, wenn: kein Sprecher-Stück unter 2 s in der Timeline liegt.
+Regel: Sprecher pur nur als bewusste Ruhe ab 2–2,5 s, mit sehr langsamer Fahrt. Nie als Blitzer zwischen zwei anderen Formen; dann direkt von Form zu Form. Länger als ~6 s nur, wenn nichts Passendes existiert. **Auch ein Kamerawechsel ist ein neues Bild** (Abiel 04.12., VSL v2: „bei Sekunde 6.20 springst du von Cam B zurück zu Cam A und dann direkt in die Presi rein … dadurch, dass das so kurz ist … Bitte direkt dann von Cam B zu der Grafik wechseln. Das ist an vielen Stellen so.“): kein Winkelwechsel kurz vor oder nach einer Grafik, einem Beleg oder einer B-Roll; die Kamera bleibt, bis die Einblendung kommt. Jede sichtbare Einstellung zwischen zwei Schnitten (Kamerawechsel, Grafik, B-Roll) steht mindestens 2,5 s.
+Warum: Kurze Sprecher-Blitzer wirken schlecht geschnitten, auch wenn nur die Kamera wechselt.
+Erfüllt, wenn: keine sichtbare Sprecher-Einstellung unter 2,5 s in der Timeline liegt, gemessen zwischen allen Schnitten, Kamerawechseln und Einblendungen.
 
 ### SCH-05 Direkt von Form zu Form
 Gilt für: alle · seit 01.12.2026 · Abiel

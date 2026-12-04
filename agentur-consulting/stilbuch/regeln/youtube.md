@@ -16,9 +16,9 @@ Erfüllt, wenn: die Timeline mit Originalclips an Abiel geht, nicht ein fertiger
 
 ### YT-03 Sneak Peek im Intro
 Gilt für: YouTube · seit 25.11.2026 · Auftraggeber
-Regel: Bei „in diesem Video zeige ich dir …“ 3–6 der stärksten Grafik-Stellen schnell hintereinander, kleiner (70–80 %) auf unscharfem Hintergrund, evtl. mit Glow: „voll mit Mehrwert“, aber nicht ablesbar, nicht zu schnell. Intro-B-Rolls: Sprecher fokussiert mit Menschen (Team, Kunden, S-Tier-Shots), nicht random.
+Regel: Bei „in diesem Video zeige ich dir …“ 3–6 der stärksten Grafik-Stellen schnell hintereinander, kleiner (70–80 %) auf unscharfem Hintergrund, evtl. mit Glow: „voll mit Mehrwert“, aber nicht ablesbar, nicht zu schnell. **Als Match Cuts** (Abiel 04.12., VSL v2: „viel, viel schnellere Match Cuts, also … die UI ist genauso groß wie die andere, aber auch nicht so viel wegschneiden, zum Beispiel bei dem Kalender oder bei dem Inbox“): jedes Fenster gleich groß und an derselben Stelle, harter Schnitt, kein Ein- und Ausblenden je Moment, Inhalt möglichst ganz (Fensterform nach den Quellen wählen, nur wenig beschneiden), keine Schrift dazu. Intro-B-Rolls: Sprecher fokussiert mit Menschen (Team, Kunden, S-Tier-Shots), nicht random.
 Warum: Der Anfang zeigt sofort, dass das Video Insights liefert.
-Erfüllt, wenn: das Intro eine erkennbare Vorschau enthält.
+Erfüllt, wenn: das Intro eine erkennbare Vorschau enthält, deren Fenster alle dieselbe Größe und Lage haben.
 
 ### YT-04 Stiltabelle des Kanals
 Gilt für: YouTube · seit 20.11.2026 · Abiel (97 Varianten bewertet, Seite `~/Agentur Consulting/YouTube-Stil`, `bewertung.json`)
@@ -122,3 +122,9 @@ Gilt für: VSL (Danke-Seite und ähnliche Verkaufsvideos) · seit 04.12.2026 · 
 Regel: Nur das Intro (bis zum ersten Kapitel bzw. bis Sprecher in den Inhalt einsteigt) bekommt die volle Machart von YouTube 01 (Hook mit Grafik, Belege, Kundenwand, schnelle B-Rolls, Sneak Peek, Klang). Ab dann: keine Grafik, keine Schrift, keine B-Roll, nur Talking Head; Versprecher und Neuansätze raus, Schnitte als Wechsel zwischen Cam A und Cam B (synchron) verstecken. Grade beider Kameras angleichen.
 Warum: Ein VSL verkauft über Sprecher selbst; viel Schnitt im Body lenkt ab und wirkt wie Werbung.
 Erfüllt, wenn: nach dem Intro auf den Grafik-, Beleg- und B-Roll-Spuren nichts liegt und jeder Schnitt im Body ein Kamerawechsel ist (oder bewusst ein Punch-in auf derselben Kamera).
+
+### YT-17 Titel über dem Sprecher, nicht auf Schwarz
+Gilt für: YouTube, VSL · seit 04.12.2026 · Abiel („Dieser Titel, diese Title Card bei Sekunde 28, bitte nicht Full Black Screen, sondern mit dem Talking Head Video arbeiten.“)
+Regel: Titel- und Textkarten im Intro stehen auf dem laufenden Talking Head (Text auf der freien Seite neben Sprecher, weicher dunkler Schein auf dieser Seite, Kopf frei nach GRA-02), nicht auf einer schwarzen oder dunklen Vollfläche. Belege im Fenster dürfen weiter auf der dunklen Tafel stehen.
+Warum: Eine schwarze Vollfläche nimmt Sprecher aus dem Bild und wirkt wie eine Folie.
+Erfüllt, wenn: keine Titel- oder Textkarte das ganze Bild abdeckt.
