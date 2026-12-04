@@ -116,3 +116,9 @@ Gilt für: YouTube · seit 25.11.2026 · Auftraggeber
 Regel: Keine Umsätze auf Kunden-Karten (Auftraggeber 25.11.). Für Ads gilt seit 30.11. PRF-06 (Kundenumsätze von der Website erlaubt); ob das auch für YouTube gilt, ist offen: bis zur Klärung keine Umsätze und die Frage melden. Bei fremden Kundenergebnissen nicht die eigene Case Study zeigen.
 Warum: des Auftraggebers Aussage zu YouTube ist nicht widerrufen.
 Erfüllt, wenn: keine Umsatzzahl auf Kunden-Karten steht.
+
+### YT-16 VSL: Intro zieht, Body nur Schnitte
+Gilt für: VSL (Danke-Seite und ähnliche Verkaufsvideos) · seit 04.12.2026 · Abiel, Nachricht aus dem Team: „im ganzen Body nicht so viel editieren … jegliche Grafiken und Schriften weg … nur Cuts: Versprecher rauscutten und Cam A und Cam B wechseln“; „Das Intro sollte … wirklich sehr, sehr attraktiv sein … Inspiration von dem ersten YouTube-Video“
+Regel: Nur das Intro (bis zum ersten Kapitel bzw. bis Sprecher in den Inhalt einsteigt) bekommt die volle Machart von YouTube 01 (Hook mit Grafik, Belege, Kundenwand, schnelle B-Rolls, Sneak Peek, Klang). Ab dann: keine Grafik, keine Schrift, keine B-Roll, nur Talking Head; Versprecher und Neuansätze raus, Schnitte als Wechsel zwischen Cam A und Cam B (synchron) verstecken. Grade beider Kameras angleichen.
+Warum: Ein VSL verkauft über Sprecher selbst; viel Schnitt im Body lenkt ab und wirkt wie Werbung.
+Erfüllt, wenn: nach dem Intro auf den Grafik-, Beleg- und B-Roll-Spuren nichts liegt und jeder Schnitt im Body ein Kamerawechsel ist (oder bewusst ein Punch-in auf derselben Kamera).

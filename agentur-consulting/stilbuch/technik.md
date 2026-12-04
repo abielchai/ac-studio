@@ -36,6 +36,17 @@ Der Look selbst: `make_lut.py <neutral> <weiss> <suffix>` baut die LUT aus dem a
 - Ausschnitt: das Longform zoomt die Kamera auf 1,10 bzw. 1,195 um (1970, 1180) im 4K-Bild; für Shorts fest 1,10 (SF-09).
 - Ton bleibt `stimme.wav` (bearbeitet), nur das Bild kommt aus dem Rohclip.
 
+### Farbangleich nach Referenzbild (04.12., VSL Danke-Seite)
+Abiel 04.12.2026: „Direkt MKL ist am besten“.
+- Soll ein Clip wie ein Referenzbild aussehen: **MKL direkt vom N-Log** (Farbverteilung als Ganzes: Mittelwert + Kovarianz in RGB),
+  aus **einem** Standbild derselben Einstellung, ohne Grund-LUT davor, **ohne** Helligkeitskurve und **ohne** Haut-Nachzug.
+  Werkzeug `~/Agentur Consulting/Farbangleich/farbangleich.py lut --verfahren mkl` → 33er-LUT für Resolve/ffmpeg; Lichter > 0,985
+  und Tiefen < 0,01 zählen für die Statistik nicht.
+- Verglichen und schlechter: Reinhard (Lab), HM-MKL-HM (färbt den weißen Tisch rosa), Hauslook + Angleich, MKL + Helligkeitskurve
+  (+ Haut 50 %): näher an den Messwerten der Referenz (Haut L 58 statt 65, Referenz 49), aber nicht gewählt.
+- Eine LUT aus einem Standbild trägt den ganzen Clip (geprüft bei 95, 160, 610 s von DSC_1578).
+- `AC_NLog_to_Look_w2.cube` (Hauslook der Ads) passt nicht auf den Dreh vom 30.11. (Cam A, Tageslicht): Fenster ausgefressen, Haut L 95.
+
 ## Ton
 
 - Stimme: ElevenLabs Voice Isolator (`el_isolate.py`, kostet, lädt Ton hoch) nimmt den Raumhall. Danach die Kette `highpass=f=70,volume=15dB,acompressor=threshold=-20dB:ratio=3:attack=5:release=120:knee=4:makeup=1,volume=8.5dB,alimiter=limit=-1.5dB`. Der Isolator liefert über 16 kHz nichts.
