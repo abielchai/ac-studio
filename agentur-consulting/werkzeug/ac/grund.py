@@ -3,8 +3,9 @@
 
 Zwischenspeicher (erste vorhandene Stelle gewinnt):
   1. Umgebungsvariable AC_SPEICHER
-  2. /Volumes/X10 PRO/Agentur Consulting/.ac-speicher   (wenn die X10 angesteckt ist)
-  3. ~/Library/Caches/agentur-consulting/ac
+  2. Einstellung `ac_speicher_platte` (Standard /Volumes/X10 PRO/Agentur Consulting/.ac-speicher), wenn deren Ordner da ist
+  3. Einstellung `ac_speicher` (Standard ~/Library/Caches/agentur-consulting/ac)
+Einstellungen: werkzeug/einstellungen.py (~/.config/agentur-consulting/einstellungen.json).
 Je Datei ein Ordner `<Name>-<Fingerabdruck>`. Der Fingerabdruck hängt nur am Inhalt (Größe + Anfang, Mitte, Ende der Datei),
 deshalb findet `ac` die Messung auch nach Umbenennen oder Verschieben wieder.
 """
@@ -18,15 +19,21 @@ import time
 from pathlib import Path
 
 HIER = Path(__file__).resolve().parent
-X10 = Path("/Volumes/X10 PRO/Agentur Consulting")
-LOKAL = Path.home() / "Library/Caches/agentur-consulting/ac"
+sys.path.append(str(HIER.parent))
+try:
+    import einstellungen as E
+    PLATTE = E.wert("ac_speicher_platte")                     # Standard: /Volumes/X10 PRO/Agentur Consulting/.ac-speicher
+    LOKAL = E.wert("ac_speicher")                             # Standard: ~/Library/Caches/agentur-consulting/ac
+except Exception:                                             # Einstellungen nicht ladbar: wie bisher
+    PLATTE = Path("/Volumes/X10 PRO/Agentur Consulting/.ac-speicher")
+    LOKAL = Path.home() / "Library/Caches/agentur-consulting/ac"
 
 
 def speicher_wurzel() -> Path:
     if os.environ.get("AC_SPEICHER"):
         p = Path(os.environ["AC_SPEICHER"]).expanduser()
-    elif X10.is_dir():
-        p = X10 / ".ac-speicher"
+    elif PLATTE and PLATTE.parent.is_dir():
+        p = PLATTE
     else:
         p = LOKAL
     p.mkdir(parents=True, exist_ok=True)

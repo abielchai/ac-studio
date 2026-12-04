@@ -9,7 +9,7 @@ grund = None
 pfad = str(ti.get("file_path", ""))
 cmd = str(ti.get("command", ""))
 if "/.claude/plugins/cache/" in pfad and "agentur-consulting" in pfad:
-    grund = "Das ist die installierte Kopie des Plugins. Nur die Quelle ändern: ~/Agentur Consulting/Plugin/agentur-consulting."
+    grund = f"Das ist die installierte Kopie des Plugins. Nur die Quelle ändern: {G.kurz(G.ARBEITSKOPIE)}."
 elif re.search(r"(^|[;&|]\s*)(sudo\s+)?rm\s", cmd) and re.search(r"X10 PRO/B-Roll|04\. B-Roll|B-Roll Grade", cmd):
     grund = "Original-B-Rolls und Grade-Ordner werden nie gelöscht (ARB-03, ARB-10). Abiel fragen."
 elif "DeleteClips" in cmd:

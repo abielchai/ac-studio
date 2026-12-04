@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Abnahme: fertige Videos eintragen, Kommentare sammeln, auf „Fertig kommentiert“ warten.
 
-Daten:  ~/Agentur Consulting/AC Studio/daten/abnahme.json  (Liste von Videos, je Video eine Version)
-Seite:  http://localhost:8800/abnahme  (das AC Studio bindet dieses Modul ein; die Seite liegt in ./seite)
+Daten:  <studio>/daten/abnahme.json  (Liste von Videos, je Video eine Version; Standard ~/Agentur Consulting/AC Studio/daten)
+Seite:  http://localhost:<port>/abnahme  (Standard 8800; das AC Studio bindet dieses Modul ein; die Seite liegt in ./seite)
+Pfade und Port: werkzeug/einstellungen.py (~/.config/agentur-consulting/einstellungen.json)
 
 Befehle:
   abnahme.py neu --datei <video> --titel "<Titel>" --art ad|shortform|longform --version v31 [--projekt <ordner>] [--pruefung "<text>"]
@@ -17,11 +18,18 @@ import argparse, fcntl, json, os, re, secrets, shutil, subprocess, sys, time
 from contextlib import contextmanager
 from pathlib import Path
 
-HEIM = Path.home() / "Agentur Consulting"
-DATEI = Path(os.environ.get("AC_ABNAHME_DATEI", HEIM / "AC Studio" / "daten" / "abnahme.json"))
-CACHE = Path(os.environ.get("AC_ABNAHME_CACHE", HEIM / "AC Studio" / "cache" / "abnahme"))
+sys.path.append(str(Path(__file__).resolve().parent.parent))
+try:                                     # Pfade aus den Einstellungen; Standard = Abiels Mac
+    import einstellungen as _E
+    _DATEN, _CACHE, _URL = _E.studio_daten(), _E.studio_cache(), _E.studio_url()
+except Exception:                        # Einstellungen nicht ladbar (z. B. ältere Studio-Kopie): wie bisher
+    _DATEN = Path.home() / "Agentur Consulting" / "AC Studio" / "daten"
+    _CACHE = _DATEN.parent / "cache"
+    _URL = "http://localhost:8800"
+DATEI = Path(os.environ.get("AC_ABNAHME_DATEI", _DATEN / "abnahme.json"))
+CACHE = Path(os.environ.get("AC_ABNAHME_CACHE", _CACHE / "abnahme"))
 SEITE = Path(__file__).resolve().parent / "seite"
-URL = "http://localhost:8800/abnahme"
+URL = _URL + "/abnahme"
 FFMPEG = shutil.which("ffmpeg") or "/opt/homebrew/bin/ffmpeg"
 FFPROBE = shutil.which("ffprobe") or "/opt/homebrew/bin/ffprobe"
 STATUS = ("neu", "kommentiert", "in-arbeit", "abgenommen")

@@ -4,7 +4,7 @@
   ac gesicht DATEI [--bei T | --von A --bis B] [--json] [--neu]   wo sind Gesicht, Augen, Kopf (Sperrzone)
   ac worte   DATEI [--pausen S] [--suche WORT] [--json] [--neu]   Transkript mit Wortzeiten und Pausen
   ac bogen   DATEI [--anzahl N] [--von A --bis B] [--gesicht]     ein Bild mit N Standbildern und Zeitstempeln
-  ac pruefen EXPORT [--json]                                      Prüfung nach dem Export (Gesicht frei, Ton, Schwarzbilder)
+  ac pruefen EXPORT [--art ad|short|youtube] [--json]            Prüfung nach dem Export (Gesicht frei, Ton, Schwarzbilder, Regeln)
   ac speicher [DATEI]                                             wo die Messungen liegen
 
 Ausführliche Anleitung: werkzeug/ac/ANLEITUNG.md
@@ -61,7 +61,9 @@ def main(argv=None):
 
     r = u.add_parser("pruefen", help="Export prüfen")
     r.add_argument("datei")
-    r.add_argument("--json", action="store_true")
+    r.add_argument("--json", action="store_true", help="Messwerte und Bewertung als JSON (ohne Bild-Rohdaten)")
+    r.add_argument("--alles", action="store_true", help="mit --json: auch Gesichter und Schrift je Bild")
+    r.add_argument("--art", choices=["ad", "short", "youtube", "ton"], help="Videoart festlegen (sonst erkannt an Ordner/Name/Format)")
     r.add_argument("--neu", action="store_true")
 
     s = u.add_parser("speicher", help="Speicherort anzeigen")

@@ -13,7 +13,7 @@ ansehen. Ein Bild kostet so viel wie eine Seite Text und muss jedes Mal neu ange
 | `ac gesicht` | Gesicht, Augen, Kopf-Sperrzone, alle 0,1 s | bevor Text oder Grafik über eine A-Roll kommt; beim Ausschnitt 16:9 → 9:16 | 102 s 4K: 22 s · 80 s 6K: 46 s |
 | `ac worte` | Transkript mit Zeit für jedes Wort, Pausen | zu Beginn jedes Schnitts mit Sprache | 102 s Ton: 18 s |
 | `ac bogen` | ein Bild mit 12 Standbildern und Zeitstempel | wenn doch hingeschaut werden muss | 4 s |
-| `ac pruefen` | Schrift auf dem Gesicht, Lautheit, Schwarzbilder, Stille | nach jedem Export, vor der Abnahme | 65 s Ad: 6 s |
+| `ac pruefen` | Schrift auf dem Gesicht, Format, Stilbuch-Grenzwerte je Videoart, Ton (Lautheit, Musik gegen Stimme, Sprünge, Knackser, Phase) | nach jedem Export, vor der Abnahme | 95 s Ad: 17 s |
 
 Ein zweiter Aufruf für denselben Clip kommt aus dem Speicher und dauert unter einer Zehntelsekunde.
 
@@ -31,7 +31,7 @@ Niemand muss sie von Hand aufrufen. Die Skills benutzen sie von selbst:
 ```
 Rohmaterial ──► ac worte    (was wird wann gesagt?)          ──► Claude plant den Schnitt
             └─► ac gesicht  (wo ist Platz für Text/Grafik?)  ──► Claude setzt Text, Grafik, Ausschnitt
-Export      ──► ac pruefen  (Gesicht frei? Ton? Schwarz?)    ──► Fehler beheben, dann Abnahme-Seite
+Export      ──► ac pruefen  (Gesicht frei? Ton? Stilbuch?)   ──► Fehler beheben, dann Abnahme-Seite
 Unsicher?   ──► ac bogen    (ein Bild statt zwanzig)
 ```
 
@@ -118,29 +118,117 @@ der Pfad wird ausgegeben. Mit `--gesicht` lässt sich die Messung von `ac gesich
 ### `ac pruefen` – ist der Export sauber?
 
 ```bash
-ac pruefen Export.mp4          # Bericht; Rückgabewert 1, wenn es Fehler gibt
-ac pruefen Export.mp4 --json   # alles, auch jede erkannte Schriftzeile mit Zeit und Ort
+ac pruefen Export.mp4              # Bericht; Rückgabewert 1, wenn es Fehler gibt
+ac pruefen Export.mp4 --art short  # Videoart selbst setzen (ad, short, youtube, ton), sonst erkennt ac sie
+ac pruefen Export.mp4 --json       # alles als JSON: Bewertung, Ton-Messwerte (ton_mess), jede Schriftzeile mit Zeit und Ort
+ac pruefen Export.mp4 --json --alles   # dazu die Rohdaten (Gesichter und Schrift je Bild, Lautheit alle 0,1 s)
+ac pruefen Ton.wav                 # reine Tondatei: nur die Ton-Prüfungen
 ```
 
 ```
-Prüfung: Ad01_Terminkalender_A_v6.mp4 · 1080×1920 · 30.0 fps · 64.8 s
+Prüfung: KI ist eine Ausrede Split v8.mp4 · 1080×1920 · 29.97 fps · 38.7 s · Art: Short (Ordner/Name; ändern mit --art)
 ✓ Keine Schrift über dem Gesicht
-✓ Ton -13.9 LUFS, Spitze -1.5 dBTP
 ✓ Keine Schwarzbilder im Video
-! Schrift in den obersten 250 px 0:26.6–0:31.0: „Vier Bausteine, die aus einer kalten Mail einen“ (BLD-07; Shorts-Titel erlaubt)
-· Ohne Gesicht: 0:00.0–0:01.8, 0:38.4–0:42.6
-Ergebnis: 0 Fehler, 1 Hinweise
+✓ Ton -13.6 LUFS, Spitze -1.5 dBTP
+✗ Stimme der Endkarte -14.8 LUFS, davor -12.9 LUFS: -1.9 LU (Ziel ± 1.0 LU, ab 0:35.0) (SF-10)
+· Ton gemessen (nicht gehört): Stimme -13.5 LUFS beim Sprechen, Pausen/Musik -40.2 LUFS (Abstand 26.7 dB; …), LRA 3.9 LU, Mono -0.0 dB, …
+· Ausblendung: Schwarz am Ende 0:38.5–0:38.7 (0.2 s)
+· Gesicht im Median 0.4 % aus der Mitte (SF-07 < 2 %)
+· Hook-Titel bei 0,5 s: „faule Ausrede“
+Ergebnis: 1 Fehler, 0 Hinweise
 ```
 
-| Zeichen | Bedeutung | Was geprüft wird |
+**Videoart.** Welche Regeln gelten, hängt an der Art. `ac` erkennt sie so: Querformat → YouTube; Ordner `02. Ads` oder
+`Ads`, oder ein Name wie „A03 …“ → Ad; Ordner mit „Short“ oder „Reel“ → Short; sonst Hochformat bis 60 s → Short, länger → Ad.
+Die erste Zeile sagt, was erkannt wurde und warum. Passt es nicht: `--art`.
+
+**Fehler, Hinweise, Info.** Ein Fehler (✗) gibt es nur, wo das Stilbuch einen klaren Grenzwert nennt. Alles andere ist ein
+Hinweis (!): ansehen oder anhören, dann entscheiden. Die Grenzen für Hinweise ohne Stilbuch-Wert sind an den abgenommenen
+Videos geeicht (04.12.2026, siehe unten) und stehen oben in `pruefen.py` und `ton.py`.
+
+| Zeichen | Was | Gilt für | Grenze (Quelle) |
+|---|---|---|---|
+| ✗ Fehler | Schrift über einem Gesicht in Sprechergröße, ab 2 Bildern (0,4 s) | alle | mehr als 4 % der Gesichtsfläche (GRA-02, CAP-03) |
+| ✗ Fehler | Lautheit, Spitze | alle | −14 ± 1 LUFS, Spitze unter −1 dBTP (TON-03) |
+| ✗ Fehler | Übersteuert: Abtastwerte am Vollausschlag | alle | ein einziger Wert reicht (TON-03) |
+| ✗ Fehler | Schwarzbild mitten im Video | alle | ab 1 Bild (0,03 s) |
+| ✗ Fehler | Format | Ad, Short | Ad 9:16 (AD-01), Short 1080×1920 (SF-06) |
+| ✗ Fehler | Gesicht nicht mittig | Short | Median über 2 % der Breite aus der Mitte (SF-07); nur wenn Sprecher in ≥ 30 % der Bilder groß zu sehen ist |
+| ✗ Fehler | Stimme der Endkarte anders laut als davor | Short | ± 1 LU (SF-10) |
+| ! Hinweis | Schrift streift ein Gesicht nur 1 Bild lang | alle | meist Bewegung/Unschärfe – ansehen |
+| ! Hinweis | Schrift ragt in Haare oder Kinn (Kopf-Sperrzone) | alle | mehr als 25 % der Gesichtsgröße tief (GRA-02) |
+| ! Hinweis | Schrift oben | Ad, Short, YouTube | Ad: oberste 250 px (BLD-07); Short: oberste 110 px (SF-06); YouTube: kleine Zeilen im obersten Siebtel (YT-10) |
+| ! Hinweis | Zeile breiter als 72 % des Bilds (Untertitel-Größe, wechselnd) | alle | CAP-01 |
+| ! Hinweis | Gesicht verschwindet kurz und kommt an derselben Stelle wieder | alle | bis 1,5 s – verdeckt eine Grafik? |
+| ! Hinweis | harter Schnitt am Sprecher, Lage und Größe fast gleich | alle | Jump-Cut? (SCH-09, SF-08) |
+| ! Hinweis | Dauer; Sprecher erst spät im Bild | Ad | 30–95 s (AD-01); Sprecher nach höchstens 1 s (AD-02) |
+| ! Hinweis | kein CTA in den letzten 10 s gelesen | Ad, Short | Ad „Mail“ (PRF-09), Short „Link“ (SF-10) |
+| ! Hinweis | kein großer Titel bei 0,5 s | Short | SF-11 |
+| ! Hinweis | Musik/Bett zu laut gegen die Stimme | alle | Short unter 18 dB, sonst unter 12 dB Abstand (TON-04, geeicht) |
+| ! Hinweis | Lautstärkesprung | alle | Stimme 3 s gegen 3 s davor ab 6 dB; Gesamtpegel ab 8 dB |
+| ! Hinweis | Stimme in einem 5-s-Abschnitt anders laut | alle | ab 4 dB vom Median der Stimme |
+| ! Hinweis | Knackser (harter Schnitt im Ton) | alle | Impuls über 16,5 kHz, ≥ −50 dBFS und 25 dB über der Umgebung |
+| ! Hinweis | Loch: Ton fällt hart ganz weg | alle | 20 ms – 1,5 s unter −60 dBFS, davor und danach Ton |
+| ! Hinweis | Phase: in Mono deutlich leiser | alle | ab 6 dB Verlust oder Korrelation unter 0,2 |
+| ! Hinweis | Kanäle ungleich laut; Gleichspannung | alle | über 3 dB; DC über 1 % |
+| ! Hinweis | Stille | alle | ab 1,5 s unter −45 dB |
+| · Info | Ton-Messwerte, Endkarte, Gesicht-Mitte, Hook-Titel, Ausblendung am Ende (bis 0,5 s Schwarz), Stellen ohne Gesicht, Zahl der harten Schnitte | | |
+
+**Die Ton-Prüfung** (`ton.py`, Regel TON-02: Claude kann nicht hören, also wird gemessen und das gesagt). Alles läuft auf dem
+Rechner mit ffmpeg, numpy und scipy, ohne Internet:
+
+- **Lautheit** wie EBU R128: Gesamtlautheit, Spitze (True Peak) und Lautheitsumfang (LRA) von ffmpeg; dazu eigene Kurzzeit-Reihen
+  (400 ms und 3 s, alle 0,1 s) mit demselben Filter. Für Instagram und YouTube passt −14 LUFS (TON-03).
+- **Wann wird gesprochen?** Aus `ac worte`, wenn es für die Datei schon gemessen ist, sonst mit dem Sprachfilter (Silero-VAD), der
+  bei faster-whisper dabei ist. Ist ein Kanal verpolt, hört der Filter nur den lauteren Kanal.
+- **Musik gegen Stimme**: Lautheit beim Sprechen gegen den Median der Lautheit in sicheren Sprechpausen (Musik, Geräusche, Raum).
+  Der Median, damit ein einzelnes Geräusch in einer Pause nicht alles verschiebt.
+- **Sprünge**: Stimme je 3 s gegen die 3 s davor; Gesamtpegel 1,5 s danach gegen 1,5 s davor (Anfang und letzte 3 s ausgenommen).
+- **Übersteuerung**: Abtastwerte am Vollausschlag. **Knackser**: kurze Impulse über 16,5 kHz. Die Stimme aus dem ElevenLabs-Isolator
+  hat dort nichts, ein harter Schnitt im Ton schon. **Loch**: der Ton bricht hart unter −60 dBFS ab und kommt wieder;
+  weich ausklingende Musik vor einem Schnitt zählt nicht.
+- **Stereo**: Korrelation links/rechts, wie viel leiser die Stimme in Mono wird (Handy-Lautsprecher), Pegelunterschied der Kanäle.
+- **Endkarte (Short)**: Stimme ab dem letzten Satz (Endkarte im Bild ohne Sprecher, sonst letzter kurzer Sprechblock) gegen die 15 s davor.
+
+**So klingt ein abgenommenes Video in Zahlen** (Eichung 04.12.2026 an den abgenommenen Shorts Split v8 und v4 aus YouTube 01,
+dazu die neun Ads v30 als Gegenprobe):
+
+| | Abgenommene Shorts (9) | Ads v30 (9) |
 |---|---|---|
-| ✗ Fehler | vor der Abnahme beheben | Schrift bedeckt ein Gesicht in Sprechergröße · Lautheit außerhalb −14 ± 1 LUFS · Spitze über −1 dBTP · Schwarzbild mitten im Video |
-| ! Hinweis | ansehen und dann entscheiden | Schrift berührt Haare oder Kinn · Gesicht verschwindet bis 1,5 s und kommt an derselben Stelle wieder (verdeckt eine Grafik?) · Untertitel-große Schrift in den obersten 250 px (BLD-07) · Stille ab 1,5 s · Schwarz am Ende |
-| · Info | zur Orientierung | Stellen ohne Gesicht (B-Roll, Vollbild-Grafik, Endkarte) |
+| Gesamt | −13,5 bis −14,3 LUFS, Spitze −1,5 bis −2,0 dBTP | −13,7 bis −14,7 LUFS, Spitze −0,6 (A09) bis −2,0 dBTP |
+| Stimme beim Sprechen | −13,4 bis −14,1 LUFS | −13,5 bis −14,4 LUFS |
+| Musik/Pausen (Median) | −35,4 bis −40,2 LUFS | −28,0 bis −36,2 LUFS |
+| Abstand Stimme–Bett | 21,6 bis 26,7 dB | 14,2 bis 22,7 dB |
+| Lautheitsumfang (LRA) | 2,0 bis 4,0 LU | 1,9 bis 2,9 LU |
+| größter Sprung Stimme (3 s) | 2,5 bis 4,4 dB | 2,4 bis 3,9 dB |
+| Endkarte gegen davor | −0,8 bis +0,6 LU (KI ist eine Ausrede: −1,9) | – |
+| Mono-Verlust, Korrelation | 0 dB, 0,986–1,0 | 0 dB, 0,986–0,989 |
+| Knackser, Löcher | keine | keine |
 
-Die Grenzwerte stammen aus dem Stilbuch (ton.md, bild-und-kamera.md) und stehen oben in `pruefen.py`.
+**Das Ton-Experiment** (`tests/ton_experiment.py`): In den Ton eines abgenommenen Shorts werden absichtlich Fehler eingebaut,
+dann läuft `ac pruefen` darüber. Jede Fehlerart muss gefunden werden, das unveränderte Original darf keine Ton-Meldung bekommen.
 
-**Das Experiment, mit dem die Prüfung getestet wurde.** In ein abgenommenes Short (0 Fehler) wurden absichtlich zwei Fehler
+```bash
+~/.venvs/ac/bin/python werkzeug/ac/tests/ton_experiment.py [VIDEO] [--ordner DIR]   # Rückgabewert 0 = alles gefunden
+```
+
+| Eingebaut | Gefunden als | Messwert (Short „200 Anrufe 2 Termine“) |
+|---|---|---|
+| nichts (Original) | – | Abstand Stimme–Bett 24,8 dB |
+| Musikfläche, Bett etwa +10 dB | Musik zu laut | Abstand 13,8 dB (Grenze Short 18) |
+| 6 s lang 8 dB leiser, hart | Lautstärkesprung, Stimme ungleich | |
+| +9 dB, hart abgeschnitten | übersteuert, Lautheit, Spitze | −5,8 LUFS |
+| rechter Kanal verpolt | Phase | in Mono −32,4 dB |
+| rechter Kanal stumm | Kanäle ungleich, Lautheit | |
+| 5 harte Schnitte im Ton | Knackser | alle 5 Stellen |
+| 3 × 80 ms Stille | Loch | alle 3 Stellen |
+| Endkarte 4 dB leiser | Stimme der Endkarte (Fehler) | |
+| alles 6 dB leiser | Lautheit (Fehler) | −20,0 LUFS |
+
+Ergebnis: 10 von 10 gefunden, das Original sauber; dasselbe mit dem Short „Branding macht dich nicht 7-stellig“. Die Testdateien
+sind nur Ton (AAC 320 kbit/s wie die Exporte) und landen in einem eigenen Ordner mit eigenem Zwischenspeicher.
+
+**Das Bild-Experiment.** In ein abgenommenes Short (0 Fehler) wurden absichtlich zwei Fehler
 eingebaut: einmal eine Schriftzeile quer über das Gesicht (Sekunde 2 bis 4), einmal eine blaue Fläche ohne Text auf das Gesicht
 (Sekunde 2 bis 3). `ac pruefen` fand beide an genau der richtigen Stelle: die Schrift als Fehler (Rückgabewert 1), die Fläche als
 Hinweis, weil das Gesicht kurz verschwindet und danach an derselben Stelle wieder auftaucht. Die Untertitel (unten) zählen nicht,
@@ -169,7 +257,10 @@ ersten Aufruf übersetzt und nach jeder Änderung an `vision.swift` neu gebaut (
   Person im Hintergrund. Lücken bis 0,5 s werden überbrückt und als `geschaetzt` markiert. Über 0,3 s wird geglättet, aber nie über
   einen Schnitt hinweg.
 - `ac pruefen` nimmt 5 Bilder je Sekunde, sucht Gesichter **und** Schriftzeilen und vergleicht ihre Flächen. Parallel misst ffmpeg die
-  Lautheit (EBU R128 mit True Peak), Stille und Schwarzbilder.
+  Lautheit (EBU R128 mit True Peak), Stille, Schwarzbilder und harte Schnitte (`scdet`), und `ton.py` rechnet die Ton-Prüfung.
+  Gespeichert werden die Rohdaten; bewertet wird bei jedem Aufruf neu, deshalb kostet `--art` keine neue Messung.
+  Die Prüf-Datei trägt eine Versionsnummer im Inhalt und im Namen (jetzt `pruefung-2.json`): Ältere Messungen werden beim nächsten
+  Aufruf von selbst neu gemessen, und eine ältere `ac`-Fassung, die noch `pruefung.json` liest, stolpert nicht über das neue Format.
 
 **Worte** erkennt faster-whisper (Modell `medium`, Deutsch). Es läuft auf dem Grafikchip des Mac (MPS), etwa 4,5-mal so schnell wie
 auf der CPU. Geht das nicht, läuft es auf der CPU. Ein Sprachfilter (VAD) überspringt lange Stille, damit Whisper dort nichts
@@ -177,7 +268,8 @@ erfindet. Whisper zerlegt Bindestrich-Wörter, `ac` setzt sie wieder zusammen. D
 eine neue Zeile nach einem Satzende, nach einer Pause ab 0,45 s oder nach 14 Worten.
 
 **Der Zwischenspeicher** liegt auf der X10 (`/Volumes/X10 PRO/Agentur Consulting/.ac-speicher`), wenn sie angesteckt ist, sonst unter
-`~/Library/Caches/agentur-consulting/ac`. Mit der Umgebungsvariable `AC_SPEICHER` lässt sich ein anderer Ort festlegen. Je Datei gibt
+`~/Library/Caches/agentur-consulting/ac`. Mit der Umgebungsvariable `AC_SPEICHER` lässt sich ein anderer Ort festlegen; auf Dauer
+über die Einstellungen `ac_speicher_platte` und `ac_speicher` (`werkzeug/einstellungen.py`). Je Datei gibt
 es einen Ordner `<Name>-<Fingerabdruck>`. Der Fingerabdruck hängt nur am Inhalt (Größe und je 1 MB vom Anfang, aus der Mitte und vom
 Ende), deshalb findet `ac` eine Messung auch nach Umbenennen oder Verschieben wieder. Ändert sich die Datei (neuer Export), gibt es
 einen neuen Fingerabdruck und eine neue Messung.
@@ -187,7 +279,7 @@ einen neuen Fingerabdruck und eine neue Messung.
 | `info.json` | Pfade, unter denen die Datei gesehen wurde |
 | `gesicht.json` | Spur alle 0,1 s und Abschnitte |
 | `worte-<modell>-<sprache>.json` | Worte und Whisper-Sätze |
-| `pruefung.json` | Bericht und alle erkannten Schriftzeilen |
+| `pruefung-2.json` | Rohdaten (Gesichter und Schrift je Bild, Ton-Messwerte, Lautheit alle 0,1 s) und die letzte Bewertung (`pruefung.json` = Format bis 0.8.0) |
 | `bogen_*.jpg` | Kontaktbögen |
 
 **Koordinaten** in den JSON-Dateien gehen von 0 bis 1, mit dem Ursprung oben links, bezogen auf das Bild, wie es abgespielt wird
@@ -197,6 +289,9 @@ einen neuen Fingerabdruck und eine neue Messung.
 
 ## Einrichten auf einem anderen Mac
 
+Am einfachsten mit dem Skill `einrichten` („richte das Plugin ein“): er prüft alles Folgende und sagt, was fehlt
+(`python3 werkzeug/einrichten/einrichten.py pruefen`). Von Hand:
+
 Voraussetzungen: macOS mit Swift (`xcode-select --install`), ffmpeg (`brew install ffmpeg`), Python 3 mit `numpy`, `pillow` und
 `faster-whisper`.
 
@@ -204,7 +299,8 @@ Voraussetzungen: macOS mit Swift (`xcode-select --install`), ffmpeg (`brew insta
 python3 -m venv ~/.venvs/ac && ~/.venvs/ac/bin/pip install numpy pillow faster-whisper
 ```
 
-`ac` sucht Python in dieser Reihenfolge: Umgebungsvariable `AC_PYTHON`, `~/.venvs/ac/bin/python`, `python3`. Beim ersten
+`ac` sucht Python in dieser Reihenfolge: Umgebungsvariable `AC_PYTHON`, Einstellung `python` in
+`~/.config/agentur-consulting/einstellungen.json`, `~/.venvs/ac/bin/python`, `python3`. Beim ersten
 `ac worte` lädt faster-whisper das Modell einmal herunter (medium etwa 1,5 GB, liegt danach in `~/.cache/huggingface`).
 
 ## Einstellen
@@ -213,7 +309,8 @@ python3 -m venv ~/.venvs/ac && ~/.venvs/ac/bin/pip install numpy pillow faster-w
 |---|---|
 | Fachwörter für die Spracherkennung | `fachworte.txt` |
 | Rand der Kopf-Sperrzone, Messabstand, Lückenbrücke | oben in `gesicht.py` (`KOPF_RAND`, `SCHRITT`, `LUECKE_MAX`) |
-| Grenzwerte der Prüfung (LUFS, Spitze, obere Sperrzone, Sprechergröße) | oben in `pruefen.py` |
+| Grenzwerte der Prüfung (obere Sperrzone, Sprechergröße, Kopf-Tiefe, Zeilenbreite, Ad-Dauer) | oben in `pruefen.py` |
+| Grenzwerte der Ton-Prüfung (LUFS, Spitze, Musik-Abstand je Art, Sprünge, Knackser) | oben in `ton.py` |
 | Speicherort | Umgebungsvariable `AC_SPEICHER` |
 
 Nach einer Änderung, die die Messung betrifft, mit `--neu` neu messen.
@@ -225,7 +322,13 @@ Nach einer Änderung, die die Messung betrifft, mit `--neu` neu messen.
   Gesicht verschwindet kurz, das gibt einen Hinweis. Grafik, die das Gesicht nur teilweise bedeckt, bleibt unbemerkt.
 - Die Schrifterkennung liest kursive oder sehr kleine Grafiktexte manchmal falsch („Must-have“ als Zeichensalat). Für die Frage
   „liegt da Schrift?“ reicht das; für Rechtschreibung zählt das Transkript.
-- Die Hinweise zur oberen Sperrzone gelten für Feed-Videos. Shorts-Titel dürfen dort stehen (SF-10).
+- Die obere Sperrzone hängt an der Videoart: Ad 250 px (BLD-07), Short 110 px, weil im Split die Grafik oben steht (SF-06).
+- Ton wird **gemessen, nicht gehört** (TON-02). Ob die Musik gefällt, ob die Stimme hallt (TON-01), ob ein Geräusch zweimal
+  hintereinander kommt (TON-05), sagt die Messung nicht. Knackser findet sie nur, weil die Isolator-Stimme über 16,5 kHz leer ist;
+  hat ein Ton dort Inhalt (z. B. Musik mit Becken), steht in der Ton-Zeile „Knackser nicht prüfbar“.
+- Die Schrifterkennung liest Belege (Screenshots, Präsentationen) mit. Hinweise „Zeile breiter als 72 %“ oder „Schrift oben“ sind
+  bei Ads oft Beleg-Text und kein Untertitel: ansehen.
+- Bewegung, Kurven, Takt (SCH-02, SCH-07), Farbe und Geschmack prüft `ac pruefen` nicht.
 - Die Sperrzone ist eine Schätzung aus dem Gesichtsrahmen. Bei sehr voluminösen Haaren oder Mützen mit `ac bogen --gesicht` nachsehen.
 
 ## Dateien
@@ -240,7 +343,9 @@ werkzeug/ac/
 ├─ worte.py        ac worte
 ├─ fachworte.txt   Fachwörter für ac worte
 ├─ bogen.py        ac bogen
-├─ pruefen.py      ac pruefen
+├─ pruefen.py      ac pruefen (Bild, Stilbuch-Grenzwerte, Bewertung)
+├─ ton.py          Ton-Messung für ac pruefen
+├─ tests/          ton_experiment.py: eingebaute Tonfehler müssen gefunden werden
 ├─ bilder/         Bilder dieser Seite (Gesichter verpixelt)
 └─ ANLEITUNG.md    diese Seite
 ```

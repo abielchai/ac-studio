@@ -8,12 +8,12 @@ cmd = (d.get("tool_input") or {}).get("command", "")
 antwort = d.get("tool_response")
 antwort = antwort if isinstance(antwort, str) else json.dumps(antwort or "", ensure_ascii=False)
 
-m = re.search(r'"id":\s*"([^"]+)",\s*"url":\s*"http://localhost:8800/abnahme', antwort.replace('\\"', '"'))
+m = re.search(r'"id":\s*"([^"]+)",\s*"url":\s*"http://localhost:\d+/abnahme', antwort.replace('\\"', '"'))
 if m and re.search(r"abnahme\.py[\"']?\s+neu\b", cmd):
     vid = m.group(1)
     werkzeug = G.WURZEL / "werkzeug" / "abnahme" / "abnahme.py"
     G.kontext("PostToolUse",
-              f"Video ist in der Abnahme. Jetzt ohne Rückfrage: 1) http://localhost:8800/abnahme#/v/{vid} im eingebauten Browser öffnen "
+              f"Video ist in der Abnahme. Jetzt ohne Rückfrage: 1) {G.URL}/abnahme#/v/{vid} im eingebauten Browser öffnen "
               f"(mcp__Claude_Browser__navigate). 2) Im Hintergrund warten: Bash run_in_background `python3 \"{werkzeug}\" warte {vid}`. "
               "3) Abiel in einem Satz sagen, dass das Video auf der Seite liegt (mit der ehrlichen Prüf-Liste). Details: Skill `abnahme`.")
 elif re.search(r"(python\S*|deno|npx)\s[^|;&]*?(v30_export|v30_final|export_final|_render\.py|shorts_render|reels_render|kontrolle_render|hyperframes(@[\d.]+)?\s+render)", cmd):

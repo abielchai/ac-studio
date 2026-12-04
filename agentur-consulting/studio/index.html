@@ -1,0 +1,664 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AC Studio</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-5 0 30 29'%3E%3Cpath d='M11.272.694H2.565L0 22.999h8.708z' fill='%23007aff'/%3E%3Cpath d='M10.664 5.988 0 23h8.707z' fill='%23006de3'/%3E%3Cpath d='M19.365 5.988h-8.708L8.093 28.293H16.8z' fill='%2314a8ff'/%3E%3C/svg%3E">
+<!--
+  AC STUDIO. Wo ändere ich was?
+  - Seiten und Menü:   Liste SEITEN im Skript
+  - Arten von Marken:  ARTEN (Name, Farbe, Taste)
+  - Farben:            :root ganz oben
+  - Daten:             daten/broll.json (Bewertungen, Marken), daten/eingang.json (Notizen an Claude)
+-->
+<style>
+:root{--bg:#000;--panel:#0e0e10;--panel2:#17171a;--panel3:#222226;--line:rgba(255,255,255,.07);--text:#f5f5f7;--mut:#8e8e93;--mut2:#55555a;
+  --akz:#14a8ff;--akzw:rgba(20,168,255,.14);--gruen:#5fd39a;--rot:#ff6b5e;--gelb:#ffd84a;--r:22px;--kurve:cubic-bezier(.3,0,0,1)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 -apple-system,"SF Pro Text",BlinkMacSystemFont,"Inter",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;display:grid;grid-template-columns:232px 1fr;overflow:hidden;letter-spacing:-.005em;font-feature-settings:"tnum" 1}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--akz)}
+::selection{background:var(--akzw)}
+*{scrollbar-width:thin;scrollbar-color:#2a2a2e transparent}
+
+/* Seitenleiste */
+nav{background:#000;padding:20px 12px 14px;display:flex;flex-direction:column;gap:1px;position:relative;z-index:10;border-right:1px solid var(--line)}
+nav .logo{display:flex;align-items:center;gap:10px;padding:2px 10px 26px;text-decoration:none;color:var(--text)}
+nav .logo svg{display:block;height:24px;width:auto;flex:none}
+nav .gruppe{height:18px}
+nav a.p{display:flex;align-items:center;gap:12px;height:38px;padding:0 10px;border-radius:12px;color:var(--mut);text-decoration:none;font-weight:500;font-size:14px;
+  transition:color .2s,background .2s}
+nav a.p svg{width:19px;height:19px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
+nav a.p:hover{color:var(--text);background:#0e0e10}
+nav a.p.an{color:var(--text);background:var(--panel2)}
+nav a.p.an svg{stroke:var(--akz);opacity:1}
+nav a.p b{margin-left:auto;min-width:20px;height:20px;padding:0 6px;border-radius:10px;display:grid;place-items:center;font-size:11.5px;font-weight:600;color:#000;background:var(--akz)}
+nav .fuss{margin-top:auto;padding:12px 10px 4px;display:flex;flex-direction:column;gap:9px;font-size:12px;color:var(--mut)}
+nav .fuss .z{display:flex;align-items:center;gap:8px}
+nav .fuss .z span:last-child{margin-left:auto;color:var(--mut2)}
+nav .balken{height:3px;background:var(--panel3);border-radius:9px;overflow:hidden}
+nav .balken div{height:100%;background:var(--akz);width:0;transition:width .6s}
+.punkt{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--rot);flex:none}
+.punkt.ok{background:var(--gruen)}
+
+/* Inhalt */
+main{overflow:auto;height:100vh}
+.seite{padding:40px 52px 90px;max-width:1500px;margin:0 auto}
+h1{font-size:32px;font-weight:600;letter-spacing:-.028em;margin:6px 0 28px;display:flex;align-items:center;gap:12px;line-height:1.15}
+.sub{color:var(--mut);margin:-18px 0 26px;max-width:60em}
+.btn{background:var(--panel2);border:0;border-radius:999px;padding:7px 15px;cursor:pointer;white-space:nowrap;font-weight:500;transition:background .2s,transform .15s var(--kurve)}
+.btn:hover{background:var(--panel3)}
+.btn:active{transform:scale(.97)}
+.btn.haupt{background:var(--akz);color:#000;font-weight:600}
+.btn.haupt:hover{background:#3db8ff}
+.btn.klein{padding:4px 10px;font-size:12px}
+.btn.an{background:var(--text);color:#000}
+input[type=text],input[type=search],select,textarea{background:var(--panel2);border:0;border-radius:12px;padding:9px 12px;outline:none;box-shadow:0 0 0 1.5px transparent;transition:box-shadow .2s}
+input:focus,textarea:focus,select:focus{box-shadow:0 0 0 1.5px var(--akz)}
+input::placeholder,textarea::placeholder{color:var(--mut2)}
+textarea{width:100%;resize:vertical;min-height:70px}
+kbd{font:inherit;font-size:11.5px;color:var(--mut);background:var(--panel2);border-radius:5px;padding:0 5px}
+/* Info-Kreis: kleiner Text nur beim Drüberfahren */
+.i{position:relative;display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;flex:none;border-radius:50%;background:var(--panel2);font:600 11px/1 -apple-system,system-ui,sans-serif;color:var(--mut2);cursor:default;letter-spacing:0;vertical-align:middle;transition:color .2s,background .2s}
+.i:hover{color:var(--text);background:var(--panel3)}
+.i::before{content:"";position:absolute;inset:-8px}
+.i .tip{display:none;position:absolute;top:100%;left:-8px;margin-top:10px;width:max-content;max-width:380px;background:var(--panel2);border-radius:16px;padding:13px 15px;font:400 13px/1.55 -apple-system,system-ui,sans-serif;color:#d6d6da;z-index:60;white-space:normal;text-align:left;letter-spacing:0;box-shadow:0 18px 50px rgba(0,0,0,.75)}
+.i:hover .tip{display:block}
+.i.r .tip{left:auto;right:-8px}
+.i.o .tip{top:auto;bottom:100%;margin:0 0 10px}
+.i .tip.breit{max-width:520px;line-height:2}
+.i .tip code{font:12px ui-monospace,Menlo,monospace;color:#fff}
+.frage{position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;z-index:100}
+.frage>div{background:var(--panel2);border-radius:22px;padding:24px;width:400px;max-width:90vw;box-shadow:0 24px 70px rgba(0,0,0,.8)}
+.frage p{margin:0 0 14px;font-size:15px}.frage input{width:100%;margin-bottom:16px;background:var(--panel3)}.frage .kn{display:flex;gap:8px;justify-content:flex-end}
+
+/* Übersicht */
+.gruss{font-size:34px;font-weight:600;letter-spacing:-.03em;margin:6px 0 4px;line-height:1.15}
+.gruss+.sub{margin:0 0 30px}
+.kacheln{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:34px}
+.kachel{background:var(--panel);border-radius:var(--r);padding:20px 22px 18px;text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:2px;transition:background .25s,transform .35s var(--kurve)}
+a.kachel:hover{background:var(--panel2);transform:translateY(-2px)}
+.kachel strong{display:block;font-size:38px;font-weight:600;letter-spacing:-.035em;line-height:1.05}
+.kachel strong.ak{color:var(--akz)}
+.kachel span{color:var(--mut);font-size:13px}
+.abschnitt{display:flex;align-items:baseline;justify-content:space-between;margin:0 2px 14px}
+.abschnitt h2{font-size:19px;font-weight:600;letter-spacing:-.015em;margin:0}
+.abschnitt a{color:var(--mut);text-decoration:none;font-size:13px}.abschnitt a:hover{color:var(--text)}
+.poster{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-bottom:36px}
+.poster a{text-decoration:none;color:inherit;background:var(--panel);border-radius:18px;padding:6px 6px 11px;transition:background .25s,transform .35s var(--kurve)}
+.poster a:hover{background:var(--panel2);transform:translateY(-2px)}
+.poster .b{aspect-ratio:9/16;border-radius:13px;background:#111 center/cover;position:relative}
+.poster .b i{position:absolute;left:8px;top:8px;width:8px;height:8px;border-radius:50%;background:var(--akz);box-shadow:0 0 0 3px rgba(0,0,0,.45)}
+.poster b{display:block;font-size:13px;font-weight:600;margin:9px 5px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.poster small{display:block;color:var(--mut);font-size:12px;margin:0 5px}
+.zwei{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.box{background:var(--panel);border-radius:var(--r);padding:22px 24px}
+.box h3{margin:0 0 10px;font-size:15px;font-weight:600;letter-spacing:-.01em}
+.zeile{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line);text-decoration:none;color:var(--text);font-size:14px}
+.zeile:first-of-type{border-top:0}
+.zeile small{margin-left:auto;color:var(--mut2);font-size:12px;white-space:nowrap}
+.zeile:hover{color:#fff}
+.leer{color:var(--mut)}
+/* B-Roll Liste */
+.leiste{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:-10px 0 16px;position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:5}
+.leiste input[type=search]{width:260px}
+.leiste .zahl{color:var(--mut);margin-left:auto}
+.raster{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px 16px}
+.clip{border-radius:12px;overflow:hidden;cursor:pointer;text-decoration:none;color:inherit;display:block}
+.clip:hover .bild{outline:1.5px solid #fff}
+.clip .bild{aspect-ratio:16/9;background:#0c0c0c center/cover;position:relative;border-radius:12px;overflow:hidden;outline:1.5px solid transparent;transition:outline-color .15s}
+.clip .bild img{width:100%;height:100%;object-fit:cover;display:block}
+.clip .o{position:absolute;display:flex;gap:4px}
+.clip .o.l{top:6px;left:6px}.clip .o.r{bottom:6px;right:6px}.clip .o.lu{bottom:6px;left:6px}
+.marke{font-size:11px;font-weight:700;padding:1px 6px;border-radius:5px;background:rgba(0,0,0,.72);color:#fff}
+.marke.p9{background:var(--gruen);color:#06231a}.marke.p8{background:var(--akz);color:#001a2b}.marke.p7{background:#d9d9d9;color:#111}
+.marke.st{background:var(--gelb);color:#221a00}
+.clip .txt{padding:9px 2px 0}
+.clip .txt b{display:block;font-size:13px;font-weight:500;color:#cfcfcf;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.clip .txt span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--mut);font-size:12px;line-height:1.35;min-height:2.7em}
+/* B-Roll Detail */
+.kopf{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.kopf h1{font-size:19px;margin:0;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kopf .r{margin-left:auto;display:flex;gap:8px;align-items:center;color:var(--mut)}
+.detail{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:32px;align-items:start}
+.buehne{position:relative;background:#050505;border-radius:16px;overflow:hidden;aspect-ratio:16/9}
+.buehne video{width:100%;height:100%;display:block}
+.buehne.kontrast video{filter:contrast(1.45) saturate(1.55) brightness(1.02)}
+.buehne .hinweis{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--mut);background:#050505 center/cover;padding:30px}
+.buehne .hinweis div{background:rgba(0,0,0,.7);padding:12px 18px;border-radius:10px}
+.hoch{position:absolute;top:0;bottom:0;border:2px solid #fff;box-shadow:0 0 0 2000px rgba(0,0,0,.6);pointer-events:none;border-radius:2px}
+.steuer{display:flex;gap:8px;align-items:center;margin:10px 0;flex-wrap:wrap}
+.steuer .zeit{font:13px ui-monospace,Menlo,monospace;min-width:150px}
+.steuer .r{margin-left:auto;display:flex;gap:6px}
+.tl{position:relative;height:76px;border-radius:8px;background:#050505;overflow:hidden;cursor:pointer;user-select:none;border:1px solid var(--line);touch-action:none}
+.tl .streifen{position:absolute;inset:14px 0 0 0;background-size:100% 100%;opacity:.8}
+.tl .band{position:absolute;top:0;bottom:0;border-left:2px solid;border-right:2px solid;pointer-events:none}
+.tl .band::before{content:"";position:absolute;inset:0;background:currentColor;opacity:.22}
+.tl .band .kappe{position:absolute;top:0;left:-2px;right:-2px;height:14px;background:currentColor;pointer-events:auto;cursor:pointer}
+.tl .band.gew::before{opacity:.4}
+.tl .band.ki{border-style:dashed;color:#b99cff}
+.tl .band.ki::before{opacity:.1}
+.tl .band.offen{color:#fff;border-style:dashed}
+.tl .kopfl{position:absolute;top:0;bottom:0;width:2px;background:#fff;pointer-events:none;box-shadow:0 0 4px #000}
+.skala{display:flex;justify-content:space-between;font:11px ui-monospace,Menlo,monospace;color:var(--mut);margin-top:3px}
+.setzen{display:flex;gap:8px;align-items:center;margin:12px 0 16px;flex-wrap:wrap}
+.setzen .offen{font:13px ui-monospace,Menlo,monospace;color:var(--mut);margin-right:auto;white-space:nowrap}
+.stellen{display:flex;flex-direction:column;gap:8px}
+.stelle{background:var(--panel);border:1px solid transparent;border-left:3px solid;border-radius:12px;padding:9px 11px;display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center}
+.stelle.gew{background:#121212;border-color:#333}
+.stelle .t{font:13px ui-monospace,Menlo,monospace;cursor:pointer}
+.stelle input[type=text]{width:100%;padding:5px 8px}
+.stelle .unten{grid-column:1/-1;display:flex;gap:6px;align-items:center;flex-wrap:wrap;color:var(--mut);font-size:12px}
+.stelle input[type=range]{width:120px;accent-color:var(--akz)}
+.seitlich{display:flex;flex-direction:column;gap:22px}
+.seitlich label{display:block;font-size:13px;color:var(--mut);font-weight:500;margin-bottom:8px}
+.pkt{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}
+.pkt button{padding:6px 0;border-radius:6px;border:1px solid var(--line);background:var(--panel2);cursor:pointer;font-weight:600}
+.pkt button.an{background:#fff;color:#000;border-color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:flex-start}.chip{white-space:nowrap;line-height:1.5}
+.chip{border:1px solid var(--line);background:var(--panel2);border-radius:99px;padding:3px 10px;cursor:pointer;font-size:12.5px;color:var(--mut)}
+.chip.an{background:#f4f4f4;color:#111;border-color:#f4f4f4}
+.chip.warn.an{background:var(--rot);border-color:var(--rot);color:#000}
+.chip.neu{color:#666;border-style:dashed}
+.stern{background:none;border:0;font-size:24px;line-height:1;cursor:pointer;color:#555;padding:0 2px;transition:color .15s,transform .15s}
+.stern:hover{color:#fff}.stern.an{color:var(--gelb)}.stern:active{transform:scale(1.25)}
+.marke.fav{background:none;color:var(--gelb);font-size:17px;line-height:1;padding:0;text-shadow:0 0 5px #000,0 0 2px #000}
+.clip.gew .bild{outline:2px solid var(--akz)!important}
+.clip.gew .bild::after{content:"✓";position:absolute;top:6px;right:6px;width:20px;height:20px;border-radius:50%;background:var(--akz);color:#000;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center}
+.wahlbar{position:sticky;bottom:18px;margin:22px auto 0;width:max-content;max-width:100%;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#111;border:1px solid #2a2a2a;border-radius:14px;padding:10px 14px;box-shadow:0 14px 50px rgba(0,0,0,.8);z-index:6}
+.wahlbar b{margin-right:6px;font-weight:600}
+.seitlich label .i{margin-left:6px}
+.ki{background:var(--panel);border-radius:14px;padding:14px 16px;font-size:13px;color:var(--mut)}
+.ki b{color:var(--text);font-weight:600}
+.ki p{margin:0 0 6px}
+.hilfe{font-size:12px;color:var(--mut);line-height:2}
+.gesp{font-size:12px;color:var(--gruen);opacity:0;transition:opacity .3s}
+.gesp.da{opacity:1}
+/* Dokumente */
+.doks{display:grid;grid-template-columns:270px minmax(0,1fr);gap:26px;align-items:start}
+.doks .liste{position:sticky;top:0;max-height:calc(100vh - 150px);overflow:auto;padding-right:4px}
+.doks .liste input{width:100%;margin-bottom:10px}
+.doks .liste h4{font-size:12px;font-weight:500;color:#555;margin:18px 0 4px 9px}
+.doks .liste a{display:block;padding:6px 9px;border-radius:7px;color:var(--mut);text-decoration:none;font-size:13.5px;line-height:1.3}
+.doks .liste a:hover{color:var(--text)}
+.doks .liste a.an{background:#161616;color:var(--text)}
+.doks .liste a small{display:block;font-size:11px;opacity:.75}
+.md{max-width:820px;font-size:15px;line-height:1.62}
+.md .pfad{float:right;margin:8px 0 0 12px}.md .pfad .tip{word-break:break-all}
+.md h1{font-size:25px;margin:0 0 10px;display:block}.md h2{font-size:19px;margin:30px 0 8px;padding-top:14px;border-top:1px solid var(--line)}
+.md h3{font-size:16px;margin:22px 0 6px}.md h4{font-size:14px;margin:16px 0 4px}
+.md p{margin:0 0 12px}.md ul,.md ol{margin:0 0 12px;padding-left:22px}.md li{margin:3px 0}
+.md code{font:12.5px ui-monospace,Menlo,monospace;background:#161616;padding:1px 5px;border-radius:4px}
+.md pre{background:#080808;border:1px solid var(--line);border-radius:8px;padding:12px;overflow:auto}.md pre code{background:none;padding:0}
+.md table{border-collapse:collapse;margin:0 0 14px;font-size:13.5px;display:block;overflow:auto}
+.md th,.md td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}.md th{background:var(--panel)}
+.md blockquote{margin:0 0 12px;padding:2px 14px;border-left:3px solid var(--akz);color:var(--mut)}
+.md hr{border:0;border-top:1px solid var(--line);margin:20px 0}
+.md mark{background:rgba(255,216,74,.35);color:inherit;border-radius:2px}
+.md iframe{width:100%;height:78vh;border:1px solid var(--line);border-radius:10px;background:#000}
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.vids div{background:var(--panel);border-radius:14px;padding:8px;font-size:12px;color:var(--mut)}
+.vids video{width:100%;border-radius:6px;background:#000;max-height:380px}
+.vids b{display:block;color:var(--text);word-break:break-all}
+/* Eingang */
+.neu{display:grid;grid-template-columns:1fr auto;gap:8px;margin-bottom:18px;max-width:820px}
+.neu .u{display:flex;gap:8px;align-items:center;grid-column:1/-1}
+.eintrag{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:start;background:var(--panel);border-radius:14px;padding:10px 12px;margin-bottom:8px;max-width:820px}
+.eintrag.fertig{opacity:.45}.eintrag.fertig .tx{text-decoration:line-through}
+.eintrag small{color:var(--mut);display:block}
+.eintrag .tx{white-space:pre-wrap}
+/* Clip-Steuerung: schlicht */
+.geist{background:none;border:0;color:var(--mut);padding:5px 10px;border-radius:8px;font-size:13px;cursor:pointer;transition:color .15s,background .15s;white-space:nowrap}
+.geist:hover{color:#fff}.geist.an{color:#fff;background:#1c1c1c}
+.rund{width:36px;height:36px;border-radius:50%;border:0;background:#fff;color:#000;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0 0 0 1px;transition:transform .12s}
+.rund:active{transform:scale(.92)}
+.steuer{margin:14px 0 12px;gap:12px;flex-wrap:nowrap}
+.steuer .zeit{font:500 14px ui-monospace,Menlo,monospace;min-width:0;letter-spacing:-.02em}.steuer .zeit span{color:#555}
+.steuer .r{gap:2px;align-items:center}
+.tl{height:58px;border:0;border-radius:12px;background:#0c0c0c;overflow:visible}
+.tl .streifen{inset:0;opacity:.5;border-radius:12px}
+#baender{position:absolute;inset:0;border-radius:12px;overflow:hidden}
+.tl .band{border:0}
+.tl .band::before{opacity:.38}
+.tl .band.gew::before{opacity:.6}
+.tl .band .kappe{left:0;right:0;height:4px}
+.tl .band .kappe::after{content:"";position:absolute;left:0;right:0;top:0;height:16px}
+.tl .band.ki{top:auto;height:3px;bottom:0;color:#a78bfa;padding:0;background:none;border-radius:0}
+.tl .band.ki::before{opacity:.9}
+.tl .band.offen{color:#fff;border:0;box-shadow:inset 1.5px 0 #fff,inset -1.5px 0 #fff}
+.tl .band.offen::before{opacity:.16}
+.tl .kopfl{top:-4px;bottom:-4px;width:2px;border-radius:2px;margin-left:-1px;box-shadow:0 0 6px rgba(0,0,0,.9)}
+.setzen{margin:14px 0 6px;gap:14px;flex-wrap:nowrap;min-height:34px}
+.seg{display:flex;background:#141414;border-radius:10px;padding:3px;flex:none}
+.seg button{background:none;border:0;color:var(--mut);padding:5px 16px;border-radius:8px;cursor:pointer;font-weight:500;transition:color .15s,background .15s}
+.seg button:hover{color:#fff}.seg button.an{background:#2a2a2a;color:#fff}
+.setzen .offen{margin-right:0;flex:1;font-size:13px;color:#aaa}
+.arten{display:flex;gap:2px;transition:opacity .2s}.arten.aus{opacity:.35}
+.geist.art::before,.stelle .t::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--f);margin-right:8px;vertical-align:1px}
+.geist.art:hover{background:#1c1c1c}
+.stellen{gap:0;margin-top:8px}
+.stelle{background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:10px 0;gap:8px 12px}
+.stelle.gew{background:none}
+.stelle .t{color:#aaa;white-space:nowrap}.stelle.gew .t{color:#fff}
+.stelle input[type=text]{background:none;border:0;padding:4px 0;border-radius:0}
+.stelle .unten{display:none;padding-left:16px}.stelle.gew .unten{display:flex}
+.stelle select{padding:3px 8px;font-size:12px}
+.stelle input[type=range]{accent-color:#fff}
+
+/* ---- App-Look 03.12.: Feinschliff der Unterseiten ---- */
+.leiste{background:rgba(0,0,0,.82);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);margin:-12px -4px 18px;padding:12px 4px}
+.chip{background:var(--panel2);border:0;padding:4px 11px}
+.chip.an{background:var(--text);color:#000}
+.chip.neu{background:none;box-shadow:inset 0 0 0 1px var(--panel3)}
+.clip .bild{border-radius:14px}
+.clip:hover .bild{outline-color:rgba(255,255,255,.85)}
+.seg{background:var(--panel2);border-radius:999px}
+.seg button{border-radius:999px}
+.seg button.an{background:var(--panel3)}
+.pkt button{background:var(--panel2);border:0;border-radius:8px}
+.pkt button.an{background:var(--text)}
+.tl{background:var(--panel)}
+.buehne{background:var(--panel);border-radius:22px}
+.ki{background:var(--panel);border-radius:18px}
+.wahlbar{background:var(--panel2);border:0;border-radius:18px}
+.doks .liste{background:var(--panel);border-radius:var(--r);padding:12px;max-height:calc(100vh - 160px)}
+.doks .liste input{background:var(--panel2)}
+.doks .liste h4{color:var(--mut2);font-weight:600;font-size:11.5px;letter-spacing:.02em;margin:16px 0 4px 10px}
+.doks .liste a{border-radius:10px;padding:7px 10px}
+.doks .liste a.an{background:var(--panel2)}
+.md code{background:var(--panel2)}
+.md pre{background:var(--panel);border:0;border-radius:14px}
+.md th{background:var(--panel)}
+.md iframe{border:0;border-radius:18px}
+.vids div{border-radius:18px}
+.eintrag{border-radius:16px;padding:12px 14px}
+.eintrag input[type=checkbox]{accent-color:var(--akz);width:16px;height:16px;margin-top:3px}
+.einbett{position:fixed;inset:0 0 0 232px;border:0;width:calc(100vw - 232px);height:100vh;background:#000}
+
+select{-webkit-appearance:none;appearance:none;padding-right:30px;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%238e8e93' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
+.leiste select,.leiste input[type=search]{border-radius:999px;height:34px;padding-top:0;padding-bottom:0}
+.leiste input[type=search]{padding-left:15px}
+.leiste .zahl{font-size:13px}
+/* Schmal: Leiste wird Tab-Leiste unten */
+@media (max-width:760px){
+  body{grid-template-columns:1fr}
+  nav{position:fixed;left:0;right:0;bottom:0;top:auto;flex-direction:row;justify-content:space-around;padding:6px 6px calc(6px + env(safe-area-inset-bottom));
+    background:rgba(0,0,0,.85);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-right:0;border-top:1px solid var(--line)}
+  nav .logo,nav .gruppe,nav .fuss,nav a.p span,nav a.p.extra{display:none}
+  nav a.p{flex-direction:column;height:46px;width:46px;justify-content:center;padding:0;position:relative}
+  nav a.p b{position:absolute;top:2px;right:0;min-width:16px;height:16px;font-size:10px}
+  main{height:100vh;padding-bottom:70px}
+  .seite{padding:26px 18px 110px}
+  .kacheln{grid-template-columns:1fr 1fr}.zwei{grid-template-columns:1fr}
+  .einbett{inset:0 0 62px 0;width:100vw;height:calc(100vh - 62px)}
+}
+@media (max-width:1100px) and (min-width:761px){.kacheln{grid-template-columns:1fr 1fr}}
+@media (max-width:1240px){.detail{grid-template-columns:1fr}.seitlich{max-width:720px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<nav id="nav"></nav>
+<main id="main"></main>
+<script>
+"use strict";
+const LOGO=`<svg viewBox="0 0 19.4 28.3" aria-label="AC Studio"><path d="M11.272,0.694L2.565,0.694L0,22.999L8.708,22.999L11.272,0.694Z" fill="#007AFF"/><path d="M10.664,5.988L0,23L8.707,23L10.664,5.988Z" fill="#006DE3"/><path d="M19.365,5.988L10.657,5.988L8.093,28.293L16.8,28.293L19.365,5.988Z" fill="#14A8FF"/></svg>`;
+const IC={
+ start:'<path d="M3.5 10.5 12 4l8.5 6.5V19a1.5 1.5 0 0 1-1.5 1.5h-4v-6H9v6H5A1.5 1.5 0 0 1 3.5 19z"/>',
+ abnahme:'<rect x="3" y="4" width="18" height="16" rx="4.5"/><path d="M10.2 9.3v5.4l4.4-2.7z"/>',
+ broll:'<rect x="3" y="5" width="18" height="14" rx="3.5"/><path d="M3 9.5h18M8 5v4.5M13 5v4.5"/>',
+ projekte:'<path d="M3.5 7.5a2 2 0 0 1 2-2h3.8l2 2h7.2a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/>',
+ stil:'<path d="M12 3.5l1.7 5 5 1.8-5 1.8-1.7 5-1.7-5-5-1.8 5-1.8z"/><path d="M18.5 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/>',
+ plugin:'<path d="M5.5 4.5h10a3 3 0 0 1 3 3v13h-10a3 3 0 0 1-3-3z"/><path d="M5.5 17.5a3 3 0 0 1 3-3h10"/>',
+ feedback:'<path d="M4.5 7a2.5 2.5 0 0 1 2.5-2.5h10A2.5 2.5 0 0 1 19.5 7v6.5A2.5 2.5 0 0 1 17 16h-6.5l-4 3.5V16h0A2.5 2.5 0 0 1 4.5 13.5z"/>',
+ wissen:'<path d="M9.5 18h5M10.5 21h3"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
+ eingang:'<path d="M4.5 19.5h4l10.8-10.8a2.1 2.1 0 0 0-3-3L5.5 16.5z"/><path d="M14.5 7.5l3 3"/>',
+};
+const tip=(t,k="")=>`<span class="i ${k}">i<span class="tip">${t}</span></span>`;
+const SEITEN=[["start","Übersicht"],["abnahme","Abnahme"],["broll","B-Roll"],["projekte","Projekte"],"|",["stil","Stil",1],["plugin","Regeln",1],["feedback","Feedback",1],["wissen","Wissen",1],"|",["eingang","Notizen"]];
+const MERK=[["Hook"],["dynamisch"],["ruhig"],["9:16 passt"],["Platz für Text"],["wackelt",1],["unscharf",1],["wabert",1],["zu dunkel",1],["Namen / Zahlen lesbar",1]];
+const LISTEN={kontext:"kontexte",personen:"personen",themen:"themen"};
+const NEUFRAGE={kontext:"Neuer Kontext (Dreh oder Anlass), z. B. „Team Meetup“:",personen:"Name der Person oder Gruppe:",themen:"Wozu passt der Clip? z. B. „Team“, „Kunden“:"};
+const ARTEN={beste:{name:"Beste Stelle",farbe:"#6fd3a1",taste:"M"},gut:{name:"Gut",farbe:"#8ab4ff",taste:"G"},nein:{name:"Nicht benutzen",farbe:"#ff7a6b",taste:"R"}};
+const $=(s,e=document)=>e.querySelector(s), $$=(s,e=document)=>[...e.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const api=async(p,daten)=>{const r=await fetch(p,daten?{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(daten)}:{});return r.json()};
+const zeit=t=>{t=Math.max(0,t||0);const m=Math.floor(t/60),s=t-m*60;return m+":"+(s<10?"0":"")+s.toFixed(1).replace(".",",")};
+const dauerKurz=t=>t==null?"":(t>=60?Math.floor(t/60)+":"+String(Math.round(t%60)).padStart(2,"0"):Math.round(t)+" s");
+const S={abnahme:[],clips:[],nach:{},stand:{clips:{},personen:[]},docs:null,eingang:[],filter:JSON.parse(localStorage.acFilter2||"{}"),liste:[],status:{}};
+const F=S.filter; F.q??="";F.kontext??="";F.thema??="";F.pkt??="";F.dreh??="";F.nur??="";F.sort??="punkte";F.person??="";
+const dreh=n=>{const m=n.match(/^(\d{4}-\d{2}) ([A-Za-z]+)/);return m?(/^(DSC|AZR|C)$/.test(m[2])?m[1]:m[1]+" "+m[2]):"ohne Datum"};
+const kamera=n=>/ C\d/.test(n)?"Sony":/DSC_/.test(n)?"Nikon":/AZR_/.test(n)?"AZR":"";
+const C=n=>S.stand.clips[n]||(S.stand.clips[n]={});
+
+/* ---------- Eigenes Fenster für Fragen und Eingaben (prompt/confirm gibt es im App-Browser nicht) ---------- */
+function frage(text,eingabe){return new Promise(fertig=>{
+  const h=document.createElement("div");h.className="frage";
+  h.innerHTML=`<div><p>${esc(text)}</p>${eingabe?`<input type="text">`:""}<div class="kn"><button class="btn" data-a="0">Abbrechen</button><button class="btn haupt" data-a="1">${eingabe?"Hinzufügen":"OK"}</button></div></div>`;
+  document.body.append(h);const ein=h.querySelector("input");(ein||h.querySelector(".haupt")).focus();
+  const zu=w=>{h.remove();fertig(w)},ja=()=>zu(ein?ein.value:true);
+  h.addEventListener("keydown",e=>{e.stopPropagation();if(e.key=="Enter")ja();else if(e.key=="Escape")zu(null)});
+  h.addEventListener("click",e=>{if(e.target==h)zu(null);else if(e.target.dataset.a)e.target.dataset.a=="1"?ja():zu(null)})})}
+
+/* ---------- Markdown ---------- */
+function md(t){
+  const inl=s=>esc(s).replace(/`([^`]+)`/g,"<code>$1</code>").replace(/\*\*([^*]+)\*\*/g,"<b>$1</b>").replace(/(^|[\s(])\*([^*\s][^*]*)\*/g,"$1<i>$2</i>")
+    .replace(/\[\[([^\]]+)\]\]/g,'<a href="#/suche/$1">$1</a>').replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g,'<a href="$2" target="_blank">$1</a>');
+  const z=t.replace(/\r/g,"").split("\n");let o="",i=0,liste=[];
+  const zu=()=>{while(liste.length)o+="</"+liste.pop().t+">"};
+  while(i<z.length){let l=z[i];
+    if(/^```/.test(l)){zu();let c="";i++;while(i<z.length&&!/^```/.test(z[i]))c+=z[i++]+"\n";i++;o+="<pre><code>"+esc(c)+"</code></pre>";continue}
+    if(/^\s*\|.*\|\s*$/.test(l)&&/^\s*\|[\s:|-]+\|\s*$/.test(z[i+1]||"")){zu();const zl=r=>r.trim().replace(/^\||\|$/g,"").split("|").map(x=>x.trim());
+      o+="<table><tr>"+zl(l).map(x=>"<th>"+inl(x)+"</th>").join("")+"</tr>";i+=2;
+      while(i<z.length&&/^\s*\|.*\|\s*$/.test(z[i]))o+="<tr>"+zl(z[i++]).map(x=>"<td>"+inl(x)+"</td>").join("")+"</tr>";o+="</table>";continue}
+    let m;
+    if(m=l.match(/^(#{1,5})\s+(.*)/)){zu();o+=`<h${m[1].length}>${inl(m[2])}</h${m[1].length}>`;i++;continue}
+    if(/^\s*(---+|\*\*\*+)\s*$/.test(l)){zu();o+="<hr>";i++;continue}
+    if(m=l.match(/^(\s*)([-*+]|\d+[.)])\s+(.*)/)){const tief=m[1].length,t=/\d/.test(m[2])?"ol":"ul";
+      while(liste.length&&liste[liste.length-1].tief>tief)o+="</"+liste.pop().t+">";
+      if(!liste.length||liste[liste.length-1].tief<tief){liste.push({tief,t});o+="<"+t+">"}
+      let txt=m[3];i++;while(i<z.length&&z[i].trim()&&!/^(\s*)([-*+]|\d+[.)])\s+/.test(z[i])&&!/^(#|```|\s*\|)/.test(z[i]))txt+=" "+z[i++].trim();
+      o+="<li>"+inl(txt)+"</li>";continue}
+    if(m=l.match(/^>\s?(.*)/)){zu();let q=m[1];i++;while(i<z.length&&/^>/.test(z[i]))q+=" "+z[i++].replace(/^>\s?/,"");o+="<blockquote>"+inl(q)+"</blockquote>";continue}
+    if(!l.trim()){zu();i++;continue}
+    zu();let p=l;i++;while(i<z.length&&z[i].trim()&&!/^(#|```|>|\s*\||\s*([-*+]|\d+[.)])\s)/.test(z[i]))p+=" "+z[i++];o+="<p>"+inl(p)+"</p>"}
+  zu();return o}
+
+/* ---------- Menü ---------- */
+function menue(aktiv){
+  const offen=S.eingang.filter(e=>!e.erledigt).length,warten=abWarten().length,zahl={eingang:offen,abnahme:warten};
+  $("#nav").innerHTML=`<a class="logo" href="#/start" title="AC Studio">${LOGO}</a>`+SEITEN.map(x=>x=="|"?`<div class="gruppe"></div>`:
+    `<a class="p ${x[2]?"extra":""} ${x[0]==aktiv?"an":""}" href="#/${x[0]}" title="${x[1]}"><svg viewBox="0 0 24 24">${IC[x[0]]}</svg><span>${x[1]}</span>${zahl[x[0]]?`<b>${zahl[x[0]]}</b>`:""}</a>`).join("")+`<div class="fuss" id="fuss"></div>`;
+  fuss()}
+function abWarten(){const g={};for(const v of S.abnahme){if(!g[v.gruppe]||g[v.gruppe].erstellt<v.erstellt)g[v.gruppe]=v}return Object.values(g).filter(v=>v.status=="neu")}
+function fuss(){const s=S.status,f=$("#fuss");if(!f||s.gesamt==null)return;
+  const rest=s.gesamt-s.fertig;
+  f.innerHTML=`<div class="z"><span class="punkt ${s.ssd?"ok":""}"></span><span>${esc(s.broll_platte||"X10 PRO")}</span><span>${s.ssd?"verbunden":"fehlt"}</span></div>`+
+    (rest>0?`<div class="z"><span>Vorschauen</span><span>${s.fertig} / ${s.gesamt}</span></div><div class="balken"><div style="width:${s.gesamt?100*s.fertig/s.gesamt:0}%"></div></div>`:"")+
+    `<div class="z"><span>Plugin</span><span>${esc(S.docs?.plugin_version||"")}</span></div>`}
+async function statusHolen(){try{const alt=abWarten().length;[S.status,S.abnahme]=await Promise.all([api("/api/status"),api("/api/abnahme")]);if(abWarten().length!=alt)menue(aktSeite);else fuss()}catch(e){}}
+let aktSeite="start";
+
+/* ---------- Übersicht ---------- */
+function seiteStart(){
+  const cs=Object.entries(S.stand.clips),bew=cs.filter(([,c])=>c.punkte).length,d=S.docs,fb=(d.feedback||[]).slice(0,4);
+  const warten=abWarten().sort((a,b)=>a.titel.localeCompare(b.titel,"de",{numeric:true})),offen=S.eingang.filter(e=>!e.erledigt).length;
+  const h=new Date().getHours(),gruss=h<11?"Guten Morgen":h<18?"Hallo":"Guten Abend";
+  const satz=[warten.length?`${warten.length} ${warten.length==1?"Video wartet":"Videos warten"} auf deine Abnahme`:"Keine Videos offen",offen?`${offen} ${offen==1?"Notiz":"Notizen"} an Claude offen`:""].filter(Boolean).join(" · ");
+  const nb=S.clips.filter(c=>!(S.stand.clips[c.n]||{}).punkte).slice(0,4);
+  $("#main").innerHTML=`<div class="seite"><div class="gruss">${gruss}, Abiel</div><p class="sub">${satz}.</p>
+  <div class="kacheln">
+   <a class="kachel" href="#/abnahme"><strong class="${warten.length?"ak":""}">${warten.length}</strong><span>zur Abnahme</span></a>
+   <a class="kachel" href="#/broll"><strong>${bew}</strong><span>von ${S.clips.length} B-Rolls bewertet</span></a>
+   <a class="kachel" href="#/eingang"><strong>${offen}</strong><span>offene Notizen</span></a>
+   <a class="kachel" href="#/plugin"><strong>${esc(d.plugin_version)}</strong><span>Plugin-Version</span></a>
+  </div>
+  ${warten.length?`<div class="abschnitt"><h2>Zur Abnahme</h2><a href="#/abnahme">Alle ansehen</a></div>
+  <div class="poster">${warten.slice(0,8).map(v=>`<a href="#/abnahme/${encodeURIComponent(v.id)}"><div class="b" style="background-image:url('/media/abnahme/poster/${encodeURIComponent(v.id)}')"><i></i></div><b>${esc(v.titel)}</b><small>${esc(v.version)} · ${dauerKurz(v.dauer)}</small></a>`).join("")}</div>`:""}
+  <div class="zwei">
+   <div class="box"><h3>Neuestes Feedback</h3>${fb.map(f=>`<a class="zeile" href="#/feedback/${encodeURIComponent(f.id)}" title="${esc(f.info)}">${esc(f.titel)}</a>`).join("")||'<span class="leer">Noch nichts.</span>'}</div>
+   <div class="box"><h3>Projekte</h3>${(d.projekte||[]).map(f=>`<a class="zeile" href="#/projekte/${encodeURIComponent(f.id)}" title="Arbeitslog">${esc(f.titel)}<small>${esc(f.geaendert||"")}</small></a>`).join("")||`<span class="leer">Keine Projekte gefunden (${esc(S.status?.material_platte||"My Passport")} angesteckt?).</span>`}</div>
+   <div class="box"><h3>Notiz an Claude</h3><textarea id="sn" placeholder="Regel, Idee oder Aufgabe …"></textarea><div style="margin-top:10px;display:flex;gap:8px"><button class="btn haupt" id="snb">Speichern</button><a class="btn" href="#/eingang" style="text-decoration:none;color:inherit">Alle Notizen</a></div></div>
+   <div class="box"><h3>Als Nächstes bewerten</h3>${nb.map(c=>`<a class="zeile" href="#/broll/c/${encodeURIComponent(c.n)}">${esc(c.n)}<small>${dauerKurz(c.d)}</small></a>`).join("")||'<span class="leer">Alles bewertet.</span>'}</div>
+  </div></div>`;
+  $("#snb").onclick=async()=>{const t=$("#sn").value.trim();if(!t)return;S.eingang=await api("/api/eingang",{neu:t});route()}}
+
+/* ---------- B-Roll: Liste ---------- */
+function gefiltert(){
+  const q=F.q.toLowerCase().split(/\s+/).filter(Boolean);
+  let l=S.clips.filter(c=>{const s=S.stand.clips[c.n]||{},p=s.punkte||0;
+    if(F.pkt&&p<+F.pkt)return false;
+    if(F.dreh&&dreh(c.n)!=F.dreh)return false;
+    if(F.person&&!(s.personen||[]).includes(F.person))return false;
+    if(F.kontext=="-"?s.kontext?.length:F.kontext&&!(s.kontext||[]).includes(F.kontext))return false;
+    if(F.thema&&!(s.themen||[]).includes(F.thema))return false;
+    if(F.nur=="fav"&&!s.fav)return false;
+    if(F.nur=="offen"&&p)return false;
+    if(F.nur=="marken"&&!s.marken?.length)return false;
+    if(F.nur=="hook"&&!(s.merk||[]).includes("Hook"))return false;
+    if(F.nur=="hoch"&&!((s.merk||[]).includes("9:16 passt")||(s.marken||[]).some(m=>m.x!=null)))return false;
+    if(q.length){const text=[c.n,...Object.values(c.ki||{}),s.notiz,...(s.kontext||[]),...(s.themen||[]),...(s.merk||[]),...(s.tags||[]),...(s.personen||[]),...(s.marken||[]).map(m=>m.text)].join(" ").toLowerCase();
+      if(!q.every(w=>text.includes(w)))return false}
+    return true});
+  const st=c=>S.stand.clips[c.n]||{};
+  if(F.sort=="punkte")l.sort((a,b)=>(st(b).fav?1:0)-(st(a).fav?1:0)||(st(b).punkte||0)-(st(a).punkte||0)||a.n.localeCompare(b.n));
+  else if(F.sort=="dauer")l.sort((a,b)=>(b.d||0)-(a.d||0));
+  else if(F.sort=="neu")l.sort((a,b)=>(st(b).geaendert||"").localeCompare(st(a).geaendert||""));
+  else l.sort((a,b)=>a.n.localeCompare(b.n));
+  return S.liste=l}
+function seiteBroll(){
+  const drehs=[...new Set(S.clips.map(c=>dreh(c.n)))].sort();
+  const opt=(w,l,a)=>`<option value="${esc(w)}" ${a==w?"selected":""}>${esc(l)}</option>`;
+  const zuw=(id,titel,liste)=>`<select id="${id}"><option value="">${titel}</option>${S.stand[liste].map(x=>opt(x,x)).join("")}<option value="+">+ Neu …</option></select>`;
+  $("#main").innerHTML=`<div class="seite"><h1>B-Roll${tip("Clip öffnen, Punkte geben, Kontext anklicken, mit <kbd>I</kbd> und <kbd>O</kbd> eine Stelle setzen und mit <kbd>M</kbd> als beste Stelle speichern. Mit „Auswählen“ gibst du vielen Clips auf einmal denselben Kontext; mit <kbd>⇧</kbd> wählst du eine ganze Reihe.")}</h1>
+  <div class="leiste"><input type="search" id="fq" placeholder="Suchen …" value="${esc(F.q)}">
+   <select id="fnur">${[["","Alle Clips"],["fav","★ Favoriten"],["offen","Noch nicht bewertet"],["marken","Mit markierten Stellen"],["hook","Für den Hook"],["hoch","Für 9:16"]].map(([w,l])=>opt(w,l,F.nur)).join("")}</select>
+   <select id="fkontext">${opt("","Alle Kontexte",F.kontext)+S.stand.kontexte.map(d=>opt(d,d,F.kontext)).join("")+opt("-","Ohne Kontext",F.kontext)}</select>
+   <select id="fperson">${opt("","Alle Personen",F.person)+S.stand.personen.map(d=>opt(d,d,F.person)).join("")}</select>
+   <select id="fthema">${opt("","Passt zu …",F.thema)+S.stand.themen.map(d=>opt(d,d,F.thema)).join("")}</select>
+   <select id="fdreh">${opt("","Alle Drehs",F.dreh)+drehs.map(d=>opt(d,d,F.dreh)).join("")}</select>
+   <select id="fpkt">${[["","Alle Punkte"],["9","9 und mehr"],["8","8 und mehr"],["7","7 und mehr"],["5","5 und mehr"]].map(([w,l])=>opt(w,l,F.pkt)).join("")}</select>
+   <select id="fsort">${[["punkte","Beste zuerst"],["name","Nach Name"],["dauer","Längste zuerst"],["neu","Zuletzt bearbeitet"]].map(([w,l])=>opt(w,l,F.sort)).join("")}</select>
+   <button class="btn ${S.wahl?"an":""}" id="bw">Auswählen</button>
+   <span class="zahl" id="fzahl"></span></div><div class="raster" id="raster"></div>
+   <div class="wahlbar" id="wb" hidden><b id="wn"></b>${zuw("wk","Kontext zuweisen","kontexte")}${zuw("wp","Person zuweisen","personen")}${zuw("wt","Passt zu …","themen")}
+    <button class="btn" id="wf">★ Favorit</button><button class="btn" id="wa">Alle sichtbaren</button><button class="btn" id="wx">Keine</button><button class="btn haupt" id="we">Fertig</button></div></div>`;
+  const bar=()=>{$("#wb").hidden=!S.wahl;if(S.wahl)$("#wn").textContent=S.wahl.size+" gewählt";$("#bw").classList.toggle("an",!!S.wahl);
+    $$("#raster .clip").forEach(a=>a.classList.toggle("gew",!!S.wahl&&S.wahl.has(a.dataset.n)))};
+  const neu=()=>{localStorage.acFilter2=JSON.stringify(F);const l=gefiltert(),bew=Object.values(S.stand.clips).filter(c=>c.punkte).length;
+    $("#fzahl").textContent=l.length+" von "+S.clips.length+" · "+bew+" bewertet";
+    $("#raster").innerHTML=l.map(c=>{const s=S.stand.clips[c.n]||{},p=s.punkte;
+      return `<a class="clip" data-n="${esc(c.n)}" title="${esc([(s.kontext||[]).join(", "),s.notiz||c.ki?.kurz||""].filter(Boolean).join(" · "))}" href="#/broll/c/${encodeURIComponent(c.n)}"><div class="bild"><img loading="lazy" src="/media/daumen/${encodeURIComponent(c.n)}" onerror="this.remove()">
+      <div class="o l">${s.fav?`<span class="marke fav">★</span>`:""}${p?`<span class="marke p${Math.min(9,p)}">${p}</span>`:""}${s.marken?.length?`<span class="marke st">${s.marken.length} ${s.marken.length>1?"Stellen":"Stelle"}</span>`:""}</div>
+      <div class="o r"><span class="marke">${dauerKurz(c.d)}</span></div></div>
+      <div class="txt"><b>${esc(c.n)}</b></div></a>`}).join("");bar()};
+  for(const [id,k] of [["fq","q"],["fpkt","pkt"],["fdreh","dreh"],["fperson","person"],["fnur","nur"],["fsort","sort"],["fkontext","kontext"],["fthema","thema"]])$("#"+id).oninput=e=>{F[k]=e.target.value;neu()};
+  // Mehrfachauswahl
+  $("#bw").onclick=()=>{S.wahl=S.wahl?null:new Set();bar()};$("#we").onclick=()=>{S.wahl=null;bar()};
+  $("#wx").onclick=()=>{S.wahl.clear();bar()};$("#wa").onclick=()=>{S.liste.forEach(c=>S.wahl.add(c.n));bar()};
+  $("#raster").onclick=e=>{if(!S.wahl)return;const a=e.target.closest(".clip");if(!a)return;e.preventDefault();const n=a.dataset.n,i=S.liste.findIndex(c=>c.n==n);
+    if(e.shiftKey&&S.wahlPos!=null){const [x,y]=[Math.min(i,S.wahlPos),Math.max(i,S.wahlPos)];for(let k=x;k<=y;k++)S.wahl.add(S.liste[k].n)}
+    else S.wahl.has(n)?S.wahl.delete(n):S.wahl.add(n);S.wahlPos=i;bar()};
+  const setze=async(feld,wert)=>{if(!S.wahl?.size)return;const namen=[...S.wahl];await api("/api/mehrere",{namen,feld,wert});
+    for(const n of namen){const c=C(n);if(feld=="fav")c.fav=true;else if(!(c[feld]||=[]).includes(wert))c[feld].push(wert)}
+    if(LISTEN[feld]&&!S.stand[LISTEN[feld]].includes(wert))S.stand[LISTEN[feld]].push(wert);seiteBroll()};
+  for(const [id,feld] of [["wk","kontext"],["wp","personen"],["wt","themen"]])$("#"+id).onchange=async e=>{let w=e.target.value;e.target.value="";if(w=="+")w=((await frage(NEUFRAGE[feld],1))||"").trim();if(w)setze(feld,w)};
+  $("#wf").onclick=()=>setze("fav",true);
+  neu();if(S.rollen){$("#main").scrollTop=S.rollen}
+  $("#main").onscroll=()=>{if(location.hash.endsWith("#/broll"))S.rollen=$("#main").scrollTop}}
+
+/* ---------- B-Roll: ein Clip ---------- */
+let D=null;
+function seiteClip(name){
+  const clip=S.nach[name];if(!clip){$("#main").innerHTML=`<div class="seite"><h1>Clip nicht gefunden</h1><a href="#/broll">Zurück</a></div>`;return}
+  if(!S.liste.length||!S.liste.includes(clip))gefiltert();
+  const liste=S.liste.includes(clip)?S.liste:S.clips,pos=liste.indexOf(clip),c=C(name);c.marken??=[];
+  const fps=clip.fps||25,schritt=1/(fps>40?fps/2:fps);
+  if(S.zuletzt&&S.zuletzt!=name)S.letzter=S.zuletzt;
+  D={name,clip,c,inn:null,out:null,gew:null,hoch:false,schleife:false,liste,pos,schritt,dauer:clip.d||0};
+  const kiSt=(clip.ki?.beste_stelle||"").match(/(\d+):(\d+)\s*[-–]\s*(\d+):(\d+)/);D.ki=kiSt?[+kiSt[1]*60+ +kiSt[2],+kiSt[3]*60+ +kiSt[4]]:null;
+  const k=clip.ki||{};
+  $("#main").innerHTML=`<div class="seite"><div class="kopf"><a class="btn" href="#/broll" style="text-decoration:none;color:inherit">← Liste</a><h1>${esc(name)}</h1><button class="stern" id="fav" title="Favorit (F)">☆</button><span class="gesp" id="gesp">gespeichert</span>
+   <div class="r">${pos+1} / ${liste.length}<button class="btn" id="vor" title="P">‹ Vorheriger</button><button class="btn" id="nae" title="N">Nächster ›</button></div></div>
+  <div class="detail"><div>
+   <div class="buehne ${localStorage.acKontrast=="1"?"kontrast":""}" id="buehne"><video id="v" playsinline preload="auto"></video><div class="hoch" id="hoch" hidden></div><div class="hinweis" id="hinweis" style="background-image:url('/media/daumen/${encodeURIComponent(name)}')"><div>Vorschau wird geladen …</div></div></div>
+   <div class="steuer"><button class="rund" id="play" title="Abspielen (Leertaste)">▶</button><span class="zeit" id="zt"></span>
+    <div class="r"><button class="geist" id="tempo" title="Tempo wechseln">1×</button><button class="geist ${localStorage.acKontrast=="1"?"an":""}" id="bk" title="Log-Material kräftiger zeigen (nur Ansicht)">Kontrast</button><button class="geist" id="bh" title="Hochformat-Ausschnitt zeigen (H)">9:16</button><button class="geist" id="bs" title="Gewählte Stelle wiederholen (S)">Schleife</button><span class="i r" style="margin-left:6px">i<span class="tip breit"><kbd>Leertaste</kbd> Abspielen · <kbd>J</kbd> <kbd>K</kbd> <kbd>L</kbd> zurück, Stopp, vor · <kbd>←</kbd> <kbd>→</kbd> ein Bild · <kbd>⇧←</kbd> <kbd>⇧→</kbd> eine Sekunde · <kbd>I</kbd> <kbd>O</kbd> In und Out · <kbd>X</kbd> verwerfen · <kbd>M</kbd> <kbd>G</kbd> <kbd>R</kbd> Stelle speichern · <kbd>1</kbd>–<kbd>9</kbd>, <kbd>0</kbd> Punkte · <kbd>N</kbd> <kbd>P</kbd> nächster, vorheriger Clip · <kbd>F</kbd> Favorit · <kbd>V</kbd> vom letzten Clip übernehmen · <kbd>H</kbd> 9:16 · <kbd>S</kbd> Schleife<br>Auf der Zeitleiste: klicken und ziehen zum Spulen, mit <kbd>⇧</kbd> ziehen für eine neue Stelle.<br>Die lila Linie unter der Zeitleiste ist der Vorschlag der KI für die beste Stelle.</span></span></div></div>
+   <div class="tl" id="tl"><div class="streifen" id="streifen"></div><div id="baender"></div><div class="kopfl" id="kopfl"></div></div>
+   <div class="skala" hidden><span id="sk2"></span><span id="sk3"></span></div>
+   <div class="setzen"><div class="seg"><button id="bi" title="In setzen (I)">In</button><button id="bo" title="Out setzen (O)">Out</button></div><span class="offen" id="offen"></span>
+    <div class="arten" id="arten">${Object.entries(ARTEN).map(([a,x])=>`<button class="geist art" data-art="${a}" style="--f:${x.farbe}" title="Stelle speichern (${x.taste})">${x.name}</button>`).join("")}</div></div>
+   <div class="stellen" id="stellen"></div>
+   
+  </div>
+  <div class="seitlich">
+   <div><label>Punkte</label><div class="pkt" id="pkt">${[1,2,3,4,5,6,7,8,9,10].map(i=>`<button data-p="${i}">${i}</button>`).join("")}</div></div>
+   <div><label>Kontext${tip("Dreh oder Anlass, z. B. „Team Meetup“. Einmal mit + anlegen, danach bei jedem passenden Clip anklicken. <kbd>⇧</kbd>-Klick entfernt einen Eintrag überall.")}</label><div class="chips" id="g-kontext"></div></div>
+   <div><label>Wer ist zu sehen</label><div class="chips" id="g-personen"></div></div>
+   <div><label>Passt zu${tip("Bei welchen Aussagen der Clip passt. Danach sucht Claude, wenn ein Satz ein Bild braucht.")}</label><div class="chips" id="g-themen"></div></div>
+   <div><label>Eigenschaften${tip("Hook: stark genug für die ersten Sekunden. Rot sind Mängel. „Namen / Zahlen lesbar“ heißt: vor dem Einsatz unkenntlich machen.")}</label><div class="chips" id="g-merk"></div></div>
+   <button class="btn" id="ueb" style="align-self:flex-start">Vom letzten Clip übernehmen <kbd>V</kbd></button>
+   <div><label>Notiz: wofür passt der Clip</label><textarea id="notiz" placeholder="z. B. passt zu „mit meinem Team“">${esc(c.notiz||"")}</textarea></div>
+   ${k.kurz?`<div class="ki"><p><b>Beschreibung (KI, nur Hinweis)</b></p><p>${esc(k.kurz)}</p>${k.personen?`<p><b>Personen:</b> ${esc(k.personen)}</p>`:""}${k.ort?`<p><b>Ort:</b> ${esc(k.ort)}</p>`:""}${k.themen?`<p><b>Themen:</b> ${esc(k.themen)}</p>`:""}${k.maengel?`<p><b>Mängel:</b> ${esc(k.maengel)}</p>`:""}${D.ki?`<p><b>Vorschlag beste Stelle:</b> ${esc(k.beste_stelle)} <button class="btn klein" id="kiueb">ansehen</button></p>`:""}</div>`:""}
+   <div class="ki">${c.benutzt?.length?`<p><b>Schon benutzt in:</b> ${esc(c.benutzt.join(", "))}</p>`:""}<p><b>Datei</b></p><p>${[clip.b?clip.b+"×"+clip.h:"",clip.fps?clip.fps+" fps":"",clip.codec,kamera(name),clip.mb?clip.mb+" MB":"",dauerKurz(clip.d)].filter(Boolean).join(" · ")}</p>
+    <div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn klein" id="kop">Name kopieren</button><button class="btn klein" id="fin">Im Finder zeigen</button></div></div>
+  </div></div></div>`;
+  const v=$("#v"),tl=$("#tl");
+  const dauer=()=>v.duration&&isFinite(v.duration)?v.duration:(D.dauer||1);
+  // Video laden, notfalls auf die Umrechnung warten
+  const laden=async()=>{if(!D||D.name!=name)return;const r=await fetch("/media/proxy/"+encodeURIComponent(name),{method:"GET",headers:{Range:"bytes=0-0"}});
+    if(r.status==202){const s=await api("/api/status?n="+encodeURIComponent(name));
+      $("#hinweis div").innerHTML=s.clip?.fehler?"Vorschau nicht möglich:<br>"+esc(s.clip.fehler):"Vorschau-Video wird erstellt …<br><small>Das Original ist 4K-Log und läuft nicht im Browser. Dauert einmalig etwa so lange wie der Clip.</small>";
+      if(!s.clip?.fehler)setTimeout(laden,2000);return}
+    v.src="/media/proxy/"+encodeURIComponent(name);clip.p=true;$("#streifen").style.backgroundImage=`url('/media/streifen/${encodeURIComponent(name)}')`};
+  v.onloadedmetadata=()=>{$("#hinweis").hidden=true;$("#sk2").textContent=zeit(dauer()/2);$("#sk3").textContent=zeit(dauer());zeichnen()};
+  laden();
+  let spT=null;
+  const speichern=()=>{clearTimeout(spT);spT=setTimeout(async()=>{const r=await api("/api/clip",{n:name,c});if(r.ok){c.geaendert=r.c.geaendert;S.zuletzt=name;const g=$("#gesp");if(g){g.classList.add("da");setTimeout(()=>g.classList.remove("da"),1200)}}},350)};
+  const gruppen=()=>{for(const [f,l] of Object.entries(LISTEN))$("#g-"+f).innerHTML=S.stand[l].map(w=>`<span class="chip ${(c[f]||[]).includes(w)?"an":""}" data-g="${f}" data-w="${esc(w)}">${esc(w)}</span>`).join("")+`<span class="chip neu" data-g="${f}" data-neu="1">+</span>`;
+    $("#g-merk").innerHTML=MERK.map(([w,schlecht])=>`<span class="chip ${schlecht?"warn":""} ${(c.merk||[]).includes(w)?"an":""}" data-g="merk" data-w="${esc(w)}">${esc(w)}</span>`).join("");
+    $("#fav").textContent=c.fav?"★":"☆";$("#fav").classList.toggle("an",!!c.fav)};
+  const zeichnen=()=>{const d=dauer(),pz=t=>(100*t/d)+"%";let h="";
+    if(D.ki&&!c.marken.length)h+=`<div class="band ki" style="left:${pz(D.ki[0])};width:${pz(D.ki[1]-D.ki[0])}"></div>`;
+    c.marken.forEach((m,i)=>h+=`<div class="band ${D.gew==m.id?"gew":""}" style="color:${ARTEN[m.art]?.farbe||"#fff"};left:${pz(m.in)};width:${pz(m.out-m.in)}"><div class="kappe" data-m="${i}" title="${esc(ARTEN[m.art]?.name+(m.text?": "+m.text:""))}"></div></div>`);
+    if(D.inn!=null){const a=D.inn,b=D.out??a;h+=`<div class="band offen" style="left:${pz(Math.min(a,b))};width:${pz(Math.abs(b-a))}"></div>`}
+    $("#baender").innerHTML=h;
+    $("#offen").textContent=D.inn==null?"":zeit(D.inn)+" – "+(D.out!=null?zeit(D.out)+"  ·  "+(D.out-D.inn).toFixed(1).replace(".",",")+" s":"…");
+    $("#bi").classList.toggle("an",D.inn!=null);$("#bo").classList.toggle("an",D.out!=null);$("#arten").classList.toggle("aus",D.inn==null||D.out==null);
+    $$("#pkt button").forEach(b=>b.classList.toggle("an",+b.dataset.p==c.punkte));
+    gruppen();
+    $("#bh").classList.toggle("an",D.hoch);$("#bs").classList.toggle("an",D.schleife);
+    const gm=c.marken.find(m=>m.id==D.gew),hoch=$("#hoch");hoch.hidden=!D.hoch;
+    if(D.hoch){const w=100*(9/16)/(16/9),x=(gm?.x??50)/100*(100-w);hoch.style.left=x+"%";hoch.style.width=w+"%"}
+    $("#stellen").innerHTML=c.marken.map((m,i)=>`<div class="stelle ${D.gew==m.id?"gew":""}" style="--f:${ARTEN[m.art]?.farbe}" data-i="${i}">
+      <span class="t" data-geh="${i}" title="Anspringen">${zeit(m.in)} – ${zeit(m.out)}</span><input type="text" data-text="${i}" placeholder="Was ist hier gut? Wofür passt es?" value="${esc(m.text||"")}"><button class="geist" data-weg="${i}" title="Stelle löschen">✕</button>
+      <div class="unten"><select data-art2="${i}">${Object.entries(ARTEN).map(([a,x])=>`<option value="${a}" ${m.art==a?"selected":""}>${x.name}</option>`).join("")}</select>
+      <span>${(m.out-m.in).toFixed(1).replace(".",",")} s</span><button class="btn klein" data-in="${i}">In = jetzt</button><button class="btn klein" data-out="${i}">Out = jetzt</button>
+      <span style="margin-left:auto">9:16</span><input type="range" min="0" max="100" value="${m.x??50}" data-x="${i}" title="Lage des Hochformat-Ausschnitts"><span>${m.x==null?"nicht gesetzt":m.x<34?"links":m.x>66?"rechts":"Mitte"}</span>
+      <button class="btn klein" data-kop="${i}" title="Datei und Zeit für Claude kopieren">kopieren</button></div></div>`).join("")};
+  const kopf=()=>{if(!D||D.name!=name)return;const t=v.currentTime||0;$("#kopfl").style.left=(100*t/dauer())+"%";$("#zt").innerHTML=zeit(t)+"<span> / "+zeit(dauer())+"</span>";$("#tempo").textContent=String(v.playbackRate).replace(".",",")+"×";
+    $("#play").textContent=v.paused?"▶":"❚❚";
+    if(D.schleife&&!v.paused){const m=c.marken.find(m=>m.id==D.gew)||(D.inn!=null&&D.out!=null?{in:D.inn,out:D.out}:null);if(m&&(t>=m.out||t<m.in-.05))v.currentTime=m.in}
+    requestAnimationFrame(kopf)};requestAnimationFrame(kopf);
+  const geh=t=>{v.currentTime=Math.max(0,Math.min(dauer()-.01,t))};
+  const setIn=()=>{D.inn=v.currentTime;if(D.out!=null&&D.out<=D.inn)D.out=null;zeichnen()};
+  const setOut=()=>{if(D.inn==null)D.inn=0;if(v.currentTime<=D.inn){D.out=D.inn;D.inn=v.currentTime}else D.out=v.currentTime;zeichnen()};
+  const stelle=art=>{if(D.inn==null||D.out==null||D.out-D.inn<.05){$("#offen").textContent="Erst In und Out setzen";return}
+    const m={id:Date.now().toString(36),in:+D.inn.toFixed(2),out:+D.out.toFixed(2),art};c.marken.push(m);c.marken.sort((a,b)=>a.in-b.in);D.gew=m.id;D.inn=D.out=null;zeichnen();speichern();
+    setTimeout(()=>$(`[data-text="${c.marken.indexOf(m)}"]`)?.focus(),30)};
+  const wechsel=r=>{const n=D.liste[D.pos+r];if(n)location.hash="#/broll/c/"+encodeURIComponent(n.n)};
+  // Zeitleiste
+  let zieh=null;const tAus=e=>{const r=tl.getBoundingClientRect();return Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*dauer()};
+  tl.onpointerdown=e=>{if(e.target.dataset.m!=null){const m=c.marken[+e.target.dataset.m];D.gew=m.id;geh(m.in);zeichnen();return}
+    tl.setPointerCapture(e.pointerId);const t=tAus(e);if(e.shiftKey){zieh="neu";D.inn=t;D.out=null;v.pause()}else zieh="spul";geh(t);zeichnen()};
+  tl.onpointermove=e=>{if(!zieh)return;const t=tAus(e);geh(t);if(zieh=="neu"){D.out=t;zeichnen()}};
+  tl.onpointerup=()=>{if(zieh=="neu"&&D.out!=null&&D.out<D.inn){[D.inn,D.out]=[D.out,D.inn];zeichnen()}zieh=null};
+  // Knöpfe
+  $("#play").onclick=()=>v.paused?v.play():v.pause();v.onclick=$("#play").onclick;
+  $("#tempo").onclick=()=>{const t=[1,2,4,.5];v.playbackRate=t[(t.indexOf(v.playbackRate)+1)%t.length]};
+  $("#bi").onclick=setIn;$("#bo").onclick=setOut;$$("[data-art]").forEach(b=>b.onclick=()=>stelle(b.dataset.art));
+  $("#bk").onclick=()=>{const an=$("#buehne").classList.toggle("kontrast");localStorage.acKontrast=an?"1":"0";$("#bk").classList.toggle("an",an)};
+  $("#bh").onclick=()=>{D.hoch=!D.hoch;zeichnen()};$("#bs").onclick=()=>{D.schleife=!D.schleife;zeichnen()};
+  $("#vor").onclick=()=>wechsel(-1);$("#nae").onclick=()=>wechsel(1);
+  $("#pkt").onclick=e=>{const p=+e.target.dataset.p;if(!p)return;c.punkte=c.punkte==p?null:p;zeichnen();speichern()};
+  $(".seitlich").addEventListener("click",async e=>{const t=e.target,f=t.dataset.g;if(!f)return;const l=LISTEN[f];
+    if(t.dataset.neu){const n=((await frage(NEUFRAGE[f],1))||"").trim();if(!n)return;if(!S.stand[l].includes(n))S.stand[l].push(n);c[f]=[...new Set([...(c[f]||[]),n])]}
+    else if(e.shiftKey&&l){const w=t.dataset.w;if(!await frage("„"+w+"“ bei allen Clips entfernen?"))return;await api("/api/liste",{feld:l,weg:w});S.stand[l]=S.stand[l].filter(x=>x!=w);
+      for(const k of Object.values(S.stand.clips))if(k[f])k[f]=k[f].filter(x=>x!=w);zeichnen();return}
+    else{const w=t.dataset.w;c[f]=(c[f]||[]).includes(w)?c[f].filter(x=>x!=w):[...(c[f]||[]),w]}
+    zeichnen();speichern()});
+  const favT=()=>{c.fav=!c.fav;zeichnen();speichern()};$("#fav").onclick=favT;
+  const ueb=()=>{const q=S.stand.clips[S.letzter];if(!q)return;for(const f of ["kontext","personen","themen"])if(q[f]?.length)c[f]=[...new Set([...(c[f]||[]),...q[f]])];zeichnen();speichern()};
+  $("#ueb").onclick=ueb;$("#ueb").disabled=!S.stand.clips[S.letzter];
+  $("#notiz").oninput=e=>{c.notiz=e.target.value;speichern()};
+  $("#kop").onclick=()=>navigator.clipboard.writeText(name);
+  $("#fin").onclick=async()=>{const r=await api("/api/finder",{n:name});if(r.fehler)frage(r.fehler)};
+  if($("#kiueb"))$("#kiueb").onclick=()=>{D.inn=D.ki[0];D.out=Math.min(D.ki[1],dauer());geh(D.inn);zeichnen()};
+  const st=$("#stellen");
+  st.oninput=e=>{const t=e.target;if(t.dataset.text!=null){c.marken[+t.dataset.text].text=t.value;speichern()}
+    if(t.dataset.x!=null){const m=c.marken[+t.dataset.x];m.x=+t.value;D.gew=m.id;D.hoch=true;const w=100*(9/16)/(16/9);$("#hoch").hidden=false;$("#hoch").style.left=(m.x/100*(100-w))+"%";$("#hoch").style.width=w+"%";speichern()}};
+  st.onchange=e=>{const t=e.target;if(t.dataset.art2!=null){c.marken[+t.dataset.art2].art=t.value;zeichnen();speichern()}if(t.dataset.x!=null)zeichnen()};
+  st.onclick=e=>{const t=e.target,d=t.dataset;
+    if(d.geh!=null){const m=c.marken[+d.geh];D.gew=m.id;geh(m.in);zeichnen()}
+    else if(d.weg!=null){c.marken.splice(+d.weg,1);zeichnen();speichern()}
+    else if(d.in!=null){const m=c.marken[+d.in];if(v.currentTime<m.out){m.in=+v.currentTime.toFixed(2);zeichnen();speichern()}}
+    else if(d.out!=null){const m=c.marken[+d.out];if(v.currentTime>m.in){m.out=+v.currentTime.toFixed(2);zeichnen();speichern()}}
+    else if(d.kop!=null){const m=c.marken[+d.kop];navigator.clipboard.writeText(`${name} ${zeit(m.in)}–${zeit(m.out)}${m.text?" ("+m.text+")":""}`);t.textContent="kopiert";setTimeout(()=>t.textContent="kopieren",900)}
+    else if(!/INPUT|SELECT|BUTTON/.test(t.tagName)){const el=t.closest(".stelle");if(el){D.gew=c.marken[+el.dataset.i].id;zeichnen()}}};
+  D.taste=e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)){if(e.key=="Escape")e.target.blur();return}if(e.metaKey||e.ctrlKey||e.altKey)return;
+    const k=e.key.toLowerCase();let ok=true;
+    if(k==" ")v.paused?v.play():v.pause();
+    else if(k=="k")v.pause();else if(k=="l"){v.playbackRate=v.paused?1:Math.min(8,v.playbackRate*2);v.play()}
+    else if(k=="j"){v.pause();geh(v.currentTime-1)}
+    else if(k=="arrowleft"){v.pause();geh(v.currentTime-(e.shiftKey?1:D.schritt))}
+    else if(k=="arrowright"){v.pause();geh(v.currentTime+(e.shiftKey?1:D.schritt))}
+    else if(k=="i")setIn();else if(k=="o")setOut();else if(k=="x"){D.inn=D.out=null;zeichnen()}
+    else if(k=="m"||k=="enter")stelle("beste");else if(k=="g")stelle("gut");else if(k=="r")stelle("nein");
+    else if(k=="f")favT();else if(k=="v")ueb();
+    else if(k=="n")wechsel(1);else if(k=="p")wechsel(-1);else if(k=="h")$("#bh").click();else if(k=="s")$("#bs").click();
+    else if(k=="escape")location.hash="#/broll";
+    else if(/^[0-9]$/.test(k)){c.punkte=k=="0"?10:+k;zeichnen();speichern()}else ok=false;
+    if(ok)e.preventDefault()};
+  zeichnen()}
+document.addEventListener("keydown",e=>{if(D&&location.hash.startsWith("#/broll/c/"))D.taste(e)});
+
+/* ---------- Dokument-Seiten ---------- */
+function seiteDoks(seite,titel,sub,liste,gewaehlt){
+  const st=S.doksuche??="";let akt=liste.find(d=>d.id==gewaehlt)||liste[0];
+  $("#main").innerHTML=`<div class="seite"><h1>${titel}<span class="i">i<span class="tip">${sub}</span></span></h1><div class="doks"><div class="liste"><input type="search" id="ds" placeholder="In diesen Texten suchen …" value="${esc(st)}"><div id="dl"></div></div><div class="md" id="dm"></div></div></div>`;
+  const zeigen=()=>{const q=(S.doksuche||"").toLowerCase();const tr=liste.filter(d=>!q||(d.titel+" "+(d.text||"")).toLowerCase().includes(q));let g="",h="";
+    for(const d of tr){if(d.gruppe!=g){g=d.gruppe;h+=`<h4>${esc(g)}</h4>`}h+=`<a href="#/${seite}/${encodeURIComponent(d.id)}" class="${d==akt?"an":""}">${esc(d.titel)}</a>`}
+    $("#dl").innerHTML=h||`<p style="color:var(--mut);padding:8px">Nichts gefunden.</p>`;
+    if(!akt){$("#dm").innerHTML="";return}
+    if(akt.html){$("#dm").innerHTML=akt.html;akt.nach?.();return}
+    let inh=md(akt.text||"");if(q.length>2)inh=inh.replace(new RegExp("(>[^<]*?)("+q.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+")","gi"),"$1<mark>$2</mark>");
+    $("#dm").innerHTML=(akt.pfad?`<div class="pfad"><span class="i r">i<span class="tip">${esc(akt.pfad)}${akt.geaendert?"<br>Geändert am "+akt.geaendert:""}${akt.id!="skripte"?`<br><a href="#" id="dfin">Im Finder zeigen</a>`:""}</span></span></div>`:"")+inh;
+    if($("#dfin"))$("#dfin").onclick=e=>{e.preventDefault();api("/api/finder",{p:akt.pfad})};const m=$("#dm mark");if(m)m.scrollIntoView({block:"center"})};
+  $("#ds").oninput=e=>{S.doksuche=e.target.value;zeigen()};zeigen()}
+async function videosDok(){
+  return {id:"videos",titel:"Fertige Videos und Proben",gruppe:"Ergebnisse",html:`<h1>Fertige Videos und Proben</h1><p style="color:var(--mut)">Aus <code>~/Agentur Consulting</code>, neueste zuerst.</p><div class="vids" id="vids">lädt …</div>`,
+    nach:async()=>{const l=await api("/api/videos");$("#vids").innerHTML=l.slice(0,60).map(x=>`<div><video controls preload="none" src="/media/datei?p=${encodeURIComponent(x.pfad)}"></video><b>${esc(x.name)}</b>${esc(x.gruppe)} · ${x.mb} MB</div>`).join("")||"Keine Videos gefunden."}}}
+
+/* ---------- Eingang ---------- */
+function seiteEingang(){
+  const art={regel:"Regel fürs Plugin",aufgabe:"Aufgabe für Claude",idee:"Idee",feedback:"Feedback vom Kunden",notiz:"Notiz"};
+  $("#main").innerHTML=`<div class="seite"><h1>Notizen an Claude<span class="i">i<span class="tip">Hier sammelst du Regeln, Ideen und Aufgaben, wenn sie dir einfallen. Claude sieht offene Notizen beim Start jeder Session von selbst, trägt Regeln ins Stilbuch ein und hakt ab.</span></span></h1>
+  <div class="neu"><textarea id="et" placeholder="Was soll Claude wissen oder tun?"></textarea><div></div><div class="u"><select id="ea">${Object.entries(art).map(([k,v])=>`<option value="${k}">${v}</option>`).join("")}</select><button class="btn haupt" id="eb">Speichern</button></div></div>
+  <div id="el"></div></div>`;
+  const zeigen=()=>{$("#el").innerHTML=S.eingang.map(e=>`<div class="eintrag ${e.erledigt?"fertig":""}"><input type="checkbox" data-id="${e.id}" ${e.erledigt?"checked":""}><div><div class="tx">${esc(e.text)}</div><small>${art[e.art]||e.art} · ${e.zeit}</small></div><button class="btn klein" data-weg="${e.id}">✕</button></div>`).join("")||`<p style="color:var(--mut)">Noch nichts notiert.</p>`;menue("eingang")};
+  $("#eb").onclick=async()=>{const t=$("#et").value.trim();if(!t)return;S.eingang=await api("/api/eingang",{neu:t,art:$("#ea").value});$("#et").value="";zeigen()};
+  $("#el").onclick=async e=>{const d=e.target.dataset;if(d.weg){if(await frage("Notiz löschen?"))S.eingang=await api("/api/eingang",{loeschen:d.weg})}else if(d.id)S.eingang=await api("/api/eingang",{id:d.id,erledigt:e.target.checked});else return;zeigen()};
+  zeigen()}
+
+/* ---------- Weiche ---------- */
+async function route(){
+  const teile=location.hash.replace(/^#\//,"").split("/"),seite=teile[0]||"start",rest=decodeURIComponent(teile.slice(1).join("/"));
+  if(D){$("#v")?.pause();D=null}
+  $("#main").onscroll=null;aktSeite=seite;menue(seite=="suche"?"":seite);
+  const d=S.docs;
+  if(seite=="broll"&&teile[1]=="c")seiteClip(decodeURIComponent(teile.slice(2).join("/")));
+  else if(seite=="broll")seiteBroll();
+  else if(seite=="plugin")seiteDoks("plugin","Plugin & Regeln",`Plugin <b>agentur-consulting</b>, Version ${d.plugin_version}. Das sind die Regeln, nach denen Claude schneidet. Neue Regeln trägt Claude von selbst ein, sobald du etwas korrigierst oder unter „Notizen an Claude“ notierst.`,d.plugin,rest);
+  else if(seite=="stil")seiteDoks("stil","Stil","Wie wir schneiden: Look, Layout, Grafik, Untertitel. Dazu der Baukasten mit den Methoden für Ads.",[...d.stil,{id:"baukasten",titel:"Editing-Baukasten (Ads)",gruppe:"Ads",html:`<iframe src="/baukasten/index.html"></iframe>`}],rest);
+  else if(seite=="feedback")seiteDoks("feedback","Feedback","Alles Feedback von Auftraggeber und deine eigenen Vorgaben, neuestes zuerst.",d.feedback,rest);
+  else if(seite=="projekte")seiteDoks("projekte","Projekte","Arbeitslogs der Projekte von den SSDs und die fertigen Videos.",[...d.projekte,await videosDok()],rest);
+  else if(seite=="wissen")seiteDoks("wissen","Wissen","Team, Onboarding, Ordner und alles, was Claude sich zur Arbeit gemerkt hat.",d.wissen,rest);
+  else if(seite=="eingang")seiteEingang();
+  else if(seite=="abnahme"){const ziel="/abnahme?im=1"+(rest?"#/v/"+encodeURIComponent(rest):"#/"),f=$("#main iframe.einbett");
+    if(f&&!rest)return;$("#main").innerHTML=`<iframe class="einbett" src="${ziel}" title="Abnahme"></iframe>`}
+  else if(seite=="suche"){S.doksuche=rest.replace(/-/g," ").split(" ")[0];const alle=[...d.stil,...d.feedback,...d.wissen,...d.plugin];seiteDoks("suche","Suche","Treffer in allen Texten.",alle,(alle.find(x=>x.id.includes(rest))||{}).id)}
+  else seiteStart();
+  if(!(seite=="broll"&&!teile[1]))$("#main").scrollTop=0}
+async function start(){
+  $("#main").innerHTML=`<div class="seite"><p class="sub" style="margin:0">Lädt …</p></div>`;
+  const [a,d,e,s,ab]=await Promise.all([api("/api/clips"),api("/api/docs"),api("/api/eingang"),api("/api/status"),api("/api/abnahme").catch(()=>[])]);S.abnahme=ab||[];
+  for(const f of d.feedback)f.titel=f.titel.replace(/^Feedback /,"").replace(/Auftraggeber/i,"Auftraggeber ·").replace(/yt01/i,"YouTube 01 ·").replace(/\bads\b/i,"Ads ·").replace(/mac effekt/i,"Mac-Effekt ·").replace(/(\d\d) (\d\d)/,"$1.$2.").replace(/· (\d)/,"· $1").replace(/^(\d\d\.\d\d\.) (.*)$/,"Abiel · $2 · $1");
+  S.clips=a.clips;S.stand=a.stand;for(const l of Object.values(LISTEN))S.stand[l]??=[];S.docs=d;S.eingang=e;S.status=s;for(const c of S.clips)S.nach[c.n]=c;
+  window.onhashchange=route;route();setInterval(statusHolen,5000)}
+start();
+</script>
+</body>
+</html>

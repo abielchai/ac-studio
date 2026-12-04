@@ -9,6 +9,8 @@ Abiel ruft das nie auf. Es passiert von selbst, und **es wird nicht vorher gefra
 Git: jede Änderung ist ein eigener Commit und lässt sich zurücknehmen.
 
 Stilbuch (Arbeitskopie, immer diese): `~/Agentur Consulting/Plugin/agentur-consulting/stilbuch/`. Git-Repo: `~/Agentur Consulting/Plugin`.
+Auf einem anderen Rechner steht der Pfad in der ersten Zeile des Start-Hooks (Einstellung `arbeitskopie`); fehlt die Arbeitskopie,
+zuerst Skill `einrichten`, denn in die installierte Kopie darf nicht geschrieben werden.
 Format einer Regel: `stilbuch/LIESMICH.md` „Format einer Regel“.
 
 ## 1. Einsammeln
@@ -49,7 +51,8 @@ cd ~/"Agentur Consulting/Plugin" && git add -A agentur-consulting/stilbuch && gi
 ```
 
 - Das lokale Repo wird **nie selbst gepusht** (es enthält Kundendaten). Öffentlich auf GitHub (`abielchai/ac-studio`) geht nur die
-  bereinigte Fassung: `python3 pruefung/oeffentlich_bauen.py --push -m "Stilbuch: <Kürzel> …"`. Das Skript ersetzt Kunden-, Team- und
+  bereinigte Fassung: `python3 pruefung/oeffentlich_bauen.py --push -m "Stilbuch: <Kürzel> …"`. Nur auf Abiels Mac: fehlt
+  `pruefung/oeffentlich_ersetzen.json` in der Arbeitskopie (jeder andere Rechner), diesen Schritt weglassen und nur lokal committen. Das Skript ersetzt Kunden-, Team- und
   Auftraggebernamen und Beträge, prüft und pusht nur, wenn alles sauber ist.
 - Kommt in einer neuen Regel ein **neuer Name** vor (Kunde, Teammitglied, angeschriebene Agentur, Person im Video), ihn vorher in
   `pruefung/oeffentlich_ersetzen.json` eintragen (`namen` und eine Zeile in `ersetzen`, z. B. „Kunde L“). Die Datei bleibt lokal.

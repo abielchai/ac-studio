@@ -33,7 +33,8 @@ Alle Clips: `/Volumes/X10 PRO/B-Roll` (3840x2160 Log; ins Hochformat passt ein D
    `benutzt` ergänzt). `curl` aus der Shell erreicht localhost nicht: über den eingebauten Browser per `fetch` oder, wenn der Server
    gestoppt ist (`launchctl bootout gui/$(id -u)/de.agentur-consulting.studio`), direkt in `broll.json` schreiben und danach wieder
    starten (`launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/de.agentur-consulting.studio.plist`). Nie in die Datei schreiben,
-   während der Server läuft: er hält sie im Speicher und überschreibt sie.
+   während der Server läuft: er hält sie im Speicher und überschreibt sie. Auf einem anderen Rechner: Studio-Ordner, B-Roll-Ordner
+   und Label nennt der Start-Hook bzw. `werkzeug/einstellungen.py`.
 
 ## Wenn nichts passt
 

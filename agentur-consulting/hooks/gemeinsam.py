@@ -2,10 +2,26 @@
 import json, os, sys
 from pathlib import Path
 
-HEIM = Path.home() / "Agentur Consulting"
-STUDIO = HEIM / "AC Studio" / "daten"
-ARBEITSKOPIE = HEIM / "Plugin" / "agentur-consulting"
 WURZEL = Path(os.environ.get("CLAUDE_PLUGIN_ROOT", Path(__file__).resolve().parent.parent))
+sys.path.append(str(WURZEL / "werkzeug"))
+try:                                     # Pfade aus den Einstellungen (werkzeug/einstellungen.py); Standard = Abiels Mac
+    import einstellungen as E
+    HEIM = E.heim()
+    STUDIO = E.studio_daten()
+    ARBEITSKOPIE = E.arbeitskopie() / "agentur-consulting"
+    URL = E.studio_url()
+except Exception:                        # Einstellungen nicht ladbar: wie bisher
+    E = None
+    HEIM = Path.home() / "Agentur Consulting"
+    STUDIO = HEIM / "AC Studio" / "daten"
+    ARBEITSKOPIE = HEIM / "Plugin" / "agentur-consulting"
+    URL = "http://localhost:8800"
+
+
+def kurz(p):
+    """Pfad mit ~ statt Benutzerordner (so lesen sich die Meldungen wie bisher)."""
+    s, h = str(p), str(Path.home())
+    return "~" + s[len(h):] if s == h or s.startswith(h + "/") else s
 
 
 def eingabe():

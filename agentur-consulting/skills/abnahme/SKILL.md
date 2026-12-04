@@ -11,14 +11,18 @@ Abiel sagt nie „zeig mir das“. Nach jedem Export läuft dieser Skill von sel
 Player, Kommentare mit Zeit direkt auf der Abspielleiste, Knöpfe „Fertig kommentiert“ und „Abnehmen“. Sie ist fertig gebaut und wird
 nie neu programmiert. Code: `werkzeug/abnahme/` (`abnahme.py` = Daten und Befehle, `seite/` = Oberfläche). Daten:
 `~/Agentur Consulting/AC Studio/daten/abnahme.json`. Immer über `abnahme.py` schreiben (Sperre), nie die Datei von Hand ändern.
+Auf einem anderen Rechner können Studio-Ordner und Port anders sein: dann gilt, was der Start-Hook unter „Pfade auf diesem Rechner“
+nennt (Einstellungen: `werkzeug/einstellungen.py`); `abnahme.py neu` gibt die richtige `url` schon aus.
 
 `A="${CLAUDE_PLUGIN_ROOT}/werkzeug/abnahme/abnahme.py"` (Arbeitskopie: `~/Agentur Consulting/Plugin/agentur-consulting/werkzeug/abnahme/abnahme.py`)
 
 ## 1. Nach jedem Export: prüfen, eintragen, öffnen, warten
 
 0. **Messen**: `"${CLAUDE_PLUGIN_ROOT}/werkzeug/ac/ac" pruefen "<export>"` (Anleitung `werkzeug/ac/ANLEITUNG.md`). Meldet es ✗
-   (Schrift auf dem Gesicht, Lautheit, Spitze, Schwarzbild): erst beheben und neu exportieren, dann eintragen. Hinweise (!) ansehen
-   (`ac bogen <export> --zeiten …`) und selbst entscheiden; was offen bleibt, gehört in `--pruefung`.
+   (Schrift auf dem Gesicht, Lautheit, Spitze, Übersteuerung, Schwarzbild, Format, Short: Gesicht nicht mittig oder Endkarten-Stimme
+   ± 1 LU): erst beheben und neu exportieren, dann eintragen. Stimmt die erkannte Videoart in der ersten Zeile nicht, mit `--art`
+   neu bewerten. Hinweise (!) ansehen bzw. anhören (`ac bogen <export> --zeiten …`) und selbst entscheiden; was offen bleibt,
+   gehört in `--pruefung`. Ton-Werte sind gemessen, nicht gehört (TON-02): so auch weitersagen.
 1. **Eintragen**, je fertigem Video eine Zeile:
    ```bash
    python3 "$A" neu --datei "<export.mp4|mov>" --titel "A03 9 Recruiting-Agenturen" --art ad --version v31 \
@@ -31,7 +35,8 @@ nie neu programmiert. Code: `werkzeug/abnahme/` (`abnahme.py` = Daten und Befehl
    - Mehrere Videos einer Runde: alle eintragen, dann die Übersicht öffnen statt einer Unterseite.
 2. **Öffnen** im eingebauten Browser (`mcp__Claude_Browser__navigate`) die `url` aus der Ausgabe
    (bei mehreren: `http://localhost:8800/abnahme`). Lädt die Seite nicht, ist das AC Studio aus:
-   `launchctl kickstart -k gui/$(id -u)/de.agentur-consulting.studio`.
+   `launchctl kickstart -k gui/$(id -u)/de.agentur-consulting.studio` (anderes Label in den Einstellungen: `studio_label`;
+   gibt es noch keinen LaunchAgent: Skill `einrichten`).
 3. **Warten** im Hintergrund (Bash mit `run_in_background`, kein Abfragen in einer Schleife):
    `python3 "$A" warte <id>` (je Video; bis 8 Stunden). Der Befehl endet, sobald auf der Seite „Fertig kommentiert“ oder
    „Abnehmen“ gedrückt wird, und Claude wird damit von selbst geweckt.

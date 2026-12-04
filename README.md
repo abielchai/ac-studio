@@ -22,10 +22,12 @@ agentur-consulting/            das Plugin
 │  ├─ longform/    YouTube
 │  ├─ b-roll/      passende B-Rolls finden
 │  ├─ abnahme/     fertige Videos auf die Abnahme-Seite legen, auf Kommentare warten
-│  └─ feedback/    aus Feedback lernen: Stilbuch ohne Rückfrage verbessern
+│  ├─ feedback/    aus Feedback lernen: Stilbuch ohne Rückfrage verbessern
+│  └─ einrichten/  Plugin auf einem neuen Mac einrichten (prüfen, Ordner, AC Studio als LaunchAgent)
 ├─ stilbuch/     das Gedächtnis: Marke, Regeln nach Thema (jede mit „Erfüllt, wenn“), Technik, Maßstäbe
 └─ werkzeug/     Skripte: ac/ (Messwerkzeuge), resolve/, medien/, shortform/, longform/, hyperframes/, abnahme/
 studio/                        AC Studio: lokale App (Python-Standardbibliothek), localhost:8800
+                               (die Fassung, die der Skill einrichten startet, liegt in agentur-consulting/studio/)
 pruefung/                      Geheimnis-Scan und Bau dieser öffentlichen Fassung
 ```
 
@@ -58,14 +60,11 @@ claude plugin marketplace add abielchai/ac-studio
 claude plugin install agentur-consulting@agentur-consulting
 ```
 
-AC Studio starten:
-
-```bash
-python3 studio/app.py
-```
-
-Die Pfade sind auf den Firmen-Mac zugeschnitten (`~/Agentur Consulting`, SSDs `X10 PRO` und `My Passport`, DaVinci Resolve
-Studio 21 mit Skript-Schnittstelle „Local“, Python-venv `~/.venvs/ac`, ffmpeg).
+Danach in Claude sagen: **„richte das Plugin ein“** (oder `/agentur-consulting:einrichten`). Der Skill prüft die Voraussetzungen
+(Python-Umgebung, ffmpeg, Swift, git, DaVinci Resolve Studio mit Skript-Schnittstelle „Local“) und sagt, was fehlt. Dann legt er
+eigene Ordner, leere Daten für das AC Studio, eine lokale Git-Arbeitskopie des Plugins und einen LaunchAgent an, der das AC Studio
+beim Anmelden startet. Alles bleibt auf dem eigenen Rechner. Pfade und Port stehen danach in
+`~/.config/agentur-consulting/einstellungen.json` (Erklärung: `agentur-consulting/werkzeug/einstellungen.py`).
 
 ## Diese Fassung
 
