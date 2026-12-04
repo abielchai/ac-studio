@@ -64,11 +64,11 @@ Erfüllt, wenn: 1,8 s vor bis 0,25 s nach jedem B-Roll-Einstieg und 0,25 s vor b
 ### SCH-11 Atmer und Pausen
 Gilt für: alle · seit 18.11.2026 · Abiel
 Regel: Atmer heraus, Pausen ab 0,3 s zwischen zwei Wörtern auf ~0,15 s kürzen (Werte `technik.md` Ton). Gleich zu Beginn schneiden, nicht am Ende.
-Auch an Versprecher- und Take-Schnitten (Abiel 04.12. abends: „diese lange Pause … viel, viel zu lang“): dort klingt der Übergang wie eine Komma-Pause,
+Auch an Versprecher- und Take-Schnitten (Abiel 04.12. abends: „diese lange Pause … viel, viel zu lang“, dann „noch kürzer, also fast gar keine Pause mehr“): dort geht das Ausklingen des letzten Worts fast ohne Stille ins nächste über,
 und kein Rest des herausgeschnittenen Anlaufs bleibt stehen (ein halbes „du“ vor „die“ hört sich wie Zögern an). Den Schnittpunkt im 10-ms-Pegel suchen,
 nicht nach den Whisper-Wortzeiten (die verschmieren kurze Wörter).
 Warum: Später verschieben sich alle Zeiten. Eine Pause plus Wortrest am ersten Schnitt wirkt wie Stocken, gleich in den ersten Sekunden.
-Erfüllt, wenn: keine Pause über 0,3 s im Schnitt bleibt, außer bewusst gesetzt; an jedem Versprecher-Schnitt in der fertigen Stimme höchstens ~0,2 s Stille und kein Wortrest (Pegel und Probe-Transkript der fertigen Stimme).
+Erfüllt, wenn: keine Pause über 0,3 s im Schnitt bleibt, außer bewusst gesetzt; an jedem Versprecher-Schnitt in der fertigen Stimme praktisch keine Stille (unter ~0,05 s) und kein Wortrest (Pegel und Probe-Transkript der fertigen Stimme).
 
 ### SCH-12 Lesbar stehen lassen
 Gilt für: alle · seit 01.12.2026 · Abiel („merk dir das bitte als Regel“)
