@@ -156,6 +156,7 @@ Abiel 04.12.2026: „Direkt MKL ist am besten“.
   aus dem Inspector; für das Set mit der Säule nimmt Abiel 0,14 (0,25 kippt die Säule über). Wert immer als Standbild-Vergleich zeigen.
 - `CopyGrades` geht über Timelines hinweg (Ziel-Timeline vorher aktuell setzen); Nodes mit Power Windows danach bei fremden Clips
   ausschalten. `MediaPoolItem.ReplaceClip(pfad)` tauscht eine Tondatei, alle Schnitte bleiben; es wirkt auf jede Timeline, die den Clip nutzt.
+- **Grafik-Datei unter einem Clip überschreiben** (VSL v3, 05.12.): Resolve zeigt danach teils noch alte Bilder (bei uns die letzten Bilder vor dem Clipende), auch nach `ReplaceClip` auf denselben Pfad. Sicher: neue Datei mit neuem Namen (`…_v3h.mov`) an dieselbe Stelle legen, alten Clip aus auf Spur „abgelegt (aus)“; danach mit Standbildern aus Resolve prüfen, nicht nur an der Datei.
 - Riskante Änderungen erst an `DuplicateTimeline` proben, die Kopie danach löschen. `ExportCurrentFrameAsStill` liefert nur auf der
   Edit-Seite ein Bild (`OpenPage("edit")`), und es schaltet dem Nutzer Seite und Timeline um.
 - **Absturz etwa 20 Minuten nach dem Start** (PC, `BackupSDK.dll`): lange Läufe speichern und Resolve alle 13 Minuten neu starten
