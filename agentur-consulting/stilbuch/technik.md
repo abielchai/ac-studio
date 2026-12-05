@@ -156,6 +156,9 @@ Abiel 04.12.2026: „Direkt MKL ist am besten“.
   aus dem Inspector; für das Set mit der Säule nimmt Abiel 0,14 (0,25 kippt die Säule über). Wert immer als Standbild-Vergleich zeigen.
 - `CopyGrades` geht über Timelines hinweg (Ziel-Timeline vorher aktuell setzen); Nodes mit Power Windows danach bei fremden Clips
   ausschalten. `MediaPoolItem.ReplaceClip(pfad)` tauscht eine Tondatei, alle Schnitte bleiben; es wirkt auf jede Timeline, die den Clip nutzt.
+- **Mono-Stimme in Resolve = +3 dB** (VSL v3, 05.12.): eine Mono-WAV auf der Stereo-Ausgabe liegt auf beiden Kanälen und misst im Export 3 LU lauter als die Datei (−13,8 → −10,7 LUFS). Stimme als Stereo (Dual-Mono) anlegen oder um 3 dB absenken; nach jedem Export `ac pruefen`.
+- **`ReplaceClip` bei geschnittener Tondatei**: setzt bei allen Clips des Medienelements den Quell-Startpunkt auf 0 – ein Clip, der in der Mitte der Datei beginnt, rutscht dann aus dem Sync. Danach `GetSourceStartFrame()` je Clip prüfen; falsche Clips aus auf „abgelegt (aus)“ und mit `AppendToTimeline` (startFrame = alter Quellpunkt) neu anlegen.
+- **Render über die API auf dem Mac**: `H264` liefert eine Datei ohne Bild, `ProRes422HQ` wird nicht übernommen. Sicher: `SetCurrentRenderFormatAndCodec("mov", "ProRes422")`, dann selbst mit ffmpeg kodieren (Vorlage `export_intro.py` im VSL-Projekt).
 - **Grafik-Datei unter einem Clip überschreiben** (VSL v3, 05.12.): Resolve zeigt danach teils noch alte Bilder (bei uns die letzten Bilder vor dem Clipende), auch nach `ReplaceClip` auf denselben Pfad. Sicher: neue Datei mit neuem Namen (`…_v3h.mov`) an dieselbe Stelle legen, alten Clip aus auf Spur „abgelegt (aus)“; danach mit Standbildern aus Resolve prüfen, nicht nur an der Datei.
 - Riskante Änderungen erst an `DuplicateTimeline` proben, die Kopie danach löschen. `ExportCurrentFrameAsStill` liefert nur auf der
   Edit-Seite ein Bild (`OpenPage("edit")`), und es schaltet dem Nutzer Seite und Timeline um.
