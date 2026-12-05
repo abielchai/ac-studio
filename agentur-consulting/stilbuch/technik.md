@@ -96,6 +96,9 @@ Abiel 04.12.2026: „Direkt MKL ist am besten“.
 
 - Echte Seiten mit `record.mjs` aufnehmen (Puppeteer, 1280x800 bei doppelter Dichte, Cookie-Banner wird abgelehnt, Maus bewegt sich wie eine Hand).
 - Die Seite `agentur-consulting.de/cases` lädt Karten erst beim Scrollen. Als Scroll-Ziel den Anker `a[href='/cases/<slug>']` nehmen, keine festen Pixelwerte.
+- Kunden-Zahlen der Case-Karten: auf `agentur-consulting.de/cases` stehen alle Karten als `<article>` im DOM (eingebauter Browser, `textContent` je Karte: Name, Agentur, „Vorher“/„Aktuell“). Wörtlich übernehmen, Lesedatum notieren.
+- Porträts aufs Gesicht zuschneiden (PRF-11): Gesicht mit dem Vision-Programm von `ac` (`grund.vision_programm()`, Aufruf `<prog> gesicht <B> <H>`, Bild als RGBA-Bytes auf stdin), Ausschnitt um die Gesichtsmitte, bei mehreren Personen um alle Gesichter. Muster: `kunden_portraets.py` im VSL-Projekt (`~/Agentur Consulting/YouTube/03 - VSL Danke-Seite`).
+- Zoom-Match-Cut (SCH-05) zwischen zwei HyperFrames-Stücken: vor dem Schnitt `power2.in` auf Zielzoom z, danach Fenster von s0 auf 1 mit `power2.out` über gleich viele Bilder, mit z = z_vorher / s0 und Bildgröße im Schnitt = s0 × Fenster; dann passen Lage, Größe und Tempo. Muster: `MATCH_*` in stuecke.py (VSL Danke-Seite).
 - Sprecher freistellen: `hyperframes remove-background <clip> -o maske.webm --quality best` auf einem 1080p-Ausschnitt, etwa 1,8 Bilder pro Sekunde auf der CPU.
 - Was mit dem Material synchron bleiben muss (A-Roll, Maske, synchrone Seitenaufnahme), nach einem Umschnitt als mehrere `<video>` mit `data-media-start` abspielen. Ein zeitgesteuertes `<video>` nicht in einen zeitgesteuerten Wrapper legen.
 
