@@ -178,6 +178,8 @@ Abiel 04.12.2026: „Direkt MKL ist am besten“.
 - **Clips mit anderer Bildrate** (50-fps-B-Roll auf 29,97-Timeline, gemessen 04.12.): `AppendToTimeline` rundet die Länge auf der Timeline
   **ab**. Mit `round(n_tl * f / FPS)` Quellbildern fehlte je Clip ein Bild, zwischen zwei B-Rolls blitzte 1 Bild Sprecher auf. Quellbilder
   deshalb mit `ceil(n_tl * f / FPS)` rechnen und danach Ist-Lage und -Länge jeder Spur gegen den Plan vergleichen (`pruefe.py` der VSL).
+- **Länge bei `AppendToTimeline` (gleiche Bildrate, gemessen 06.12.):** `endFrame` zählt nicht mit – `endFrame = start + n − 1` ergab n − 1 Bilder
+  und damit 1 Bild Lücke vor dem nächsten Clip. `endFrame = start + n` nehmen oder danach `SetRightOffset(ro − 1, False, False)`; Ende immer nachmessen.
 - **Markerfarben:** `AddMarker` mit einer Farbe, die Resolve nicht kennt (z. B. „Orange“), schlägt still fehl. Gültig: Blue, Cyan, Green,
   Yellow, Red, Pink, Purple, Fuchsia, Rose, Lavender, Sky, Mint, Lemon, Sand, Cocoa, Cream. Nach dem Bau Markerzahl gegen Plan prüfen.
 - `SetCurrentTimecode` vor `ExportCurrentFrameAsStill`: etwa 1 s warten und den Timecode ein zweites Mal setzen, sonst zeigt das Standbild

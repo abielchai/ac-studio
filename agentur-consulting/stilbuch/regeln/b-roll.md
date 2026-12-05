@@ -11,6 +11,7 @@ Erfüllt, wenn: neben jeder B-Roll im Plan ihr Teilsatz steht.
 ### BRL-02 Keine Wiederholung
 Gilt für: alle · seit 29.11.2026 · Abiel, Auftraggeber 01.12.
 Regel: Kein Clip zweimal in einem Video, nie zwei gleiche Motive oder dieselbe Person hintereinander, möglichst kein Clip, der schon in einem anderen Video der Reihe liegt.
+Gleiches Motiv in mehreren Aufnahmen (z. B. Handy mit Terminbenachrichtigungen): immer die beste Aufnahme nehmen. Lieber dieselbe gute Aufnahme an einer anderen Stelle des Clips noch einmal (nicht dieselben Bilder) als eine schwächere Aufnahme desselben Motivs (Abiel 06.12., VSL-Intro 0:23: „Das ist ja so eine Handy-B-Roll, und du benutzt später im Video auch eine gleiche B-Roll, nur die Qualität von dem anderen ist ein bisschen besser. Benutz das lieber mal.“).
 Warum: „drei Clips derselben Person nacheinander ergeben keinen Sinn“.
 Erfüllt, wenn: die B-Roll-Folge keine Person und kein Motiv doppelt nebeneinander hat.
 
