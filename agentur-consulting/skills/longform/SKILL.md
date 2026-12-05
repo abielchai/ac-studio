@@ -68,6 +68,7 @@ Einzelheiten zu jedem Schritt, Spuren und Messwerten: `ablauf.md` neben dieser D
 ## Prüfen vor dem Zeigen
 
 - Standbilder aus Resolve an jeder Fahrt, jedem Kapitel und jeder Grafik (`ExportCurrentFrameAsStill`, absoluter Pfad, Edit-Seite).
+- `kamera_pruefung.py "<Timeline>"` an der fertigen Timeline (SCH-04): kein Sprecher-Blitzer zwischen zwei Einblendungen, kein Schnitt während einer Ein-/Ausblendung, keine sichtbare Einstellung unter 2,5 s. Misst die Deckung jeder Grafik-Datei am Alpha; Funde beheben, bevor Abiel die Timeline sieht.
 - Schnitte zählen: welche liegen unter B-Roll, welche sind sichtbar. Liste der sichtbaren Schnitte mit Zeit in die NOTIZEN.md.
 - Keine B-Roll endet kurz vor einem Schnitt; Werte und Regel im Stilbuch.
 - `luecken.py`: längste Strecken nur Sprecher mit dem Text dort.
@@ -100,6 +101,7 @@ Kein Skript enthält Schlüssel. `musik_yt01.py` (Musik über ElevenLabs) ist be
 | `broll_umsetzen.py` | Muster für eine Änderung an Ort und Stelle (Clip kopieren mit `CopyGrades`, Klicks setzen) |
 | `peek_bau.py`, `peek_legen.py` | Sneak Peek im Intro bauen und auf eigene Spur legen |
 | `ablauf_liste.py` | Liste „was wann warum“ für Abiel |
+| `kamera_pruefung.py` | fertige Timeline gegen SCH-04: Blitzer zwischen Einblendungen, Schnitt in Ein-/Ausblendung, kurze Einstellungen (Pfad `GRAFIK` im Kopf anpassen) |
 | `luecken.py`, `stichproben.py` | Strecken ohne Grafik; Stichbilder eines Films als Übersicht |
 | `kontrolle_render.py`, `kontrolle_daten.py` | B-Roll-Kontrolle: jede B-Roll mit 2 s Sprecher davor als Clip, Daten für eine Prüfseite |
 
