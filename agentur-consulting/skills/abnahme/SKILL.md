@@ -30,6 +30,9 @@ nennt (Einstellungen: `werkzeug/einstellungen.py`); `abnahme.py neu` gibt die ri
    ```
    - `--art`: `ad`, `shortform`, `longform`. Gleicher Titel = gleiche Gruppe: die Seite zeigt Versionen als Pillen (v30, v31 …), die
      Vorgängerversion wird von selbst verknüpft.
+   - Hat die Gruppe eine Vorversion, berechnet der Befehl selbst, welche Abschnitte sich im Bild geändert haben (Feld `geaendert`,
+     auf der Abspielleiste gelb hervorgehoben, „geändert gegenüber vN“). Nur bei gleicher Länge; sonst oder bei Bedarf von Hand:
+     `--geaendert "36-41,0:49-0:57"`. Nachträglich: `python3 "$A" aenderungen <id> [--geaendert …]`.
    - Vorschaubild und, wenn nötig, eine abspielbare H.264-Fassung (ProRes/DNx) legt der Befehl selbst im Cache an; das Original bleibt
      unberührt. Ausgabe: `{"id": …, "url": …}`.
    - Mehrere Videos einer Runde: alle eintragen, dann die Übersicht öffnen statt einer Unterseite.
@@ -50,6 +53,9 @@ Der Hook `nach_export` erinnert daran nach jedem erkannten Export und nach `abna
 Die Ausgabe von `warte` beginnt mit `FERTIG KOMMENTIERT` und listet je Kommentar Zeit, Text, wer, `id`. Kommt sie in einer neuen
 Session an, meldet sie der Hook bei der nächsten Nachricht (`python3 "$A" offen` zeigt dasselbe als JSON).
 
+0. **Zeichnungen ansehen**: Abiel kann mit dem roten Stift ins Bild malen (Kreise, Pfeile). Dann steht unter dem Kommentar
+   `Zeichnung (rot, ins Bild gemalt): <pfad>.png` (bei `offen`: Feld `bild`). Das PNG ist das Videobild an der Kommentarzeit mit der
+   Zeichnung darüber: **immer mit Read ansehen**, bevor der Kommentar gedeutet wird. Kommentare können auch nur aus einer Zeichnung bestehen.
 1. **Skill `feedback`**: jeden Kommentar einsortieren (Regel ins Stilbuch, wenn er über dieses Video hinaus gilt; „Gilt für alle
    Videos“ ist immer eine Regel), Aufgaben ableiten.
 2. Mehrere Punkte: ARB-06 (Plan nennen, ein Muster zeigen). Arbeitet Abiel in der Timeline, ARB-02/03 beachten.
@@ -78,7 +84,9 @@ Claude sie mit der Schnittstelle der Seite eintragen (`POST /api/abnahme` mit `{
 
 | Befehl | Zweck |
 |---|---|
-| `neu --datei --titel --art --version [--projekt --pruefung --gruppe]` | Video eintragen |
+| `neu --datei --titel --art --version [--projekt --pruefung --gruppe --geaendert]` | Video eintragen (Änderungen zur Vorversion berechnet es selbst) |
+| `aenderungen <id> [--geaendert "36-41,49-57"]` | geänderte Abschnitte neu berechnen oder von Hand setzen |
+| `weg <id>` | Eintrag entfernen (nur Tests/Fehleinträge, Video bleibt) |
 | `liste` | alle Videos mit Status |
 | `offen` | unbeantwortete Kommentare (JSON) |
 | `warte <id> [--minuten 480]` | blockiert bis „Fertig kommentiert“ / „Abnehmen“ |

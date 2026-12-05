@@ -7,6 +7,9 @@ Pfade und Port: werkzeug/einstellungen.py (~/.config/agentur-consulting/einstell
 
 Befehle:
   abnahme.py neu --datei <video> --titel "<Titel>" --art ad|shortform|longform --version v31 [--projekt <ordner>] [--pruefung "<text>"]
+                 [--geaendert "36-41,49-57"]   ohne: Änderungen gegenüber der Vorversion werden aus dem Bild berechnet
+  abnahme.py aenderungen <id> [--geaendert "36-41,49-57"]   geänderte Abschnitte (neu) berechnen oder von Hand setzen
+  abnahme.py weg <id>                   Eintrag entfernen (nur für Tests/Fehleinträge; das Video selbst bleibt)
   abnahme.py liste                      alle Videos mit Status
   abnahme.py offen                      unbearbeitete Kommentare (JSON)
   abnahme.py warte <id> [--minuten 480] blockiert, bis auf der Seite „Fertig kommentiert“ gedrückt wurde; gibt die Kommentare aus
@@ -14,7 +17,7 @@ Befehle:
   abnahme.py status <id> neu|kommentiert|in-arbeit|abgenommen
 Nur Standardbibliothek; ffmpeg/ffprobe für Vorschaubild und Abspiel-Fassung.
 """
-import argparse, fcntl, json, os, re, secrets, shutil, subprocess, sys, time
+import argparse, base64, fcntl, json, os, re, secrets, shutil, subprocess, sys, time
 from contextlib import contextmanager
 from pathlib import Path
 
@@ -125,8 +128,87 @@ def abspielbar(datei, vid, m):
     return str(ziel)
 
 
+# ---------------------------------------------------------------- geänderte Abschnitte gegenüber der Vorversion
+def _graubilder(pfad, fps, w=96, h=54):
+    r = subprocess.run([FFMPEG, "-v", "error", "-i", str(pfad), "-an", "-vf", "fps=%g,scale=%d:%d:flags=area,format=gray" % (fps, w, h),
+                        "-f", "rawvideo", "-"], capture_output=True)
+    n = w * h
+    return [r.stdout[i:i + n] for i in range(0, len(r.stdout) - n + 1, n)]
+
+
+def berechne_aenderungen(neu_pfad, alt_pfad, dauer=None):
+    """Abschnitte [[t0, t1], …] in s, in denen sich das Bild gegenüber der Vorversion sichtbar unterscheidet.
+    Beide Videos klein und grau, je Bild Anteil der Pixel mit deutlichem Unterschied; kurze Lücken (< 0,6 s) werden geschlossen,
+    Funken unter 0,2 s verworfen. Gleiche Länge vorausgesetzt (sonst None: verschobener Schnitt lässt alles danach „geändert“ aussehen)."""
+    ma, mb = messen(neu_pfad), messen(alt_pfad)
+    if not ma or not mb or abs(ma["dauer"] - mb["dauer"]) > 0.25:
+        return None
+    fps = 10 if ma["dauer"] <= 300 else 4
+    a, b = _graubilder(neu_pfad, fps), _graubilder(alt_pfad, fps)
+    n = min(len(a), len(b))
+    if not n:
+        return None
+    an = []
+    for i in range(n):
+        x, y = a[i], b[i]
+        d = sum(1 for p, q in zip(x, y) if abs(p - q) > 18)
+        an.append(d / len(x) > 0.004)
+    stuecke, start = [], None
+    for i, j in enumerate(an + [False]):
+        if j and start is None: start = i
+        if not j and start is not None: stuecke.append([start / fps, i / fps]); start = None
+    zus = []
+    for t0, t1 in stuecke:
+        if zus and t0 - zus[-1][1] < 0.6: zus[-1][1] = t1
+        else: zus.append([t0, t1])
+    ende = dauer or ma["dauer"]
+    return [[round(max(0, t0 - 0.5 / fps), 2), round(min(ende, t1 + 0.5 / fps), 2)] for t0, t1 in zus if t1 - t0 >= 0.2]
+
+
+def lies_abschnitte(text):
+    out = []
+    for teil in re.split(r"[,;\s]+", text.strip()):
+        if not teil: continue
+        a, _, b = teil.partition("-")
+        zu_s = lambda z: sum(float(x) * 60 ** i for i, x in enumerate(reversed(z.split(":"))))
+        out.append([round(zu_s(a), 2), round(zu_s(b or a), 2)])
+    return out
+
+
+def aenderungen(vid, geaendert=None):
+    """Feld „geaendert“ setzen: von Hand (Text „36-41,0:49-0:57“) oder aus dem Bildvergleich mit dem Vorgänger."""
+    l = liste(); v = finde(l, vid)
+    vorg = next((x for x in l if x.get("id") == v.get("vorgaenger")), None)
+    if geaendert:
+        ab, wie = lies_abschnitte(geaendert), "von Hand"
+    elif vorg:
+        ab, wie = berechne_aenderungen(v.get("abspielen") or v["datei"], vorg.get("abspielen") or vorg["datei"], v.get("dauer")), "Bildvergleich"
+    else:
+        ab, wie = None, "keine Vorversion"
+    with gesperrt():
+        l = _lies(); v = finde(l, vid)
+        v["geaendert"] = ab
+        v["geaendert_gegen"] = vorg["version"] if vorg else None
+        v["geaendert_wie"] = wie if ab is not None else ("Länge anders, nicht verglichen" if vorg else wie)
+        _schreib(l)
+    return v
+
+
+# ---------------------------------------------------------------- Zeichnung zu einem Kommentar
+def zeichnung_bild(v, kid, t, png_b64):
+    """Rote Striche (PNG mit Alpha aus der Seite) über das Videobild an der Kommentarzeit legen -> Pfad zum Ansehen (für Claude)."""
+    ordner = CACHE / "zeichnung"; ordner.mkdir(parents=True, exist_ok=True)
+    strich = ordner / ("%s-%s-strich.png" % (v["id"], kid)); ziel = ordner / ("%s-%s.png" % (v["id"], kid))
+    roh = png_b64.split(",", 1)[-1]
+    strich.write_bytes(base64.b64decode(roh))
+    r = subprocess.run([FFMPEG, "-y", "-v", "error", "-ss", "%.3f" % max(0, t), "-i", v.get("abspielen") or v["datei"], "-i", str(strich),
+                        "-filter_complex", "[0:v]scale='min(1600,iw)':-2[b];[1:v][b]scale2ref[s][b2];[b2][s]overlay=format=auto",
+                        "-frames:v", "1", str(ziel)], capture_output=True, text=True)
+    return str(ziel) if r.returncode == 0 and ziel.exists() else str(strich)
+
+
 # ---------------------------------------------------------------- Aktionen
-def neu(datei, titel, art, version, projekt=None, pruefung=None, gruppe=None):
+def neu(datei, titel, art, version, projekt=None, pruefung=None, gruppe=None, geaendert=None):
     datei = str(Path(datei).expanduser().resolve())
     if not Path(datei).is_file():
         raise SystemExit("Datei fehlt: %s" % datei)
@@ -146,14 +228,28 @@ def neu(datei, titel, art, version, projekt=None, pruefung=None, gruppe=None):
         l.append(v)
         _schreib(l)
     poster(v)
+    if v["vorgaenger"] or geaendert:
+        v = aenderungen(vid, geaendert)
     return v
 
 
-def kommentar(vid, von, t, text, bis=None, alle=False):
+def weg(vid):
+    with gesperrt():
+        l = _lies(); finde(l, vid)
+        _schreib([x for x in l if x.get("id") != vid])
+    for f in [CACHE / ("%s.jpg" % vid), CACHE / ("%s.mp4" % vid)] + list((CACHE / "zeichnung").glob("%s-*.png" % vid)):
+        if f.exists(): f.unlink()
+
+
+def kommentar(vid, von, t, text, bis=None, alle=False, zeichnung=None, zeichnung_png=None):
     k = {"id": secrets.token_hex(3), "von": von or "Abiel", "t": round(float(t), 3), "bis": round(float(bis), 3) if bis not in (None, "") else None,
-         "text": text.strip(), "alle": bool(alle), "zeit": jetzt(), "erledigt": None}
-    if not k["text"]:
+         "text": (text or "").strip(), "alle": bool(alle), "zeit": jetzt(), "erledigt": None}
+    if zeichnung:      # Striche normiert 0–1 auf das Videobild: [[[x, y], …], …]
+        k["zeichnung"] = [[[round(float(x), 4), round(float(y), 4)] for x, y in s][:2000] for s in zeichnung if s][:200]
+    if not k["text"] and not k.get("zeichnung"):
         raise ValueError("leerer Kommentar")
+    if k.get("zeichnung") and zeichnung_png:
+        k["bild"] = zeichnung_bild(finde(liste(), vid), k["id"], k["t"], zeichnung_png)
     with gesperrt():
         l = _lies(); v = finde(l, vid)
         v.setdefault("kommentare", []).append(k)
@@ -215,7 +311,9 @@ def als_text(v):
         if k.get("erledigt"):
             continue
         b = "–" + zeit(k["bis"]) if k.get("bis") is not None else ""
-        z.append("%s%s  %s%s  [%s, id %s]" % (zeit(k["t"]), b, "[gilt für alle] " if k.get("alle") else "", k["text"], k["von"], k["id"]))
+        z.append("%s%s  %s%s  [%s, id %s]" % (zeit(k["t"]), b, "[gilt für alle] " if k.get("alle") else "", k["text"] or "(nur Zeichnung)", k["von"], k["id"]))
+        if k.get("bild"):
+            z.append("          Zeichnung (rot, ins Bild gemalt): %s" % k["bild"])
     return "\n".join(z)
 
 
@@ -244,7 +342,7 @@ def api_liste():
 def api_aktion(d):
     a = d.get("aktion")
     if a == "kommentar":
-        return kommentar(d["id"], d.get("von"), d.get("t", 0), d.get("text", ""), d.get("bis"), d.get("alle"))
+        return kommentar(d["id"], d.get("von"), d.get("t", 0), d.get("text", ""), d.get("bis"), d.get("alle"), d.get("zeichnung"), d.get("zeichnung_png"))
     if a == "kommentar_weg":
         kommentar_weg(d["id"], d["kid"]); return {"ok": True}
     if a == "fertig":
@@ -270,15 +368,22 @@ def main():
     s = ap.add_subparsers(dest="befehl", required=True)
     n = s.add_parser("neu"); n.add_argument("--datei", required=True); n.add_argument("--titel", required=True)
     n.add_argument("--art", required=True, choices=ARTEN); n.add_argument("--version", required=True)
-    n.add_argument("--projekt"); n.add_argument("--pruefung"); n.add_argument("--gruppe")
+    n.add_argument("--projekt"); n.add_argument("--pruefung"); n.add_argument("--gruppe"); n.add_argument("--geaendert")
+    ae = s.add_parser("aenderungen"); ae.add_argument("id"); ae.add_argument("--geaendert")
+    wg = s.add_parser("weg"); wg.add_argument("id")
     s.add_parser("liste"); s.add_parser("offen")
     w = s.add_parser("warte"); w.add_argument("id"); w.add_argument("--minuten", type=float, default=480)
     an = s.add_parser("antwort"); an.add_argument("id"); an.add_argument("kid"); an.add_argument("text")
     st = s.add_parser("status"); st.add_argument("id"); st.add_argument("status", choices=STATUS)
     a = ap.parse_args()
     if a.befehl == "neu":
-        v = neu(a.datei, a.titel, a.art, a.version, a.projekt, a.pruefung, a.gruppe)
-        print(json.dumps({"id": v["id"], "url": "%s#/v/%s" % (URL, v["id"]), "dauer": v.get("dauer")}, ensure_ascii=False))
+        v = neu(a.datei, a.titel, a.art, a.version, a.projekt, a.pruefung, a.gruppe, a.geaendert)
+        print(json.dumps({"id": v["id"], "url": "%s#/v/%s" % (URL, v["id"]), "dauer": v.get("dauer"), "geaendert": v.get("geaendert")}, ensure_ascii=False))
+    elif a.befehl == "aenderungen":
+        v = aenderungen(a.id, a.geaendert)
+        print(json.dumps({"id": v["id"], "geaendert": v.get("geaendert"), "gegen": v.get("geaendert_gegen"), "wie": v.get("geaendert_wie")}, ensure_ascii=False))
+    elif a.befehl == "weg":
+        weg(a.id); print("ok")
     elif a.befehl == "liste":
         for v in liste():
             print("%-34s %-11s %-10s %3d Kommentare  %s %s" % (v["id"], v["status"], v["art"], len(v.get("kommentare", [])), v["titel"], v["version"]))
