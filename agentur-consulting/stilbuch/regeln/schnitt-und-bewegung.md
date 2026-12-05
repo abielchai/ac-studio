@@ -26,9 +26,9 @@ Erfüllt, wenn: keine sichtbare Sprecher-Einstellung unter 2,5 s in der Timeline
 
 ### SCH-05 Direkt von Form zu Form
 Gilt für: alle · seit 01.12.2026 · Abiel
-Regel: Nach einem Grafik-Moment nicht erst zurück ins Normale zoomen. Die neue Form schiebt sich über die alte, die alte läuft darunter weiter (kein Standbild). Text → Split immer als Bewegung, nie als harter Schnitt („nicht wie ein fetter Cut“). Kein Zoom in eine Karte oder ein Video als Übergang. Keine Kreis-Blende. Ende eines Intros ohne Rauszoomen.
+Regel: Nach einem Grafik-Moment nicht erst zurück ins Normale zoomen. Die neue Form schiebt sich über die alte, die alte läuft darunter weiter (kein Standbild). Text → Split immer als Bewegung, nie als harter Schnitt („nicht wie ein fetter Cut“). Kein Zoom in eine Karte oder ein Video als Übergang, außer als Zoom-Match-Cut: das Bild (z. B. die letzte Station eines Whiteboards) wird kurz herangezoomt, mitten im Zoom wird auf das nächste Bild geschnitten, das an derselben Stelle in derselben Größe liegt und den Zoom ohne Bruch fortsetzt (Abiel 05.12.: „während des Ranzooms zu dem nächsten Slide … wechselt. Dass es einfach so ein Match Cut ist“). Keine Kreis-Blende. Ende eines Intros ohne Rauszoomen.
 Warum: Rückwege und eingefrorene Bilder wirken gebastelt.
-Erfüllt, wenn: an keinem Übergang ein Standbild oder Rauszoomen liegt.
+Erfüllt, wenn: an keinem Übergang ein Standbild oder Rauszoomen liegt; bei einem Zoom-Match-Cut liegen Rahmen und Zoom-Tempo im Bild vor und nach dem Schnitt aufeinander (Standbilder ±1 Bild).
 
 ### SCH-06 Wenig, aber richtig animieren
 Gilt für: alle · seit 01.12.2026 · Auftraggeber („riecht nach KI“), Abiel

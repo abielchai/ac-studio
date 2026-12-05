@@ -125,6 +125,6 @@ Erfüllt, wenn: nach dem Intro auf den Grafik-, Beleg- und B-Roll-Spuren nichts 
 
 ### YT-17 Titel über dem Sprecher, nicht auf Schwarz
 Gilt für: YouTube, VSL · seit 04.12.2026 · Abiel („Dieser Titel, diese Title Card bei Sekunde 28, bitte nicht Full Black Screen, sondern mit dem Talking Head Video arbeiten.“)
-Regel: Titel- und Textkarten im Intro stehen auf dem laufenden Talking Head (Text auf der freien Seite neben Sprecher, weicher dunkler Schein auf dieser Seite, Kopf frei nach GRA-02), nicht auf einer schwarzen oder dunklen Vollfläche. Belege im Fenster dürfen weiter auf der dunklen Tafel stehen.
+Regel: Titel- und Textkarten im Intro stehen auf dem laufenden Talking Head (Text auf der freien Seite neben Sprecher, weicher dunkler Schein auf dieser Seite, Kopf frei nach GRA-02), nicht auf einer schwarzen oder dunklen Vollfläche. Belege im Fenster dürfen weiter auf der dunklen Tafel stehen. Nennt Sprecher den Titel eines Videos („deswegen hat das Video den Titel …“): Nachbau einer veröffentlichten YouTube-Kachel (Thumbnail, echter Titel, Kanal) poppt auf der freien Seite neben ihm auf, statt Text (Abiel 05.12.: „als wäre das schon ein veröffentlichtes Video auf YouTube“).
 Warum: Eine schwarze Vollfläche nimmt Sprecher aus dem Bild und wirkt wie eine Folie.
 Erfüllt, wenn: keine Titel- oder Textkarte das ganze Bild abdeckt.

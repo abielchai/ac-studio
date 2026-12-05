@@ -42,7 +42,7 @@ Erfüllt, wenn: kein Beleg angeschnitten, umgefärbt oder nachgebaut ist.
 
 ### PRF-05 Namen Dritter unkenntlich
 Gilt für: alle · seit 26.11.2026 · Auftraggeber
-Regel: Mails, Namen, Nummern von Leads und fremden Firmen vor dem Einbau unkenntlich machen, nur die betroffene Zeile (nicht alles weichzeichnen). In bewegten Aufnahmen Bild für Bild in der Originalauflösung, vor dem Verkleinern. Ergebnis in voller Auflösung und per Texterkennung prüfen. Sprecher bleibt scharf.
+Regel: Mails, Namen, Nummern von Leads und fremden Firmen vor dem Einbau unkenntlich machen, nur die betroffene Zeile (nicht alles weichzeichnen). In bewegten Aufnahmen Bild für Bild in der Originalauflösung, vor dem Verkleinern. Ergebnis in voller Auflösung und per Texterkennung prüfen. Sprecher bleibt scharf. Ein einzelner Vorname ohne Nachnamen (z. B. die Anrede in einer Beispiel-Mail oder Mini-VSL) bleibt stehen (Abiel 05.12.: „musst du nicht blören“); Nachnamen, Mails, Nummern, Firmen weiter unkenntlich.
 Warum: Datenschutz; im Kontaktbogen wirkt Text unlesbar, der es nicht ist.
 Erfüllt, wenn: die Texterkennung auf vollen Bildern keinen fremden Namen findet.
 
@@ -75,3 +75,9 @@ Gilt für: alle · seit 01.12.2026
 Regel: Vor dem Bau prüfen, ob die Website eine Aussage belegt (z. B. „neun Agenturen auf 1 Mio.“: nur vier belegt). Fehlt ein Beleg, Auftraggeber/Abiel als offene Frage nennen statt aufzufüllen.
 Warum: Nichts erfinden.
 Erfüllt, wenn: jede Kernaussage im Plan einen Beleg oder eine offene Frage hat.
+
+### PRF-11 Kunden als echte Karten, Porträts mittig
+Gilt für: alle · seit 05.12.2026 · Abiel („als wären das einfach wirklich echte Karten mit so echten Namen, mit Zahlen“; „Pass bitte immer auf bei dem Cutting von den Porträts. Manche davon sind halt komplett abgekattet. Es sollte einfach so zentriert sein wie möglich.“)
+Regel: Zeigt Sprecher viele Kunden auf einmal, keine Porträtwand, sondern echte Kunden-Karten: Porträt, Name, Agentur und eine Zahl von der Website (PRF-06, bei YouTube ohne Umsatz nach YT-15), die nacheinander auftauchen oder durchscrollen. Jedes Porträt wird auf das Gesicht zugeschnitten (Gesicht messen, nicht Bildmitte): Gesicht mittig, Kopf und Kinn ganz im Ausschnitt.
+Warum: Eine Wand aus Köpfen wirkt beliebig; abgeschnittene Gesichter wirken lieblos.
+Erfüllt, wenn: jede Karte Name und belegte Zahl trägt und die Gesichtsmitte jedes Porträts höchstens 10 % der Ausschnittbreite neben der Mitte liegt, ohne angeschnittenen Kopf.
