@@ -32,10 +32,10 @@ Warum: „nicht so geil“, „sieht nicht gut aus“; doppelter Text stört.
 Erfüllt, wenn: der Verlauf nur einmal vorkommt.
 
 ### GRA-06 Whiteboard: erklärt und sieht premium aus
-Gilt für: alle · seit 01.12.2026 · Abiel
-Regel: Für Konzepte, Abläufe, Schritte, Vorher/Nachher. Helle Seite, kein Sprecher. Elemente nah beieinander und mittig, schlichte Symbole, Linien, Morphs; wo es echte Bilder gibt, echte Bilder (keine programmiert wirkenden Platzhalter-Karten). Kamera fährt von Station zu Station, jede Station ~1 s ruhig. Ein Argument bleibt im Whiteboard, bis ein echter Beleg kommt; dann weich in den Split. Dauer 5–10 s.
+Gilt für: alle · seit 01.12.2026, Verbindungen 05.12.2026 · Abiel („dieser blaue Strich sieht noch nicht geil aus … ist bei beiden Bewegungen gleich“)
+Regel: Für Konzepte, Abläufe, Schritte, Vorher/Nachher. Helle Seite, kein Sprecher. Elemente nah beieinander und mittig, schlichte Symbole, Linien, Morphs; wo es echte Bilder gibt, echte Bilder (keine programmiert wirkenden Platzhalter-Karten). Kamera fährt von Station zu Station, jede Station ~1 s ruhig. Verbindungen zwischen Stationen nie als dünner, gleich breiter Strich (wirkt wie ein PowerPoint-Verbinder) und nie zweimal dieselbe Form: jede Verbindung zeigt, was passiert (z. B. ein Umschlag reist auf einer Punktspur = „zugesendet“; Marker-Pfeil mit Strichstärke wie von Hand = „daraus wird“), beginnt und endet an einem Element. Sonst lieber keine Linie und nur die Kamerafahrt. Ein Argument bleibt im Whiteboard, bis ein echter Beleg kommt; dann weich in den Split. Dauer 5–10 s.
 Warum: Der Zuschauer versteht besser, und es sieht premium aus.
-Erfüllt, wenn: jede Whiteboard-Station etwas erklärt, das gerade gesagt wird.
+Erfüllt, wenn: jede Whiteboard-Station etwas erklärt, das gerade gesagt wird, und keine zwei Verbindungen im selben Whiteboard gleich aussehen.
 
 ### GRA-07 Schrift am Sprecher
 Gilt für: Ad, Shortform · seit 01.12.2026 · Abiel

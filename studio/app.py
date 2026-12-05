@@ -25,6 +25,13 @@ try:                                                 # Abnahme-Seite kommt aus d
 except Exception as e:                               # Plugin fehlt: Studio läuft trotzdem
     AB = None
     print("Abnahme nicht geladen:", e, flush=True)
+try:                                                 # Schleife (Bauer ↔ Kritiker) kommt aus dem Plugin (werkzeug/schleife)
+    _sl = HIER.parent / "werkzeug/schleife"
+    sys.path.insert(0, str(_sl if _sl.is_dir() else PLUGIN / "werkzeug/schleife"))
+    import schleife as SL
+except Exception as e:
+    SL = None
+    print("Schleife nicht geladen:", e, flush=True)
 ALT_KI = HEIM / "B-Roll-Auswertung/daten/ergebnisse"
 VIDEO_ENDEN = (".mov", ".mp4", ".mxf", ".m4v")
 FFMPEG = shutil.which("ffmpeg") or "/opt/homebrew/bin/ffmpeg"
@@ -508,6 +515,24 @@ class H(BaseHTTPRequestHandler):
             f = Path(os.path.normpath(str(AB.SEITE / pfad[len("/abnahme/"):])))
             if str(f).startswith(str(AB.SEITE)):
                 return self.datei(f)
+        if pfad in ("/schleife", "/schleife/") and SL:
+            return self.datei(SL.SEITE / "index.html")
+        if pfad.startswith("/schleife/") and SL:
+            f = Path(os.path.normpath(str(SL.SEITE / pfad[len("/schleife/"):])))
+            if str(f).startswith(str(SL.SEITE)):
+                return self.datei(f)
+        if pfad == "/api/schleifen" and SL:
+            return self.json(SL.liste())
+        if pfad == "/api/schleife" and SL:
+            try:
+                return self.json(SL.zeige(q.get("id", [""])[0]))
+            except KeyError as e:
+                return self.json({"fehler": str(e)}, 404)
+        if pfad == "/media/schleife" and SL:
+            p = q.get("p", [""])[0]
+            if SL.datei_erlaubt(p) and Path(p).suffix.lower() in (".mp4", ".mov", ".m4v", ".jpg", ".png", ".webp"):
+                return self.datei(p, cache=Path(p).suffix.lower() == ".jpg")
+            return self.json({"fehler": "nicht erlaubt"}, 403)
         if pfad == "/api/abnahme" and AB:
             return self.json(AB.api_liste())
         if pfad.startswith("/media/abnahme/") and AB:
@@ -548,6 +573,11 @@ class H(BaseHTTPRequestHandler):
         except Exception:
             return self.json({"fehler": "kein JSON"}, 400)
         pfad = urllib.parse.urlparse(self.path).path
+        if pfad == "/api/schleife" and SL:
+            try:
+                return self.json(SL.api_aktion(d))
+            except KeyError as e:
+                return self.json({"fehler": str(e)}, 404)
         if pfad == "/api/abnahme" and AB:
             try:
                 return self.json(AB.api_aktion(d))

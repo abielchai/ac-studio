@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schleife · AC Studio</title>
+<link rel="icon" href="/schleife/logo.svg">
+<script>if(/[?&]im=/.test(location.search))document.documentElement.classList.add("im")</script>
+<style>
+:root{
+  --bg:#000;--fl:#0e0e10;--fl2:#17171a;--fl3:#222226;--linie:rgba(255,255,255,.07);
+  --text:#f5f5f7;--grau:#8e8e93;--grau2:#55555a;--ak:#14A8FF;--akw:rgba(20,168,255,.14);
+  --gut:#6fd3a1;--schlecht:#ff7a6b;--r:22px;--kurve:cubic-bezier(.3,0,0,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--text);font:14px/1.45 -apple-system,"SF Pro Text",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;font-feature-settings:"tnum" 1}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+textarea,select{font:inherit;color:inherit}
+a{color:var(--ak);text-decoration:none}
+
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:14px;height:64px;padding:0 28px;
+  background:rgba(0,0,0,.72);backdrop-filter:blur(24px) saturate(1.4);-webkit-backdrop-filter:blur(24px) saturate(1.4)}
+.marke{display:flex;align-items:center;gap:11px;font-weight:600;font-size:16px;letter-spacing:-.01em}
+.marke img{height:22px}
+.marke a{color:var(--grau);font-weight:500;font-size:13px;margin-left:4px}
+.marke a:hover{color:var(--text)}
+.im .marke{visibility:hidden}.im header{background:rgba(0,0,0,.6)}
+.platz{flex:1}
+
+/* Übersicht */
+main{padding:12px 28px 60px;max-width:1500px;margin:0 auto}
+.gross{font-size:34px;font-weight:600;letter-spacing:-.025em;margin:18px 0 4px}
+.unter{color:var(--grau);margin-bottom:28px;max-width:720px}
+.raster{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px}
+.karte{background:var(--fl);border-radius:var(--r);padding:8px 8px 16px;cursor:pointer;transition:transform .4s var(--kurve),background .3s}
+.karte:hover{transform:translateY(-3px);background:var(--fl2)}
+.bild{position:relative;border-radius:16px;overflow:hidden;background:#111;aspect-ratio:16/9}
+.bild img{width:100%;height:100%;object-fit:cover;display:block}
+.chip{position:absolute;left:10px;top:10px;display:flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;
+  font-size:11.5px;font-weight:600;background:rgba(0,0,0,.55);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.punkt{width:7px;height:7px;border-radius:50%;background:var(--ak);flex:none}
+.punkt.weiss{background:var(--text)}.punkt.aus{background:var(--grau2)}
+.punkt.puls{animation:puls 1.6s ease-in-out infinite}
+@keyframes puls{50%{opacity:.25}}
+.karte h3{font-size:15px;font-weight:600;margin:12px 6px 2px}
+.meta{color:var(--grau);font-size:12.5px;margin:0 6px}
+.karte svg{display:block;margin:10px 6px 0}
+.leer{margin:14vh auto;text-align:center;color:var(--grau);max-width:420px}
+.leer img{height:44px;margin-bottom:18px}
+.leer b{display:block;color:var(--text);font-size:19px;font-weight:600;margin-bottom:6px}
+
+/* Detail */
+.detail{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:22px;padding:4px 28px 24px;min-height:calc(100vh - 64px)}
+.links{display:flex;flex-direction:column;min-width:0}
+.titelzeile{display:flex;align-items:center;gap:14px;margin:6px 0 4px}
+.zurueck{width:36px;height:36px;border-radius:50%;background:var(--fl2);display:grid;place-items:center;flex:none}
+.zurueck:hover{background:var(--fl3)}
+.titelzeile h2{font-size:21px;font-weight:600;letter-spacing:-.02em;flex:0 1 auto;min-width:80px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ziel{color:var(--grau);font-size:13px;margin:0 0 16px 50px;max-width:900px}
+.status{margin-left:auto;flex:0 3 auto;min-width:0;overflow:hidden;display:flex;align-items:center;gap:8px;padding:7px 13px;border-radius:999px;background:var(--fl2);font-size:12.5px;font-weight:600;white-space:nowrap}
+.knopf{flex:none;padding:7px 13px;border-radius:999px;background:var(--fl2);font-size:12.5px;font-weight:600;color:var(--grau);white-space:nowrap}
+.knopf:hover{background:var(--fl3);color:var(--text)}
+.knopf.an{background:var(--text);color:#000}
+
+/* Runden-Leiste */
+.runden{display:grid;gap:8px;margin-bottom:16px}
+.rd{background:var(--fl);border-radius:16px;padding:10px 12px 11px;text-align:left;position:relative;overflow:hidden;transition:background .25s}
+.rd:hover{background:var(--fl2)}
+.rd.an{background:var(--fl2);box-shadow:inset 0 0 0 1.5px var(--text)}
+.rd.b{box-shadow:inset 0 0 0 1.5px var(--ak)}
+.rd .n{font-size:11.5px;color:var(--grau);font-weight:600;display:flex;align-items:center;gap:6px}
+.rd .p{font-size:22px;font-weight:600;letter-spacing:-.02em;margin-top:2px}
+.rd .p small{font-size:12px;font-weight:600;margin-left:6px}
+.rd .s{font-size:11.5px;color:var(--grau);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rd.offen{opacity:.45;cursor:default}
+.rd .balken{position:absolute;left:0;bottom:0;height:3px;background:var(--ak)}
+.rd.laeuft .balken{width:100%;animation:puls 1.6s ease-in-out infinite}
+.hoch{color:var(--gut)}.runter{color:var(--schlecht)}
+
+.film{position:relative;display:grid;gap:10px;background:var(--fl);border-radius:28px;overflow:hidden;padding:10px;min-height:320px}
+.film.zwei{grid-template-columns:1fr 1fr}
+.film .f{position:relative;background:#000;border-radius:20px;overflow:hidden;display:grid;place-items:center;aspect-ratio:16/9}
+.film video{width:100%;height:100%;object-fit:contain;display:block;outline:none}
+.film .etikett{position:absolute;left:12px;top:12px;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:600;background:rgba(0,0,0,.6)}
+.film .etikett.b{color:var(--ak)}
+.film .wartet{color:var(--grau);text-align:center;padding:40px;font-size:13px}
+.steuer{display:flex;align-items:center;gap:14px;padding:14px 4px 2px}
+.abspiel{width:40px;height:40px;border-radius:50%;background:var(--text);color:#000;display:grid;place-items:center;flex:none}
+.zeit{font-size:13px;color:var(--grau);min-width:110px}
+.zeit b{color:var(--text);font-weight:600}
+.leiste{position:relative;flex:1;height:30px;cursor:pointer;touch-action:none}
+.spur{position:absolute;left:0;right:0;top:13px;height:5px;border-radius:3px;background:var(--fl3);overflow:hidden}
+.voll{position:absolute;left:0;top:0;bottom:0;background:var(--text)}
+.kopf{position:absolute;top:8px;width:15px;height:15px;margin-left:-7.5px;border-radius:50%;background:var(--text);pointer-events:none}
+.mk{position:absolute;top:0;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:var(--schlecht)}
+.mk.mittel{background:#ffc36b}.mk.niedrig{background:var(--grau)}
+
+.anders{margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.box{background:var(--fl);border-radius:22px;padding:16px 18px}
+.box h4{font-size:13px;color:var(--grau);font-weight:600;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.box ul{list-style:none;display:grid;gap:6px}
+.box li{padding-left:16px;position:relative}
+.box li:before{content:"";position:absolute;left:2px;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--grau2)}
+.box .nichts{color:var(--grau2);font-size:13px}
+
+/* Seitenleiste */
+aside{display:flex;flex-direction:column;background:var(--fl);border-radius:28px;padding:16px 16px 18px;min-height:0;
+  position:sticky;top:76px;max-height:calc(100vh - 92px)}
+.reiter{display:flex;flex-wrap:wrap;gap:4px;background:var(--fl2);border-radius:16px;padding:4px;margin-bottom:14px}
+.reiter button{flex:1;padding:6px 8px;border-radius:12px;color:var(--grau);font-size:12.5px;font-weight:600;white-space:nowrap}
+.reiter button.an{background:var(--fl3);color:var(--text)}
+.reiter i{font-style:normal;color:var(--ak);margin-left:3px}
+.inhalt{flex:1;overflow:auto;margin:0 -6px;padding:0 6px;scrollbar-width:thin}
+.urteil{font-size:15px;font-weight:600;letter-spacing:-.01em;margin:2px 2px 12px}
+.gesamt{display:flex;align-items:baseline;gap:8px;margin:0 2px 4px}
+.gesamt b{font-size:40px;font-weight:600;letter-spacing:-.03em}
+.gesamt span{color:var(--grau)}
+.krit{display:grid;gap:9px;margin:10px 2px 18px}
+.krit .z{display:flex;justify-content:space-between;font-size:12.5px}
+.krit .z span{color:var(--grau)}
+.krit .bar{height:5px;border-radius:3px;background:var(--fl3);margin-top:4px;position:relative;overflow:hidden}
+.krit .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--text);border-radius:3px}
+.krit .bar u{position:absolute;top:0;bottom:0;background:var(--gut);opacity:.8}
+.krit .bar u.runter{background:var(--schlecht)}
+.abs{font-size:12px;color:var(--grau);font-weight:600;margin:16px 2px 8px;text-transform:uppercase;letter-spacing:.04em}
+.eintrag{padding:10px 12px;border-radius:14px;background:var(--fl2);margin-bottom:6px;font-size:13.5px}
+.eintrag .zt{color:var(--ak);font-weight:600;cursor:pointer;margin-right:6px}
+.eintrag .sw{font-size:10.5px;font-weight:600;padding:1px 7px;border-radius:999px;background:var(--fl3);margin-left:6px;color:var(--grau)}
+.eintrag .sw.hoch{color:var(--schlecht)}
+.eintrag small{display:block;color:var(--grau);font-size:12px;margin-top:3px}
+.art{font-size:10.5px;font-weight:600;padding:2px 8px;border-radius:999px;margin-right:6px;background:var(--akw);color:var(--ak)}
+.art.geaendert{background:rgba(255,195,107,.14);color:#ffc36b}.art.verworfen{background:var(--fl3);color:var(--grau)}
+.md{font-size:13.5px;line-height:1.55}
+.md h1,.md h2,.md h3{font-size:14.5px;font-weight:600;margin:14px 0 6px}
+.md p{margin:6px 0}.md ul,.md ol{margin:6px 0 6px 18px}.md li{margin:2px 0}
+.md code{font:12.5px ui-monospace,SFMono-Regular,monospace;background:var(--fl3);padding:1px 5px;border-radius:5px}
+.md strong{font-weight:600}
+.diff{font:12.5px/1.6 ui-monospace,SFMono-Regular,monospace;white-space:pre-wrap;word-break:break-word}
+.diff div{padding:0 8px;border-radius:5px}
+.diff .plus{background:rgba(20,168,255,.16)}
+.diff .minus{color:var(--grau2);text-decoration:line-through}
+.schalter{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--grau);cursor:pointer;user-select:none;margin:0 2px 10px}
+.schalter i{width:28px;height:17px;border-radius:9px;background:var(--fl3);position:relative;transition:.25s var(--kurve)}
+.schalter i:after{content:"";position:absolute;left:2px;top:2px;width:13px;height:13px;border-radius:50%;background:var(--grau);transition:.25s var(--kurve)}
+.schalter.an i{background:var(--ak)}.schalter.an i:after{left:13px;background:#fff}
+.verlauf div{display:flex;gap:10px;font-size:12.5px;padding:5px 2px;border-bottom:1px solid var(--linie)}
+.verlauf span{color:var(--grau);flex:none;width:44px}
+.schreiben{background:var(--fl2);border-radius:16px;padding:8px 12px;margin:4px 0 6px}
+.schreiben textarea{width:100%;background:none;border:0;outline:0;resize:none;min-height:54px;font-size:13.5px}
+.schreiben textarea::placeholder{color:var(--grau2)}
+.schreiben .u{display:flex;justify-content:flex-end}
+.senden{padding:6px 14px;border-radius:999px;background:var(--ak);color:#000;font-weight:600;font-size:12.5px}
+.senden:disabled{opacity:.3}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;padding:11px 18px;border-radius:14px;background:var(--fl3);
+  font-weight:500;transition:.35s var(--kurve);pointer-events:none;z-index:9}
+.toast.da{opacity:1;transform:translate(-50%,0)}
+select{background:var(--fl3);border:0;border-radius:999px;padding:6px 10px;font-size:12.5px;font-weight:600}
+@media (max-width:1100px){.detail{grid-template-columns:1fr}aside{position:static;max-height:none}.anders{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="marke"><img src="/schleife/logo.svg" alt=""><span>Schleife</span><a href="/">Studio</a></div>
+  <div class="platz"></div>
+</header>
+<div id="app"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const api=async(p,d)=>(await fetch(p,d?{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(d)}:{})).json();
+const media=p=>p?"/media/schleife?p="+encodeURIComponent(p):"";
+const zeit=t=>{t=Math.max(0,t||0);const m=Math.floor(t/60),s=t-m*60;return m+":"+(s<10?"0":"")+s.toFixed(1).replace(".",",")};
+const uhr=s=>s?s.slice(11,16):"";
+const datum=s=>s?s.slice(8,10)+"."+s.slice(5,7)+". "+s.slice(11,16):"";
+const toast=t=>{const e=$("#toast");e.textContent=t;e.classList.add("da");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("da"),2200)};
+const PLAY='<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.5-7.5z"/></svg>';
+const PAUSE='<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z"/></svg>';
+const ZURUECK='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>';
+const STATUS={laeuft:"läuft",fertig:"fertig",angehalten:"angehalten"};
+
+// Markdown (klein: Überschriften, Listen, fett, kursiv, Code, Absätze)
+function md(t){
+  const inl=s=>esc(s).replace(/`([^`]+)`/g,"<code>$1</code>").replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>").replace(/(^|\W)\*([^*]+)\*/g,"$1<em>$2</em>");
+  let h="",liste=null;const zu=()=>{if(liste){h+=`</${liste}>`;liste=null}};
+  for(const z of String(t||"").split("\n")){
+    let m;
+    if(m=z.match(/^(#{1,4})\s+(.*)/)){zu();h+=`<h3>${inl(m[2])}</h3>`}
+    else if(m=z.match(/^\s*[-*]\s+(.*)/)){if(liste!="ul"){zu();h+="<ul>";liste="ul"}h+=`<li>${inl(m[1])}</li>`}
+    else if(m=z.match(/^\s*\d+[.)]\s+(.*)/)){if(liste!="ol"){zu();h+="<ol>";liste="ol"}h+=`<li>${inl(m[1])}</li>`}
+    else if(!z.trim())zu();
+    else{zu();h+=`<p>${inl(z)}</p>`}
+  }
+  zu();return h}
+
+// Zeilen-Diff (LCS) für die Lerndatei
+function diff(a,b){
+  a=(a||"").split("\n");b=(b||"").split("\n");const n=a.length,m=b.length;
+  if(n*m>4e6)return b.map(x=>({t:x,a:"plus"}));
+  const L=Array.from({length:n+1},()=>new Uint16Array(m+1));
+  for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)L[i][j]=a[i]==b[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+  const aus=[];let i=0,j=0;
+  while(i<n&&j<m){if(a[i]==b[j]){aus.push({t:b[j],a:""});i++;j++}else if(L[i+1][j]>=L[i][j+1])aus.push({t:a[i++],a:"minus"});else aus.push({t:b[j++],a:"plus"})}
+  while(i<n)aus.push({t:a[i++],a:"minus"});while(j<m)aus.push({t:b[j++],a:"plus"});return aus}
+
+function linie(punkte,b=300,h=46,max=100){
+  const p=punkte.filter(x=>x!=null);if(!p.length)return"";
+  const lo=Math.max(0,Math.min(...p)-10),hi=Math.min(max,Math.max(...p)+5)||1,n=Math.max(punkte.length,2);
+  const xy=punkte.map((v,i)=>v==null?null:[6+i*(b-12)/(n-1),h-6-(v-lo)/(hi-lo||1)*(h-12)]).filter(Boolean);
+  return `<svg width="${b}" height="${h}" viewBox="0 0 ${b} ${h}"><polyline points="${xy.map(q=>q.join(",")).join(" ")}" fill="none" stroke="#f5f5f7" stroke-width="2" stroke-linejoin="round"/>${xy.map((q,i)=>`<circle cx="${q[0]}" cy="${q[1]}" r="${i==xy.length-1?4:2.5}" fill="${i==xy.length-1?"#14A8FF":"#f5f5f7"}"/>`).join("")}</svg>`}
+
+const S={liste:[],s:null,id:null,nr:null,b:null,reiter:"kritik",nurDiff:true,stempel:""};
+
+// ---------------------------------------------------------------- Übersicht
+async function uebersicht(still){
+  const l=await api("/api/schleifen");if(still&&JSON.stringify(l)==JSON.stringify(S.liste))return;S.liste=l;S.s=null;
+  const app=$("#app");
+  if(!S.liste.length){app.innerHTML=`<main><div class="leer"><img src="/schleife/logo.svg" alt=""><b>Noch keine Schleife</b>
+    Sobald Claude eine Schleife startet (ein Agent schneidet, ein zweiter kritisiert, Runde für Runde), erscheint sie hier mit jeder Runde, den Änderungen, der Kritik und den neuen Regeln.</div></main>`;return}
+  app.innerHTML=`<main><h1 class="gross">Schleifen</h1><p class="unter">Ein Agent schneidet, ein zweiter bewertet und gibt Feedback, Runde für Runde. Hier siehst du jede Runde, was sich geändert hat und welche Regeln der Bauer daraus gelernt hat.</p>
+   <div class="raster">${S.liste.map(x=>`<div class="karte" data-id="${esc(x.id)}">
+     <div class="bild">${x.poster?`<img src="${media(x.poster)}" alt="">`:""}<div class="chip"><span class="punkt ${x.status=="laeuft"?"puls":x.status=="fertig"?"weiss":"aus"}"></span>${STATUS[x.status]||x.status}</div></div>
+     <h3>${esc(x.titel)}</h3><div class="meta">Runde ${x.runde} von ${x.runden_geplant} · ${esc(x.phase||"")}</div>${linie(x.punkte,300,40)}</div>`).join("")}</div></main>`;
+  $$(".karte").forEach(k=>k.onclick=()=>location.hash="#/s/"+encodeURIComponent(k.dataset.id))}
+
+// ---------------------------------------------------------------- Detail
+const runde=nr=>S.s?.runden.find(r=>r.nr==nr);
+const vorige=nr=>{const rs=S.s.runden.filter(r=>r.nr<nr&&r.kritik);return rs[rs.length-1]};
+
+async function laden(id,still){
+  const s=await api("/api/schleife?id="+encodeURIComponent(id));
+  if(s.fehler){$("#app").innerHTML=`<main><div class="leer"><b>Nicht gefunden</b>${esc(s.fehler)}</div></main>`;return}
+  if(still&&s.aktualisiert==S.stempel)return;
+  const neuGeladen=S.id!=id;S.s=s;S.id=id;S.stempel=s.aktualisiert;
+  const letzte=s.runden[s.runden.length-1];
+  if(neuGeladen||S.nr==null||(S.folgen&&letzte&&S.nr!=letzte.nr)){S.nr=letzte?.nr??null;S.folgen=true}
+  zeichnen(neuGeladen)}
+
+function zeichnen(ganz){
+  const s=S.s;
+  if(ganz||!$("#detail")){
+    $("#app").innerHTML=`<div class="detail" id="detail"><div class="links">
+      <div class="titelzeile"><button class="zurueck" id="zur" title="Alle Schleifen">${ZURUECK}</button><h2 id="titel"></h2>
+        <div class="status" id="status"></div><button class="knopf" id="halt"></button><button class="knopf" id="vgl">Vergleichen</button></div>
+      <div class="ziel" id="ziel"></div>
+      <div class="runden" id="runden"></div>
+      <div id="buehne"></div>
+      <div class="anders" id="anders"></div>
+    </div><aside><div class="reiter" id="reiter"></div><div class="inhalt" id="inhalt"></div></aside></div>`;
+    $("#zur").onclick=()=>location.hash="#/";
+    $("#vgl").onclick=()=>{if(S.b!=null)S.b=null;else{const v=vorige(S.nr)||S.s.runden.find(r=>r.nr!=S.nr);S.b=v?v.nr:null;if(S.b==null)toast("Zum Vergleichen braucht es zwei Runden")}zeichnen()};
+    $("#halt").onclick=async()=>{const s=S.s;await api("/api/schleife",{id:s.id,aktion:s.halt?"weiter":"halt"});toast(s.halt?"Läuft weiter":"Hält nach dieser Runde an");laden(s.id)};
+  }
+  $("#titel").textContent=s.titel;
+  $("#ziel").textContent=s.ziel||"";
+  $("#status").innerHTML=`<span class="punkt ${s.status=="laeuft"?"puls":s.status=="fertig"?"weiss":"aus"}"></span>${esc(s.phase||STATUS[s.status])}`;
+  $("#halt").textContent=s.halt?"Weiterlaufen lassen":"Nach dieser Runde anhalten";$("#halt").style.display=s.status=="laeuft"?"":"none";
+  $("#vgl").classList.toggle("an",S.b!=null);
+  rundenLeiste();buehne();anders();seite()}
+
+function rundenLeiste(){
+  const s=S.s,n=s.runden_geplant,el=$("#runden");el.style.gridTemplateColumns=`repeat(${Math.max(n,s.runden.length)},1fr)`;
+  let h="";
+  for(let i=1;i<=Math.max(n,s.runden.length);i++){
+    const r=runde(i);
+    if(!r){h+=`<div class="rd offen"><div class="n">Runde ${i}</div><div class="p">–</div><div class="s">noch nicht</div></div>`;continue}
+    const g=r.kritik?.gesamt,v=vorige(i)?.kritik?.gesamt,d=g!=null&&v!=null?g-v:null;
+    const laeuft=r.status!="fertig"&&s.status=="laeuft";
+    h+=`<button class="rd ${r.nr==S.nr?"an":""} ${r.nr==S.b?"b":""} ${laeuft?"laeuft":""}" data-nr="${r.nr}">
+      <div class="n">${laeuft?'<span class="punkt puls"></span>':""}Runde ${r.nr}</div>
+      <div class="p">${g??"–"}${d!=null&&d!=0?`<small class="${d>0?"hoch":"runter"}">${d>0?"+":""}${d}</small>`:""}</div>
+      <div class="s">${r.status=="bauen"?"Bauer schneidet …":r.status=="kritik"?"Kritiker bewertet …":esc(r.kritik?.urteil||"bewertet")}</div>
+      ${laeuft?'<div class="balken"></div>':""}</button>`}
+  el.innerHTML=h;
+  $$(".rd[data-nr]",el).forEach(b=>b.onclick=e=>{const nr=+b.dataset.nr;
+    if(S.b!=null&&(e.shiftKey||e.altKey)){if(nr!=S.nr)S.b=nr}else{S.nr=nr;if(S.b==nr)S.b=null}
+    S.folgen=nr==S.s.runden[S.s.runden.length-1].nr;zeichnen()})}
+
+// Video: eine Runde oder zwei nebeneinander, eine gemeinsame Leiste
+function buehne(){
+  const ra=runde(S.nr),rb=S.b!=null?runde(S.b):null,el=$("#buehne");
+  const schluessel=[ra?.nr,ra?.bauer?.abspielen,rb?.nr,rb?.bauer?.abspielen].join("|");
+  if(el.dataset.k==schluessel)return marken();
+  el.dataset.k=schluessel;
+  const f=(r,b)=>r?.bauer?.abspielen?`<div class="f"><video preload="metadata" playsinline src="${media(r.bauer.abspielen)}" poster="${media(r.bauer.poster)}"></video><div class="etikett ${b?"b":""}">Runde ${r.nr}${r.kritik?.gesamt!=null?" · "+r.kritik.gesamt:""}</div></div>`
+    :`<div class="f"><div class="wartet">${r?`Runde ${r.nr}: noch kein Video – ${r.status=="bauen"?"der Bauer schneidet gerade":"wartet"}`:"Noch keine Runde"}</div></div>`;
+  el.innerHTML=`<div class="film ${rb?"zwei":""}">${f(ra)}${rb?f(rb,1):""}</div>
+    <div class="steuer"><button class="abspiel" id="sp">${PLAY}</button><div class="zeit" id="zt"><b>0:00,0</b> / 0:00,0</div>
+    <div class="leiste" id="lei"><div class="spur"><div class="voll" id="voll"></div></div><div id="mks"></div><div class="kopf" id="kopf"></div></div>
+    ${rb?`<span class="meta">Shift-Klick auf eine Runde = rechte Seite</span>`:""}</div>`;
+  const vs=$$("video",el),v=vs[0];
+  if(!v)return;
+  const dauer=()=>Math.max(...vs.map(x=>x.duration||0));
+  const zeige=()=>{const d=dauer()||1,t=v.currentTime;$("#voll").style.width=(t/d*100)+"%";$("#kopf").style.left=(t/d*100)+"%";
+    $("#zt").innerHTML=`<b>${zeit(t)}</b> / ${zeit(d)}`;$("#sp").innerHTML=v.paused?PLAY:PAUSE};
+  S.springe=t=>{vs.forEach(x=>{x.currentTime=Math.min(t,(x.duration||t))});zeige()};
+  $("#sp").onclick=()=>{if(v.paused)vs.forEach(x=>x.play());else vs.forEach(x=>x.pause());zeige()};
+  vs.forEach(x=>{x.onclick=()=>$("#sp").click();x.onloadedmetadata=()=>{zeige();marken()}});
+  v.ontimeupdate=()=>{zeige();if(vs[1]&&!vs[1].paused&&Math.abs(vs[1].currentTime-v.currentTime)>.25&&v.currentTime<(vs[1].duration||0))vs[1].currentTime=v.currentTime};
+  v.onpause=v.onplay=zeige;
+  const lei=$("#lei");
+  const setze=e=>{const r=lei.getBoundingClientRect();S.springe(Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*dauer())};
+  lei.onpointerdown=e=>{lei.setPointerCapture(e.pointerId);setze(e);lei.onpointermove=setze};
+  lei.onpointerup=()=>lei.onpointermove=null;
+  document.onkeydown=e=>{if(e.target.tagName=="TEXTAREA")return;if(e.code=="Space"){e.preventDefault();$("#sp")?.click()}};
+  marken()}
+
+function marken(){
+  const r=runde(S.nr),v=$("#buehne video"),el=$("#mks");if(!el)return;
+  const d=v?.duration;if(!d||!r?.kritik){el.innerHTML="";return}
+  el.innerHTML=(r.kritik.schwaechen||[]).filter(x=>x.t!=null).map(x=>`<div class="mk ${esc(x.schwere||"")}" style="left:${Math.min(100,x.t/d*100)}%" title="${esc(zeit(x.t)+" "+x.text)}"></div>`).join("")}
+
+function anders(){
+  const r=runde(S.nr),b=r?.bauer;
+  const li=a=>a?.length?`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:`<div class="nichts">–</div>`;
+  $("#anders").innerHTML=!r?"":`<div class="box"><h4>Was der Bauer geändert hat</h4>${b?(b.zusammenfassung?`<p style="margin-bottom:8px">${esc(b.zusammenfassung)}</p>`:"")+li(b.aenderungen):`<div class="nichts">Runde läuft noch</div>`}</div>
+    <div class="box"><h4>Was jetzt anders ist</h4>${b?li(b.anders):`<div class="nichts">–</div>`}</div>`}
+
+// Seitenleiste mit Reitern
+function seite(){
+  const s=S.s,r=runde(S.nr);
+  const regelnR=(r?.regeln||[]).length,notizen=(s.notizen||[]).filter(n=>!n.gelesen).length;
+  const R=[["kritik","Kritik"],["regeln","Regeln",regelnR],["lern","Lerndatei"],["plan","Plan"],["verlauf","Verlauf",notizen]];
+  $("#reiter").innerHTML=R.map(([k,t,n])=>`<button data-k="${k}" class="${S.reiter==k?"an":""}">${t}${n?`<i>${n}</i>`:""}</button>`).join("");
+  $$("#reiter button").forEach(b=>b.onclick=()=>{S.reiter=b.dataset.k;seite()});
+  const el=$("#inhalt"),oben=el.scrollTop,f={kritik:tKritik,regeln:tRegeln,lern:tLern,plan:tPlan,verlauf:tVerlauf}[S.reiter];
+  const fokus=document.activeElement?.id=="notiz",text=$("#notiz")?.value;
+  el.innerHTML=f(r);el.scrollTop=oben;
+  $$(".zt",el).forEach(z=>z.onclick=()=>S.springe?.(+z.dataset.t));
+  const sch=$(".schalter",el);if(sch)sch.onclick=()=>{S.nurDiff=!S.nurDiff;seite()};
+  const ta=$("#notiz");if(ta){if(text)ta.value=text;if(fokus)ta.focus();$("#senden").disabled=!ta.value.trim();
+    ta.oninput=()=>$("#senden").disabled=!ta.value.trim();
+    $("#senden").onclick=async()=>{const t=ta.value.trim();if(!t)return;await api("/api/schleife",{id:s.id,aktion:"notiz",text:t});ta.value="";toast("Geht vor der nächsten Runde an den Bauer");laden(s.id)}}}
+
+function tKritik(r){
+  if(!r)return`<div class="nichts">Noch keine Runde.</div>`;
+  const k=r.kritik;if(!k)return`<div class="nichts" style="padding:30px 4px;color:var(--grau)">${r.status=="bauen"?"Der Bauer schneidet Runde "+r.nr+". Danach bewertet der Kritiker.":"Der Kritiker schaut sich Runde "+r.nr+" gerade an."}</div>`;
+  const v=vorige(r.nr)?.kritik,krit=S.s.kriterien||[];
+  const namen=krit.length?krit:Object.keys(k.punkte||{}).map(id=>({id,name:id,max:10}));
+  const d=v&&k.gesamt!=null&&v.gesamt!=null?k.gesamt-v.gesamt:null;
+  return `<div class="gesamt"><b>${k.gesamt??"–"}</b><span>von 100${d!=null?` · <span class="${d>0?"hoch":d<0?"runter":""}">${d>0?"+":""}${d} zu Runde ${vorige(r.nr).nr}</span>`:""}</span></div>
+   ${k.urteil?`<div class="urteil">${esc(k.urteil)}</div>`:""}
+   <div class="krit">${namen.map(c=>{const w=k.punkte?.[c.id],alt=v?.punkte?.[c.id],mx=c.max||10,dd=w!=null&&alt!=null?w-alt:null;
+     return `<div title="${esc(c.beschreibung||"")}"><div class="z"><span>${esc(c.name)}</span><b>${w??"–"}<span> / ${mx}</span>${dd?` <small class="${dd>0?"hoch":"runter"}">${dd>0?"+":""}${dd}</small>`:""}</b></div>
+       <div class="bar"><i style="width:${(Math.min(w??0,alt??w??0))/mx*100}%"></i>${dd?`<u class="${dd>0?"":"runter"}" style="left:${Math.min(w,alt)/mx*100}%;width:${Math.abs(dd)/mx*100}%"></u>`:""}</div></div>`}).join("")}</div>
+   ${k.schwaechen?.length?`<div class="abs">Schwächen</div>${k.schwaechen.map(x=>`<div class="eintrag">${x.t!=null?`<span class="zt" data-t="${x.t}">${zeit(x.t)}</span>`:""}${esc(x.text)}${x.schwere?`<span class="sw ${x.schwere}">${esc(x.schwere)}</span>`:""}</div>`).join("")}`:""}
+   ${k.staerken?.length?`<div class="abs">Stärken</div>${k.staerken.map(x=>`<div class="eintrag">${esc(typeof x=="string"?x:x.text)}</div>`).join("")}`:""}
+   ${k.anweisungen?.length?`<div class="abs">Auftrag für die nächste Runde</div>${k.anweisungen.map(x=>`<div class="eintrag">${esc(x)}</div>`).join("")}`:""}
+   ${k.feedback?`<div class="abs">Feedback im Ganzen</div><div class="md">${md(k.feedback)}</div>`:""}
+   ${k.vergleich?`<div class="abs">Vergleich mit deiner Fassung · sieht der Bauer nicht</div><div class="md">${md(k.vergleich)}</div>`:""}`}
+
+function tRegeln(r){
+  const alle=S.s.runden.flatMap(x=>(x.regeln||[]).map(g=>({...g,nr:x.nr})));
+  if(!alle.length)return`<div class="nichts" style="padding:30px 4px;color:var(--grau)">Noch keine Regeln. Der Bauer schreibt hier auf, was er aus der Kritik lernt; übernommen ins Stilbuch wird erst nach deinem Ja.</div>`;
+  const zeile=g=>`<div class="eintrag"><span class="art ${esc(g.art)}">${g.art=="geaendert"?"geändert":esc(g.art)}</span>${esc(g.text)}${g.warum?`<small>${esc(g.warum)}</small>`:""}<small>Runde ${g.nr}${g.von=="kritiker"?" · vom Kritiker":""}</small></div>`;
+  const diese=alle.filter(g=>g.nr==r?.nr),andere=alle.filter(g=>g.nr!=r?.nr);
+  return (diese.length?`<div class="abs" style="margin-top:2px">Neu in Runde ${r.nr}</div>${diese.map(zeile).join("")}`:`<div class="abs" style="margin-top:2px">Runde ${r?.nr??"–"}</div><div class="nichts" style="color:var(--grau2);margin:0 2px 8px">keine neuen Regeln</div>`)
+    +(andere.length?`<div class="abs">Aus den anderen Runden</div>${andere.reverse().map(zeile).join("")}`:"")}
+
+function tLern(r){
+  if(!r?.lerndatei)return`<div class="nichts" style="padding:30px 4px;color:var(--grau)">Für diese Runde ist noch keine Lerndatei eingetragen.</div>`;
+  const alt=S.s.runden.filter(x=>x.nr<r.nr&&x.lerndatei).pop();
+  const kopf=`<div class="schalter ${S.nurDiff?"an":""}"><i></i>${alt?`Änderungen zu Runde ${alt.nr} hervorheben`:"erste Fassung"}</div>`;
+  if(!alt||!S.nurDiff)return kopf+`<div class="md">${md(r.lerndatei)}</div>`;
+  const d=diff(alt.lerndatei,r.lerndatei),plus=d.filter(x=>x.a=="plus").length,minus=d.filter(x=>x.a=="minus").length;
+  return kopf+`<div class="meta" style="margin:0 2px 10px">${plus} Zeilen neu, ${minus} gestrichen</div><div class="diff">${d.map(x=>`<div class="${x.a}">${esc(x.t)||" "}</div>`).join("")}</div>`}
+
+function tPlan(r){
+  const b=r?.bauer;if(!b?.plan)return`<div class="nichts" style="padding:30px 4px;color:var(--grau)">Noch kein Plan für diese Runde.</div>`;
+  return `${b.dauer?`<div class="meta" style="margin:0 2px 10px">Video ${b.dauer.toFixed(1).replace(".",",")} s · ${esc(b.format||"")}</div>`:""}<div class="md">${md(b.plan)}</div>`}
+
+function tVerlauf(){
+  const s=S.s;
+  return `<div class="abs" style="margin-top:2px">Notiz an den Bauer</div>
+   <div class="schreiben"><textarea id="notiz" placeholder="Was soll der Bauer in der nächsten Runde beachten?"></textarea><div class="u"><button class="senden" id="senden" disabled>Senden</button></div></div>
+   ${(s.notizen||[]).slice().reverse().map(n=>`<div class="eintrag">${esc(n.text)}<small>${datum(n.zeit)} · ${n.gelesen?"vom Bauer gelesen":"wartet auf die nächste Runde"}</small></div>`).join("")}
+   <div class="abs">Ziel</div><div class="eintrag">${esc(s.ziel)}${s.projekt?`<small>${esc(s.projekt)}</small>`:""}</div>
+   ${s.referenzen?.length?`<div class="abs">Referenzen</div>${s.referenzen.map(x=>`<div class="eintrag">${/\.(mp4|mov|m4v)$/i.test(x.pfad)?`<a href="${media(x.pfad)}" target="_blank">${esc(x.titel)}</a>`:esc(x.titel)}${x.warum?`<small>${esc(x.warum)}</small>`:""}<small>${esc(x.pfad)}</small></div>`).join("")}`:""}
+   <div class="abs">Verlauf</div><div class="verlauf">${(s.verlauf||[]).slice().reverse().map(e=>`<div><span>${uhr(e.zeit)}</span>${esc(e.text)}</div>`).join("")}</div>
+   <div class="meta" style="margin:12px 2px">Ordner: ${esc(s.id)}</div>`}
+
+// ---------------------------------------------------------------- Weg
+function route(){
+  const m=location.hash.match(/^#\/s\/(.+)/);
+  if(m)laden(decodeURIComponent(m[1]));else{S.id=null;S.liste=[];S.b=null;S.nr=null;uebersicht()}}
+window.onhashchange=route;route();
+setInterval(()=>{if(document.hidden)return;if(S.id)laden(S.id,true);else uebersicht(true)},4000);
+</script>
+</body>
+</html>
