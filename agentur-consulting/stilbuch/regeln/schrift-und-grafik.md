@@ -51,7 +51,8 @@ Erfüllt, wenn: die zweite Hälfte deutlich weniger animierte Momente hat als di
 
 ### GRA-09 Satzkarten
 Gilt für: alle · seit 26.11.2026 · Auftraggeber, Abiel 27.11.
-Regel: Selten. Eine einfarbige Fläche mit dem Satz groß (~13 % der Bildbreite), mittig in x und y, Schlüsselwort betont. Der Satz steht für sich: an einer Sinngrenze beginnen und enden, Gegensätze zusammenlassen. Während einer Karte keine Captions. Kleine Schrift auf grauer Fläche nie.
+Regel: Selten. Hintergrund ist der weichgezeichnete Sprecher (Kamera wie davor), keine einfarbige oder fast schwarze Verlaufsfläche. Satz groß (~13 % der Bildbreite), mittig in x und y, in der normalen Schrift; nur das eine Schlüsselwort in der kursiven Akzentschrift. Überflüssige Wörter weglassen (Abiel 05.12. nachts, Abnahme VSL-Intro v4: „vielleicht nur das Wort ‚pausieren' mit dieser Schrift, aber alles andere mit der normalen Schrift. Die zwei Wörter ‚ein Kunde' kannst du weglassen“).
+Ersetzt: „Eine einfarbige Fläche mit dem Satz groß“ (26.11., archiv). Der Satz steht für sich: an einer Sinngrenze beginnen und enden, Gegensätze zusammenlassen. Während einer Karte keine Captions. Kleine Schrift auf grauer Fläche nie.
 Warum: Fetzen versteht ohne Ton niemand.
 Erfüllt, wenn: man die Karte ohne Ton versteht.
 
@@ -60,3 +61,9 @@ Gilt für: Ad · seit 27.11.2026 · Abiel
 Regel: Mitteilungen oder Antworten nicht zu dritt, sondern sehr viele im schnellen Takt nach oben gescrollt, mit einem leisen Ton je Mitteilung.
 Warum: Masse ist der Beweis.
 Erfüllt, wenn: eine solche Folge deutlich mehr als drei Elemente zeigt.
+
+### GRA-11 Kunden-Karten als Liquid Glass, wie mit dem Finger gescrollt
+Gilt für: alle · seit 05.12.2026 · Abiel („CAM A ein bisschen blurren und dann diese Karten als Glaskarten über den Screen scrollen lassen, aber als würde man wirklich mit der Hand scrollen … dazu dann bitte immer diesen Scroll-Soundeffekt“; „wirklich Liquid Glas, nicht nur als eine Karte mit ein bisschen Milchig … Das verzerrt den Hintergrund“)
+Regel: Laufen viele Karten durchs Bild: der Sprecher bleibt dahinter und wird leicht weichgezeichnet, die Karten sind echtes Glas (Hintergrund an den Rändern gebrochen und verzerrt, heller Lichtrand, fast durchsichtig), keine milchige oder dunkle Fläche. Bewegung wie ein Finger-Wischen: Schwung, Ausrollen, kurze Pause, nächstes Wischen, nie gleichmäßig. Jedes Wischen bekommt ein Scroll-Geräusch. Sehr modern, clean, alles leicht durchsichtig. Ersetzt für diesen Fall die Zurückhaltung bei Glas aus GRA-07.
+Warum: Eine Wand oder ein gleichmäßiges Laufband wirkt wie ein Template; Glas mit echter Brechung und Hand-Gefühl wirkt hochwertig.
+Erfüllt, wenn: im Standbild der Hintergrund durch die Karte sichtbar und am Rand verzerrt ist, die Scroll-Geschwindigkeit pro Wischen abfällt und zu jedem Wischen ein Geräusch liegt.

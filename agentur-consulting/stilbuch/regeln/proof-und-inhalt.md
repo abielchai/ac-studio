@@ -29,13 +29,13 @@ Erfüllt, wenn: in der Plan-Liste neben jeder Einblendung ihr Satz steht und bei
 
 ### PRF-03 Sagen = zeigen
 Gilt für: alle · seit 01.12.2026 · Auftraggeber
-Regel: Sagt er neun, sieht man neun. Sagt er „diese Agentur“, sieht man diese Agentur. Alle Elemente einer Reihe gleich (nicht eine Karte ohne Foto). Widerspricht das gesprochene Wort dem Bild („GEO“ gesagt, „SEO“ im Bild), eine Stelle zeigen, die nicht widerspricht.
+Regel: Sagt er neun, sieht man neun. Sagt er „diese Agentur“, sieht man diese Agentur: spricht Sprecher von einer bestimmten Agentur oder einem Kunden, deren echte Karte (Porträt, Name, Zahl) statt nur Schrift (Abiel 05.12. nachts, Abnahme VSL-Intro v4: „eine Karte von der Agentur, von der er spricht, zeigen, statt nur Schrift“). Alle Elemente einer Reihe gleich (nicht eine Karte ohne Foto). Widerspricht das gesprochene Wort dem Bild („GEO“ gesagt, „SEO“ im Bild), eine Stelle zeigen, die nicht widerspricht.
 Warum: Auftraggeber liest jeden Widerspruch als Schlamperei.
 Erfüllt, wenn: jede gesprochene Zahl und jeder Name im Bild genau so auftaucht.
 
 ### PRF-04 Echt statt schön
 Gilt für: alle · seit 01.12.2026 · Auftraggeber („mit dieser Hässlichkeit von Screenshots zeigen, dass die real sind“), Abiel 02.12.
-Regel: Screenshots und Bildschirmaufnahmen ganz zeigen: mit Oberfläche, Fensterleiste, Rand, leeren Tagen. Nicht beschneiden, nicht umfärben, nicht nachbauen, kein eigenes Design darüber, Ecken höchstens leicht gerundet. Zeiger klein wie der macOS-Pfeil (~24 px im Bild). Ist ein Beleg in der Totalen zu klein zum Lesen, danach eine langsame Fahrt auf die Zeile, um die es geht.
+Regel: Screenshots und Bildschirmaufnahmen ganz zeigen: mit Oberfläche, Fensterleiste, Rand, leeren Tagen. Nicht beschneiden, nicht umfärben, nicht nachbauen, kein eigenes Design darüber, Ecken höchstens leicht gerundet. Zeiger klein wie der macOS-Pfeil (~24 px im Bild). Ist ein Beleg in der Totalen zu klein zum Lesen, danach eine langsame Fahrt auf die Zeile, um die es geht: erst den ganzen Bildschirm zeigen, dann an die Nachricht heranzoomen, dann die Stelle markieren (Abiel 05.12. nachts, Abnahme VSL-Intro v4). Nachbauten (z. B. YouTube-Kachel) nur aus echten Teilen: echtes Profilbild des Kanals, ein Standbild, auf dem Sprecher gut aussieht (kein Grimassen- oder Zwischenbild: „ein bisschen goofy“).
 Ersetzt: „Nachbauten mit echten Pixeln, umgefärbt“ und „dunkle Oberflächen auf hell“ (27.11., archiv).
 Warum: Überarbeitete Belege wirken generiert und verlieren ihren Wert.
 Erfüllt, wenn: kein Beleg angeschnitten, umgefärbt oder nachgebaut ist.
