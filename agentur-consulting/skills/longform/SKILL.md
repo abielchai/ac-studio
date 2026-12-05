@@ -68,7 +68,7 @@ Einzelheiten zu jedem Schritt, Spuren und Messwerten: `ablauf.md` neben dieser D
 ## Prüfen vor dem Zeigen
 
 - Standbilder aus Resolve an jeder Fahrt, jedem Kapitel und jeder Grafik (`ExportCurrentFrameAsStill`, absoluter Pfad, Edit-Seite).
-- `kamera_pruefung.py "<Timeline>"` an der fertigen Timeline (SCH-04): kein Sprecher-Blitzer zwischen zwei Einblendungen, kein Schnitt während einer Ein-/Ausblendung, keine sichtbare Einstellung unter 2,5 s. Misst die Deckung jeder Grafik-Datei am Alpha; Funde beheben, bevor Abiel die Timeline sieht.
+- `kamera_pruefung.py "<Timeline>"` an der fertigen Timeline (SCH-04): kein Sprecher-Blitzer zwischen zwei Einblendungen, kein Schnitt während einer Ein-/Ausblendung, keine sichtbare Einstellung unter 2,5 s. Misst die Deckung jeder Grafik-Datei am Alpha; Funde beheben, bevor Abiel die Timeline sieht. Meldet auch LÜCKE: eine Einblendung (auch neben dem Sprecher) ist 1–12 Bilder vor der folgenden Deckung schon weg (SCH-05). Vor jedem Export laufen lassen.
 - Schnitte zählen: welche liegen unter B-Roll, welche sind sichtbar. Liste der sichtbaren Schnitte mit Zeit in die NOTIZEN.md.
 - Keine B-Roll endet kurz vor einem Schnitt; Werte und Regel im Stilbuch.
 - `luecken.py`: längste Strecken nur Sprecher mit dem Text dort.
