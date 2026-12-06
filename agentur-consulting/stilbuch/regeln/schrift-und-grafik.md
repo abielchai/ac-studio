@@ -7,11 +7,11 @@ Ersetzt: Website-Schriften und „Farben, die anlocken“ für Ads (archiv).
 Warum: Standard-Schrift mit Schatten erkennt jeder als Vorlage.
 Erfüllt, wenn: keine Schrift einen Schlagschatten hat.
 
-### GRA-02 Schrift nie hinter oder am Kopf
-Gilt für: alle · seit 01.12.2026 · Abiel
-Regel: Schlüsselwörter stehen ganz frei, nie vom Kopf verdeckt (auch nicht als Stilmittel), waagerecht (nie auf einer Kurve).
-Warum: Abiel liest Verdecktes als „abgeschnitten“.
-Erfüllt, wenn: in keinem Standbild ein Buchstabe vom Sprecher verdeckt ist.
+### GRA-02 Schrift nie hinter oder am Kopf, nie auf dem Körper
+Gilt für: alle · seit 01.12.2026, ergänzt 07.12.2026 · Abiel (07.12., Abnahme VSL-Intro v15 C: „die schrift würde ich ein bisschen weiter nach rechts noch schieben, dadurch, dass die schrift die danach kommt, dann auf dem arm von dem sprecher ist“)
+Regel: Schlüsselwörter stehen ganz frei, nie vom Kopf verdeckt (auch nicht als Stilmittel), waagerecht (nie auf einer Kurve). Auch nicht auf Arm, Schulter oder Händen des Sprechers: die Sperrzone ist der ganze Körper in der jeweiligen Zoomstufe, inklusive Gesten, nicht nur der Kopf aus `ac gesicht`.
+Warum: Abiel liest Verdecktes als „abgeschnitten“; Schrift auf dem Arm wirkt unruhig.
+Erfüllt, wenn: in keinem Standbild ein Buchstabe vom Sprecher verdeckt ist oder auf seinem Körper liegt (Standbilder an jeder Zeile prüfen, auch bei der größten Geste).
 
 ### GRA-03 Komposition statt Ecke
 Gilt für: alle · seit 02.12.2026 · Auftraggeber („viel zu weit oben … unprofessionell“)
