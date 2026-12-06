@@ -78,6 +78,9 @@ Endet `warte` mit `ABGENOMMEN`, oder sagt Abiel im Chat „passt“, „abgenomm
 - Für Auftraggeber bei Bedarf eine einzelne HTML-Datei packen (`werkzeug/medien/pack_media.py`, `pack_page.py`; Vorher/Nachher mit
   `compare_clips.py` und `vorlagen/aenderungen_seite.html`). Schicken tut Abiel.
 - Stand in `Arbeitsdateien/NOTIZEN.md` des Projekts eintragen (ARB-11).
+- **Aufräumen** (Abiel 06.12.: „das ist alles schon vorbei, deswegen brauche ich das nicht mehr“): Ist ein Projekt ganz abgegeben (alle
+  Videos raus, Hörproben und Tests entschieden), seine Videos archivieren: `python3 "$A" archiv --projekt "<Teil des Projektpfads>"`.
+  Die Übersicht zeigt aktive Videos nach Projekt; Abiel kann selbst je Projekt „Archivieren“ drücken. Nie löschen (`weg`), nur archivieren.
 
 ## Die App bedienen (MCP `ac-studio`)
 
@@ -113,3 +116,4 @@ Claude sie mit der Schnittstelle der Seite eintragen (`POST /api/abnahme` mit `{
 | `warte <id> [--minuten 480]` | blockiert bis „Fertig kommentiert“ / „Abnehmen“ |
 | `antwort <id> <kid> "<text>"` | Claudes Antwort auf einen Kommentar |
 | `status <id> neu\|kommentiert\|in-arbeit\|abgenommen` | Status setzen |
+| `archiv [ids] [--gruppe G] [--projekt TEIL] [--zurueck]` | abgegebene Videos ins Archiv (bleiben erhalten, eigener Reiter „Archiv“), `--zurueck` holt sie wieder |

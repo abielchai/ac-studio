@@ -50,7 +50,7 @@ def offene_kommentare(nur_fertig=True):
     for v in lies_json(STUDIO / "abnahme.json", []):
         if not isinstance(v, dict):
             continue
-        if nur_fertig and v.get("status") not in ("kommentiert", "in-arbeit"):
+        if v.get("archiviert") or (nur_fertig and v.get("status") not in ("kommentiert", "in-arbeit")):
             continue
         for k in v.get("kommentare") or []:
             if isinstance(k, dict) and not k.get("erledigt"):

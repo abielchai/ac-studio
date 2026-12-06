@@ -36,6 +36,13 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:14px;
 main{padding:12px 28px 60px;max-width:1500px;margin:0 auto}
 .gross{font-size:34px;font-weight:600;letter-spacing:-.025em;margin:18px 0 4px}
 .unter{color:var(--grau);margin-bottom:28px}
+.abschnitt{display:flex;align-items:baseline;gap:12px;margin:38px 0 14px}
+.unter+.abschnitt{margin-top:8px}
+.abschnitt h2{font-size:19px;font-weight:600;letter-spacing:-.015em}
+.abschnitt .zahl2{color:var(--grau);font-size:13px}
+.abschnitt .platz{flex:1}
+.abschnitt button{color:var(--grau);font-size:13px;padding:5px 12px;border-radius:999px;background:var(--fl2);transition:.2s var(--kurve)}
+.abschnitt button:hover{color:var(--text);background:var(--fl3)}
 .raster{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px;align-items:start}
 .karte{background:var(--fl);border-radius:var(--r);padding:8px 8px 14px;cursor:pointer;
   transition:transform .4s var(--kurve),background .3s}
@@ -215,25 +222,39 @@ function gruppen(){
   return Object.values(g).map(vs=>{vs.sort((a,b)=>a.erstellt<b.erstellt?-1:1);return{neu:vs[vs.length-1],alle:vs}})
     .sort((a,b)=>{const x=(b.neu.erstellt||"").slice(0,13),y=(a.neu.erstellt||"").slice(0,13);   // neueste Stunde zuerst, darin nach Titel
       return x!=y?(x<y?-1:1):a.neu.titel.localeCompare(b.neu.titel,"de",{numeric:true})})}
+// Projekt einer Gruppe (Ordnername), Reels aus einem YouTube-Projekt eigens
+function projektName(v){let n=(v.projekt||"").replace(/\/+$/,"").split("/").pop()||"Ohne Projekt";
+  if(v.art=="shortform"&&!/reel|short/i.test(n))n+=" · Reels";return n}
+const archiviert=g=>g.alle.every(v=>v.archiviert);
 function filterZeigen(){
-  const f=[["offen","Offen"],["alle","Alle"],["abgenommen","Abgenommen"]];
+  const f=[["offen","Offen"],["alle","Alle"],["abgenommen","Abgenommen"],["archiv","Archiv"]];
   $("#filter").innerHTML=f.map(([id,n])=>`<button class="${FILTER==id?"an":""}" data-f="${id}">${n}</button>`).join("");
   $("#filter").onclick=e=>{const b=e.target.closest("button");if(!b)return;FILTER=localStorage.abFilter=b.dataset.f;uebersicht()};
   $("#filter").style.display=V?"none":"flex"}
 function uebersicht(){
   V=null;filterZeigen();
-  const gs=gruppen(),sicht=gs.filter(g=>FILTER=="alle"||(FILTER=="offen"?g.neu.status!="abgenommen":g.neu.status=="abgenommen"));
+  const alleG=gruppen(),gs=alleG.filter(g=>!archiviert(g)),imArchiv=alleG.length-gs.length;
+  const sicht=FILTER=="archiv"?alleG.filter(archiviert):gs.filter(g=>FILTER=="alle"||(FILTER=="offen"?g.neu.status!="abgenommen":g.neu.status=="abgenommen"));
   const warten=gs.filter(g=>g.neu.status=="neu").length,dran=gs.filter(g=>["kommentiert","in-arbeit"].includes(g.neu.status)).length;
   if(!L.length){$("#app").innerHTML=`<main><div class="leer"><img src="/abnahme/logo.svg" alt=""><b>Noch keine Videos</b>Sobald ein Video exportiert ist, erscheint es hier und öffnet sich von selbst.</div></main>`;return}
   const satz=warten?`${warten} ${warten==1?"Video wartet":"Videos warten"} auf dich`:dran?`Claude arbeitet an ${dran==1?"einem Video":dran+" Videos"}`:"Alles abgenommen";
-  const unter=[dran&&warten?`${dran} bei Claude`:"",`${gs.length} ${gs.length==1?"Video":"Videos"} insgesamt`].filter(Boolean).join(" · ");
-  $("#app").innerHTML=`<main><div class="gross">${satz}</div><div class="unter">${unter}</div>
-    <div class="raster">${sicht.map(({neu:v,alle})=>{const [sn,sk]=STAT[v.status]||STAT.neu,o=offen(v);
+  const unter=[dran&&warten?`${dran} bei Claude`:"",`${gs.length} ${gs.length==1?"Video":"Videos"} aktiv`,imArchiv?`${imArchiv} im Archiv`:""].filter(Boolean).join(" · ");
+  const ab={};for(const g of sicht)(ab[projektName(g.neu)]=ab[projektName(g.neu)]||[]).push(g);
+  const abschnitte=Object.entries(ab).sort((a,b)=>{const n=x=>x[1].reduce((m,g)=>g.neu.erstellt>m?g.neu.erstellt:m,"");return n(a)<n(b)?1:-1});
+  const karte=({neu:v,alle})=>{const [sn,sk]=STAT[v.status]||STAT.neu,o=offen(v);
       return`<div class="karte ${hoch(v)?"":"quer"}" data-id="${esc(v.id)}"><div class="bild"><img loading="lazy" src="/media/abnahme/poster/${encodeURIComponent(v.id)}" alt="">
       <div class="chip"><i class="punkt ${sk}"></i>${sn}</div>${o?`<div class="anzahl">${o}</div>`:""}<div class="dauer zahl">${kurz(v.dauer)}</div></div>
-      <h3>${esc(v.titel)}</h3><div class="meta">${ART[v.art]||v.art} · ${esc(v.version)}${alle.length>1?` · ${alle.length} Versionen`:""}</div></div>`}).join("")
-      ||`<div class="leer" style="grid-column:1/-1;margin:8vh auto">Hier ist gerade nichts.</div>`}</div></main>`;
-  $("#app").onclick=e=>{const k=e.target.closest(".karte");if(k)location.hash="#/v/"+encodeURIComponent(k.dataset.id)}}
+      <h3>${esc(v.titel)}</h3><div class="meta">${ART[v.art]||v.art} · ${esc(v.version)}${alle.length>1?` · ${alle.length} Versionen`:""}</div></div>`};
+  $("#app").innerHTML=`<main><div class="gross">${satz}</div><div class="unter">${unter}</div>
+    ${abschnitte.map(([name,g],i)=>`<div class="abschnitt"><h2>${esc(name)}</h2><span class="zahl2">${g.length} ${g.length==1?"Video":"Videos"}</span><span class="platz"></span>
+      <button data-ab="${i}">${FILTER=="archiv"?"Zurückholen":"Archivieren"}</button></div>
+      <div class="raster">${g.map(karte).join("")}</div>`).join("")
+      ||`<div class="leer" style="margin:8vh auto">${FILTER=="archiv"?"Das Archiv ist leer.":"Hier ist gerade nichts."}</div>`}</main>`;
+  $("#app").onclick=async e=>{const b=e.target.closest("[data-ab]");
+    if(b){const [name,g]=abschnitte[+b.dataset.ab],zur=FILTER=="archiv";b.disabled=true;
+      try{const r=await aktion({aktion:zur?"aus_archiv":"archiv",gruppen:g.map(x=>x.neu.gruppe)});
+        toast(`${name}: ${g.length} ${g.length==1?"Video":"Videos"} ${zur?"zurückgeholt":"im Archiv"}`);uebersicht()}catch(x){toast(x.message);b.disabled=false}return}
+    const k=e.target.closest(".karte");if(k)location.hash="#/v/"+encodeURIComponent(k.dataset.id)}}
 
 /* ---------------- Detail */
 let vid,bisT=null,festT=null,alle=false,aktivK=null;

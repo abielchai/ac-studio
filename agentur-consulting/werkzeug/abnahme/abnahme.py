@@ -291,9 +291,26 @@ def status(vid, s):
     return v
 
 
+def archiv(ids=(), gruppe=None, projekt=None, zurueck=False):
+    """Archivieren (Abiel 06.12.: „schon abgegeben … brauche ich nicht mehr“): Video bleibt mit allen Kommentaren erhalten, erscheint aber
+    nur noch unter „Archiv“. Wahl über ids, ganze Gruppe (alle Versionen) oder Teil des Projektpfads. zurueck=True holt es wieder."""
+    with gesperrt():
+        l = _lies(); n = 0
+        for v in l:
+            if v.get("id") in ids or (gruppe and v.get("gruppe") == gruppe) or (projekt and projekt in (v.get("projekt") or "")):
+                if zurueck:
+                    n += v.pop("archiviert", None) is not None
+                elif not v.get("archiviert"):
+                    v["archiviert"] = jetzt(); n += 1
+        _schreib(l)
+    return n
+
+
 def offen():
     out = []
     for v in liste():
+        if v.get("archiviert"):
+            continue
         ks = [k for k in v.get("kommentare", []) if not k.get("erledigt")]
         if ks:
             out.append({"id": v["id"], "titel": v["titel"], "version": v["version"], "art": v["art"], "status": v["status"],
@@ -351,6 +368,11 @@ def api_aktion(d):
         return status(d["id"], "abgenommen")
     if a == "zurueck":
         return status(d["id"], "neu")
+    if a in ("archiv", "aus_archiv"):          # ganze Gruppe(n) oder ein Projekt
+        n = sum(archiv(gruppe=g, zurueck=a == "aus_archiv") for g in d.get("gruppen") or [])
+        if d.get("projekt"):
+            n += archiv(projekt=d["projekt"], zurueck=a == "aus_archiv")
+        return {"ok": True, "anzahl": n}
     raise ValueError("unbekannte Aktion")
 
 
@@ -375,6 +397,9 @@ def main():
     w = s.add_parser("warte"); w.add_argument("id"); w.add_argument("--minuten", type=float, default=480)
     an = s.add_parser("antwort"); an.add_argument("id"); an.add_argument("kid"); an.add_argument("text")
     st = s.add_parser("status"); st.add_argument("id"); st.add_argument("status", choices=STATUS)
+    ar = s.add_parser("archiv", help="ins Archiv (bleibt erhalten), --zurueck holt zurück")
+    ar.add_argument("ids", nargs="*"); ar.add_argument("--gruppe", action="append", default=[]); ar.add_argument("--projekt")
+    ar.add_argument("--zurueck", action="store_true")
     a = ap.parse_args()
     if a.befehl == "neu":
         v = neu(a.datei, a.titel, a.art, a.version, a.projekt, a.pruefung, a.gruppe, a.geaendert)
@@ -386,7 +411,8 @@ def main():
         weg(a.id); print("ok")
     elif a.befehl == "liste":
         for v in liste():
-            print("%-34s %-11s %-10s %3d Kommentare  %s %s" % (v["id"], v["status"], v["art"], len(v.get("kommentare", [])), v["titel"], v["version"]))
+            print("%-34s %-11s %-10s %3d Kommentare  %s %s%s" % (v["id"], v["status"], v["art"], len(v.get("kommentare", [])), v["titel"], v["version"],
+                                                               "  (Archiv)" if v.get("archiviert") else ""))
     elif a.befehl == "offen":
         print(json.dumps(offen(), ensure_ascii=False, indent=1))
     elif a.befehl == "warte":
@@ -395,6 +421,10 @@ def main():
         antwort(a.id, a.kid, a.text); print("ok")
     elif a.befehl == "status":
         status(a.id, a.status); print("ok")
+    elif a.befehl == "archiv":
+        n = archiv(a.ids, None, a.projekt, a.zurueck) if (a.ids or a.projekt) else 0
+        n += sum(archiv(gruppe=g, zurueck=a.zurueck) for g in a.gruppe)
+        print("%d Videos %s" % (n, "zurückgeholt" if a.zurueck else "archiviert"))
 
 
 if __name__ == "__main__":

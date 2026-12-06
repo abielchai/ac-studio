@@ -107,10 +107,12 @@ def oeffnen(seite, unterseite="", t=None, abspielen=False, nach_vorn=True):
     return {"geoeffnet": f"{seite}/{unterseite}".rstrip("/"), "weg": weg, "stand": stand()}
 
 
-def videos(status=None, suche=None):
+def videos(status=None, suche=None, archiv=False):
     alle = http("/api/abnahme")
     aus = []
     for v in alle:
+        if bool(v.get("archiviert")) != archiv and archiv != "alle":
+            continue
         if status and v.get("status") != status:
             continue
         if suche and suche.lower() not in (v.get("titel", "") + " " + v.get("id", "")).lower():
@@ -127,8 +129,8 @@ def videos(status=None, suche=None):
 
 def w_abnahme_zeigen(a):
     vid = a.get("video_id") or ""
-    if vid and not any(v["id"] == vid for v in videos()):
-        aehnlich = [v["id"] for v in videos(suche=vid.rsplit("-", 1)[0])][:5]
+    if vid and not any(v["id"] == vid for v in videos(archiv="alle")):
+        aehnlich = [v["id"] for v in videos(suche=vid.rsplit("-", 1)[0], archiv="alle")][:5]
         raise Fehler(f"Kein Video mit id {vid!r} auf der Abnahme." + (f" Ähnlich: {', '.join(aehnlich)}" if aehnlich else ""))
     r = oeffnen("abnahme", vid, a.get("zeit"), bool(a.get("abspielen")), a.get("nach_vorn", True))
     return txt(r)
@@ -154,7 +156,7 @@ def w_studio_stand(a):
     s = stand()
     ab = ((s.get("seite") or {}).get("abnahme") or {})
     if ab.get("video_id"):
-        v = next((x for x in videos() if x["id"] == ab["video_id"]), None)
+        v = next((x for x in videos(archiv="alle") if x["id"] == ab["video_id"]), None)
         if v:
             ab.update(titel=v["titel"], version=v["version"], status=v["status"], kommentare=v["kommentare"], offen=v["offen"])
     return txt(s)
@@ -175,7 +177,7 @@ def w_studio_bild(a):
 
 
 def w_abnahme_videos(a):
-    v = videos(a.get("status"), a.get("suche"))
+    v = videos(a.get("status"), a.get("suche"), bool(a.get("archiv")))
     return txt({"anzahl": len(v), "videos": v[: int(a.get("max") or 30)]})
 
 
@@ -204,9 +206,11 @@ WERKZEUGE = {
     "studio_bild": (w_studio_bild, "Bild vom Inhalt des App-Fensters (PNG), z. B. um zu sehen, welches Bild der Player gerade zeigt oder was Abiel "
                     "mit dem Stift markiert hat. Geht auch, wenn das Fenster verdeckt ist.",
                     {"breite": {"type": "integer", "description": "Pixel, Standard 1600"}}, []),
-    "abnahme_videos": (w_abnahme_videos, "Liste der Videos auf der Abnahme (neueste zuerst) mit id, Titel, Version, Status und offenen Kommentaren.",
+    "abnahme_videos": (w_abnahme_videos, "Liste der Videos auf der Abnahme (neueste zuerst) mit id, Titel, Version, Status und offenen Kommentaren; "
+                       "archivierte (abgegebene) nur mit archiv=true.",
                        {"status": {"type": "string", "enum": ["neu", "kommentiert", "in-arbeit", "abgenommen"]},
-                        "suche": {"type": "string", "description": "Teil von Titel oder id"}, "max": {"type": "integer"}}, []),
+                        "suche": {"type": "string", "description": "Teil von Titel oder id"}, "max": {"type": "integer"},
+                        "archiv": {"type": "boolean", "description": "nur das Archiv zeigen"}}, []),
 }
 
 

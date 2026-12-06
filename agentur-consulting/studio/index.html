@@ -377,7 +377,7 @@ function menue(aktiv){
   $("#nav").innerHTML=`<a class="logo" href="#/start" title="AC Studio">${LOGO}</a>`+SEITEN.map(x=>x=="|"?`<div class="gruppe"></div>`:
     `<a class="p ${x[2]?"extra":""} ${x[0]==aktiv?"an":""}" href="#/${x[0]}" title="${x[1]}"><svg viewBox="0 0 24 24">${IC[x[0]]}</svg><span>${x[1]}</span>${zahl[x[0]]?`<b>${zahl[x[0]]}</b>`:""}</a>`).join("")+`<div class="fuss" id="fuss"></div>`;
   fuss()}
-function abWarten(){const g={};for(const v of S.abnahme){if(!g[v.gruppe]||g[v.gruppe].erstellt<v.erstellt)g[v.gruppe]=v}return Object.values(g).filter(v=>v.status=="neu")}
+function abWarten(){const g={};for(const v of S.abnahme){if(v.archiviert)continue;if(!g[v.gruppe]||g[v.gruppe].erstellt<v.erstellt)g[v.gruppe]=v}return Object.values(g).filter(v=>v.status=="neu")}
 function fuss(){const s=S.status,f=$("#fuss");if(!f||s.gesamt==null)return;
   const rest=s.gesamt-s.fertig;
   f.innerHTML=`<div class="z"><span class="punkt ${s.ssd?"ok":""}"></span><span>${esc(s.broll_platte||"X10 PRO")}</span><span>${s.ssd?"verbunden":"fehlt"}</span></div>`+
@@ -721,6 +721,7 @@ async function steuerAusfuehren(b){
   if(b.befehl=="oeffne"){
     const ziel=b.hash||("#/"+[b.seite||"start",...(b.unterseite?[encodeURIComponent(b.unterseite)]:[])].join("/"));
     if(location.hash!=ziel)location.hash=ziel;else if(b.seite=="abnahme"&&b.unterseite){const w=abFenster();if(w&&w.location.hash!="#/v/"+encodeURIComponent(b.unterseite))route()}
+    if(b.seite=="abnahme"&&!b.unterseite){await new Promise(r=>setTimeout(r,200));const w=abFenster();if(w&&w.location.hash!="#/")w.location.hash="#/"}
     if(b.nach_vorn&&app)steuerApp({art:"nach_vorn"});
     if(b.t!=null||b.abspielen){const v=await warteVideo(15000,b.seite=="abnahme"?b.unterseite:null);if(!v)return [false,{fehler:"Video lädt nicht"}];
       if(b.t!=null){v.currentTime=+b.t;v.pause()}if(b.abspielen)v.play().catch(()=>{})}
