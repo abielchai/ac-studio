@@ -50,6 +50,11 @@ Abiel 04.12.2026: „Direkt MKL ist am besten“.
 - `AC_NLog_to_Look_w2.cube` (Hauslook der Ads) passt nicht auf den Dreh vom 30.11. (Cam A, Tageslicht): Fenster ausgefressen, Haut L 95.
 
 ## Ton
+- **Geräusche auf den Punkt legen (06.12., Abnahme VSL-Intro v13: „die klicks fühlen sich noch nicht so richtig an“):** Viele ElevenLabs-Dateien haben vorn Stille oder Anlauf.
+  Gemessen: `klick_a` knackt erst bei 217 ms, `klick_c` bei 183 ms, `fx_tick_a` bei 211 ms, `fx_papier` bei 254 ms; so gelegt kam der Klick bis zu 6 Bilder nach dem Schnitt.
+  Darum jede Datei vorn bis 1 ms vor dem Einsatz (erstes Sample über 20 % der Spitze) beschneiden und auf das Schnittbild legen; Swishes so legen, dass die lauteste
+  60-ms-Stelle in der Mitte der Bewegung liegt. `whoosh_kurz`, `whoosh_klar`, `luft_rein`, `fx_zoom` liegen zu 74–86 % unter 150 Hz (Brummen): Hochpass 180 Hz.
+  Vorlage: `03. YouTube/03 - VSL Danke-Seite E-Mail-Schablone/Arbeitsdateien/klang_v14.py` (Funktionen `einsatz`, `spitze`).
 
 - Stimme: ElevenLabs Voice Isolator (`el_isolate.py`, kostet, lädt Ton hoch) nimmt den Raumhall. Danach die Kette `highpass=f=70,volume=15dB,acompressor=threshold=-20dB:ratio=3:attack=5:release=120:knee=4:makeup=1,volume=8.5dB,alimiter=limit=-1.5dB`. Der Isolator liefert über 16 kHz nichts.
 - **Studio-Stimme (gewählt 30.11.):** den Rohton des Takes isolieren, nach dem Schnitt zusammensetzen, vor der Kette ein Expander
