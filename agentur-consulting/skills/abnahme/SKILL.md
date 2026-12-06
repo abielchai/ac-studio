@@ -78,6 +78,10 @@ Endet `warte` mit `ABGENOMMEN`, oder sagt Abiel im Chat „passt“, „abgenomm
 - Für Auftraggeber bei Bedarf eine einzelne HTML-Datei packen (`werkzeug/medien/pack_media.py`, `pack_page.py`; Vorher/Nachher mit
   `compare_clips.py` und `vorlagen/aenderungen_seite.html`). Schicken tut Abiel.
 - Stand in `Arbeitsdateien/NOTIZEN.md` des Projekts eintragen (ARB-11).
+- **Board** (Abiel 06.12.): Die Seite heißt in der App „Board“ (intern weiter `abnahme`). Sie zeigt alles, was gerade aktuell ist: Videos zum
+  Kommentieren und Videos in Bearbeitung ohne Export (`vorhaben`, z. B. das YouTube-Video, solange es nicht hochgeladen ist). Beginnt die
+  Arbeit an einem neuen Video, gleich eine `vorhaben`-Karte anlegen (Titel = späterer Export-Titel). Abiel hakt Videos selbst als
+  „Abgegeben“ ab (Knopf auf der Karte, im Video unten, oder je Projekt); das setzt `archiviert`, das Video steht dann unter „Abgegeben“.
 - **Aufräumen** (Abiel 06.12.: „das ist alles schon vorbei, deswegen brauche ich das nicht mehr“): Ist ein Projekt ganz abgegeben (alle
   Videos raus, Hörproben und Tests entschieden), seine Videos archivieren: `python3 "$A" archiv --projekt "<Teil des Projektpfads>"`.
   Die Übersicht zeigt aktive Videos nach Projekt; Abiel kann selbst je Projekt „Archivieren“ drücken. Nie löschen (`weg`), nur archivieren.
@@ -116,4 +120,5 @@ Claude sie mit der Schnittstelle der Seite eintragen (`POST /api/abnahme` mit `{
 | `warte <id> [--minuten 480]` | blockiert bis „Fertig kommentiert“ / „Abnehmen“ |
 | `antwort <id> <kid> "<text>"` | Claudes Antwort auf einen Kommentar |
 | `status <id> neu\|kommentiert\|in-arbeit\|abgenommen` | Status setzen |
+| `vorhaben --titel --art [--projekt --notiz --poster-von <id>]` | Karte „In Bearbeitung“ für ein Video ohne Export; der erste Export mit gleichem Titel ersetzt sie |
 | `archiv [ids] [--gruppe G] [--projekt TEIL] [--zurueck]` | abgegebene Videos ins Archiv (bleiben erhalten, eigener Reiter „Archiv“), `--zurueck` holt sie wieder |

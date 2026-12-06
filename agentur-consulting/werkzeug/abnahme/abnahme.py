@@ -102,6 +102,11 @@ def messen(p):
 
 
 def poster(v):
+    if v.get("vorhaben"):                       # noch kein Export: Bild eines anderen Videos (poster_von) oder keins
+        try:
+            return poster(finde(_lies(), v["poster_von"])) if v.get("poster_von") else CACHE / "-kein-bild-"
+        except KeyError:
+            return CACHE / "-kein-bild-"
     ziel = CACHE / ("%s.jpg" % v["id"])
     if not ziel.exists() and Path(v.get("abspielen") or v["datei"]).exists():
         CACHE.mkdir(parents=True, exist_ok=True)
@@ -223,13 +228,35 @@ def neu(datei, titel, art, version, projekt=None, pruefung=None, gruppe=None, ge
     v["abspielen"] = abspielbar(datei, vid, m)
     with gesperrt():
         l = _lies()
-        vorg = [x for x in l if x.get("gruppe") == g]
+        vorg = [x for x in l if x.get("gruppe") == g and not x.get("vorhaben")]
         v["vorgaenger"] = vorg[-1]["id"] if vorg else None
+        l = [x for x in l if not (x.get("vorhaben") and x.get("gruppe") == g)]   # erster Export ersetzt die Karte „in Bearbeitung“
         l.append(v)
         _schreib(l)
     poster(v)
     if v["vorgaenger"] or geaendert:
         v = aenderungen(vid, geaendert)
+    return v
+
+
+def vorhaben(titel, art, projekt=None, notiz=None, poster_von=None, gruppe=None):
+    """Karte für ein Video in Bearbeitung, das noch keinen Export hat (Abiel 06.12.: „da müsste ich eine Karte sehen, … das YouTube-Video
+    gerade, weil das noch nicht geuploaded worden ist“). Der erste Export mit gleichem Titel (abnahme.py neu) ersetzt sie."""
+    if art not in ARTEN:
+        raise SystemExit("art muss %s sein" % "/".join(ARTEN))
+    g = gruppe or gruppe_von(titel)
+    with gesperrt():
+        l = _lies()
+        alt = next((x for x in l if x.get("vorhaben") and x.get("gruppe") == g), None)
+        v = alt or {"id": "%s-plan-%s" % (g, secrets.token_hex(2)), "gruppe": g, "vorhaben": True, "erstellt": jetzt(),
+                    "status": "in-bearbeitung", "version": "", "datei": None, "kommentare": [], "dauer": None, "breite": 16, "hoehe": 9}
+        v.update(titel=titel, art=art, notiz=notiz or v.get("notiz") or "", poster_von=poster_von or v.get("poster_von"),
+                 projekt=str(Path(projekt).expanduser()) if projekt else v.get("projekt"))
+        if art == "shortform":
+            v.update(breite=9, hoehe=16)
+        if not alt:
+            l.append(v)
+        _schreib(l)
     return v
 
 
@@ -397,6 +424,9 @@ def main():
     w = s.add_parser("warte"); w.add_argument("id"); w.add_argument("--minuten", type=float, default=480)
     an = s.add_parser("antwort"); an.add_argument("id"); an.add_argument("kid"); an.add_argument("text")
     st = s.add_parser("status"); st.add_argument("id"); st.add_argument("status", choices=STATUS)
+    vh = s.add_parser("vorhaben", help="Karte für ein Video in Bearbeitung ohne Export")
+    vh.add_argument("--titel", required=True); vh.add_argument("--art", required=True, choices=ARTEN)
+    vh.add_argument("--projekt"); vh.add_argument("--notiz"); vh.add_argument("--poster-von"); vh.add_argument("--gruppe")
     ar = s.add_parser("archiv", help="ins Archiv (bleibt erhalten), --zurueck holt zurück")
     ar.add_argument("ids", nargs="*"); ar.add_argument("--gruppe", action="append", default=[]); ar.add_argument("--projekt")
     ar.add_argument("--zurueck", action="store_true")
@@ -421,6 +451,9 @@ def main():
         antwort(a.id, a.kid, a.text); print("ok")
     elif a.befehl == "status":
         status(a.id, a.status); print("ok")
+    elif a.befehl == "vorhaben":
+        v = vorhaben(a.titel, a.art, a.projekt, a.notiz, a.poster_von, a.gruppe)
+        print(json.dumps({"id": v["id"], "gruppe": v["gruppe"]}, ensure_ascii=False))
     elif a.befehl == "archiv":
         n = archiv(a.ids, None, a.projekt, a.zurueck) if (a.ids or a.projekt) else 0
         n += sum(archiv(gruppe=g, zurueck=a.zurueck) for g in a.gruppe)

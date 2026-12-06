@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Abnahme · AC Studio</title>
+<title>Board · AC Studio</title>
 <link rel="icon" href="/abnahme/logo.svg">
 <script>if(/[?&]im=/.test(location.search))document.documentElement.classList.add("im")</script>
 <style>
@@ -59,6 +59,14 @@ main{padding:12px 28px 60px;max-width:1500px;margin:0 auto}
 @keyframes puls{50%{opacity:.25}}
 .anzahl{position:absolute;right:10px;top:10px;min-width:24px;height:24px;padding:0 7px;border-radius:12px;display:grid;place-items:center;
   font-size:12px;font-weight:600;background:var(--ak);color:#000}
+.abgabe{position:absolute;left:10px;bottom:10px;display:flex;align-items:center;gap:6px;padding:5px 11px 5px 9px;border-radius:999px;font-size:12px;font-weight:600;
+  color:var(--text);background:rgba(0,0,0,.55);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);opacity:0;transform:translateY(4px);transition:.25s var(--kurve)}
+.karte:hover .abgabe{opacity:1;transform:none}.abgabe:hover{background:rgba(20,168,255,.85)}
+.karte.plan{cursor:default}.karte.plan:hover{transform:none}
+.karte.plan .bild img{filter:brightness(.45) saturate(.7)}
+.plantext{position:absolute;inset:auto 0 0 0;top:0;display:grid;place-items:center;text-align:center;font-size:13px;color:var(--text);padding:20px;font-weight:500}
+.notiz{color:var(--grau2);font-size:12px;margin:3px 6px 0;line-height:1.35}
+@media (hover:none){.abgabe{opacity:1;transform:none}}
 .dauer{position:absolute;right:10px;bottom:10px;font-size:11.5px;font-weight:600;padding:3px 8px;border-radius:8px;background:rgba(0,0,0,.55)}
 .karte h3{font-size:15px;font-weight:600;letter-spacing:-.01em;margin:12px 6px 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .meta{color:var(--grau);font-size:12.5px;margin:0 6px}
@@ -184,7 +192,7 @@ kbd{font:inherit;color:var(--grau);background:var(--fl2);border-radius:5px;paddi
 </head>
 <body>
 <header>
-  <div class="marke"><img src="/abnahme/logo.svg" alt=""><span>Abnahme</span><a href="/">Studio</a></div>
+  <div class="marke"><img src="/abnahme/logo.svg" alt=""><span>Board</span><a href="/">Studio</a></div>
   <div class="platz"></div>
   <div class="segment" id="filter"></div>
 </header>
@@ -204,7 +212,7 @@ const IC={
   x:'<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
 };
 const ART={ad:"Ad",shortform:"Shortform",longform:"YouTube"};
-const STAT={neu:["Neu",""],kommentiert:["Bei Claude","puls"],"in-arbeit":["In Arbeit","puls"],abgenommen:["Abgenommen","aus"]};
+const STAT={"in-bearbeitung":["In Bearbeitung","weiss"],neu:["Neu",""],kommentiert:["Bei Claude","puls"],"in-arbeit":["In Arbeit","puls"],abgenommen:["Abgenommen","aus"]};
 let L=[],FILTER=localStorage.abFilter||"offen",WER=localStorage.abWer||"Abiel",V=null;
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const zt=t=>{t=Math.max(0,+t||0);const m=Math.floor(t/60),s=t-m*60;return m+":"+(s<10?"0":"")+s.toFixed(2)};
@@ -226,8 +234,9 @@ function gruppen(){
 function projektName(v){let n=(v.projekt||"").replace(/\/+$/,"").split("/").pop()||"Ohne Projekt";
   if(v.art=="shortform"&&!/reel|short/i.test(n))n+=" · Reels";return n}
 const archiviert=g=>g.alle.every(v=>v.archiviert);
+const HAKEN='<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 function filterZeigen(){
-  const f=[["offen","Offen"],["alle","Alle"],["abgenommen","Abgenommen"],["archiv","Archiv"]];
+  const f=[["offen","Offen"],["alle","Alle"],["abgenommen","Abgenommen"],["archiv","Abgegeben"]];
   $("#filter").innerHTML=f.map(([id,n])=>`<button class="${FILTER==id?"an":""}" data-f="${id}">${n}</button>`).join("");
   $("#filter").onclick=e=>{const b=e.target.closest("button");if(!b)return;FILTER=localStorage.abFilter=b.dataset.f;uebersicht()};
   $("#filter").style.display=V?"none":"flex"}
@@ -235,25 +244,29 @@ function uebersicht(){
   V=null;filterZeigen();
   const alleG=gruppen(),gs=alleG.filter(g=>!archiviert(g)),imArchiv=alleG.length-gs.length;
   const sicht=FILTER=="archiv"?alleG.filter(archiviert):gs.filter(g=>FILTER=="alle"||(FILTER=="offen"?g.neu.status!="abgenommen":g.neu.status=="abgenommen"));
-  const warten=gs.filter(g=>g.neu.status=="neu").length,dran=gs.filter(g=>["kommentiert","in-arbeit"].includes(g.neu.status)).length;
+  const imSchnitt=gs.filter(g=>g.neu.vorhaben).length,warten=gs.filter(g=>g.neu.status=="neu").length,dran=gs.filter(g=>["kommentiert","in-arbeit"].includes(g.neu.status)).length;
   if(!L.length){$("#app").innerHTML=`<main><div class="leer"><img src="/abnahme/logo.svg" alt=""><b>Noch keine Videos</b>Sobald ein Video exportiert ist, erscheint es hier und öffnet sich von selbst.</div></main>`;return}
-  const satz=warten?`${warten} ${warten==1?"Video wartet":"Videos warten"} auf dich`:dran?`Claude arbeitet an ${dran==1?"einem Video":dran+" Videos"}`:"Alles abgenommen";
-  const unter=[dran&&warten?`${dran} bei Claude`:"",`${gs.length} ${gs.length==1?"Video":"Videos"} aktiv`,imArchiv?`${imArchiv} im Archiv`:""].filter(Boolean).join(" · ");
+  const satz=warten?`${warten} ${warten==1?"Video wartet":"Videos warten"} auf dich`:dran?`Claude arbeitet an ${dran==1?"einem Video":dran+" Videos"}`:imSchnitt?`${imSchnitt} ${imSchnitt==1?"Video":"Videos"} in Bearbeitung`:"Alles abgenommen";
+  const unter=[dran&&warten?`${dran} bei Claude`:"",(warten||dran)&&imSchnitt?`${imSchnitt} in Bearbeitung`:"",`${gs.length} ${gs.length==1?"Video":"Videos"} aktuell`,imArchiv?`${imArchiv} abgegeben`:""].filter(Boolean).join(" · ");
   const ab={};for(const g of sicht)(ab[projektName(g.neu)]=ab[projektName(g.neu)]||[]).push(g);
   const abschnitte=Object.entries(ab).sort((a,b)=>{const n=x=>x[1].reduce((m,g)=>g.neu.erstellt>m?g.neu.erstellt:m,"");return n(a)<n(b)?1:-1});
-  const karte=({neu:v,alle})=>{const [sn,sk]=STAT[v.status]||STAT.neu,o=offen(v);
-      return`<div class="karte ${hoch(v)?"":"quer"}" data-id="${esc(v.id)}"><div class="bild"><img loading="lazy" src="/media/abnahme/poster/${encodeURIComponent(v.id)}" alt="">
-      <div class="chip"><i class="punkt ${sk}"></i>${sn}</div>${o?`<div class="anzahl">${o}</div>`:""}<div class="dauer zahl">${kurz(v.dauer)}</div></div>
-      <h3>${esc(v.titel)}</h3><div class="meta">${ART[v.art]||v.art} · ${esc(v.version)}${alle.length>1?` · ${alle.length} Versionen`:""}</div></div>`};
+  const karte=({neu:v,alle})=>{const [sn,sk]=STAT[v.status]||STAT.neu,o=offen(v),plan=!!v.vorhaben,n=alle.filter(x=>!x.vorhaben).length;
+      const knopf=FILTER=="archiv"?`<button class="abgabe" data-zurueck="${esc(v.gruppe)}">Zurückholen</button>`:`<button class="abgabe" data-abgabe="${esc(v.gruppe)}">${HAKEN}Abgegeben</button>`;
+      return`<div class="karte ${hoch(v)?"":"quer"} ${plan?"plan":""}" ${plan?"":`data-id="${esc(v.id)}"`}><div class="bild"><img loading="lazy" src="/media/abnahme/poster/${encodeURIComponent(v.id)}" alt="" onerror="this.remove()">
+      ${plan?`<div class="plantext">Noch kein Export</div>`:""}<div class="chip"><i class="punkt ${sk}"></i>${sn}</div>${o?`<div class="anzahl">${o}</div>`:""}${v.dauer?`<div class="dauer zahl">${kurz(v.dauer)}</div>`:""}${knopf}</div>
+      <h3>${esc(v.titel)}</h3><div class="meta">${ART[v.art]||v.art}${plan?"":` · ${esc(v.version)}`}${n>1?` · ${n} Versionen`:""}</div>${plan&&v.notiz?`<div class="notiz">${esc(v.notiz)}</div>`:""}</div>`};
   $("#app").innerHTML=`<main><div class="gross">${satz}</div><div class="unter">${unter}</div>
     ${abschnitte.map(([name,g],i)=>`<div class="abschnitt"><h2>${esc(name)}</h2><span class="zahl2">${g.length} ${g.length==1?"Video":"Videos"}</span><span class="platz"></span>
-      <button data-ab="${i}">${FILTER=="archiv"?"Zurückholen":"Archivieren"}</button></div>
+      <button data-ab="${i}">${FILTER=="archiv"?"Alle zurückholen":"Alle abgegeben"}</button></div>
       <div class="raster">${g.map(karte).join("")}</div>`).join("")
-      ||`<div class="leer" style="margin:8vh auto">${FILTER=="archiv"?"Das Archiv ist leer.":"Hier ist gerade nichts."}</div>`}</main>`;
-  $("#app").onclick=async e=>{const b=e.target.closest("[data-ab]");
+      ||`<div class="leer" style="margin:8vh auto">${FILTER=="archiv"?"Noch nichts abgegeben.":"Hier ist gerade nichts."}</div>`}</main>`;
+  $("#app").onclick=async e=>{const h=e.target.closest("[data-abgabe],[data-zurueck]");
+    if(h){e.stopPropagation();const zur=!!h.dataset.zurueck,g=h.dataset.zurueck||h.dataset.abgabe,t=(L.find(x=>x.gruppe==g)||{}).titel||"";h.disabled=true;
+      try{await aktion({aktion:zur?"aus_archiv":"archiv",gruppen:[g]});toast(`${t} ${zur?"ist wieder aktuell":"ist abgegeben"}`);uebersicht()}catch(x){toast(x.message);h.disabled=false}return}
+    const b=e.target.closest("[data-ab]");
     if(b){const [name,g]=abschnitte[+b.dataset.ab],zur=FILTER=="archiv";b.disabled=true;
       try{const r=await aktion({aktion:zur?"aus_archiv":"archiv",gruppen:g.map(x=>x.neu.gruppe)});
-        toast(`${name}: ${g.length} ${g.length==1?"Video":"Videos"} ${zur?"zurückgeholt":"im Archiv"}`);uebersicht()}catch(x){toast(x.message);b.disabled=false}return}
+        toast(`${name}: ${g.length} ${g.length==1?"Video":"Videos"} ${zur?"wieder aktuell":"abgegeben"}`);uebersicht()}catch(x){toast(x.message);b.disabled=false}return}
     const k=e.target.closest(".karte");if(k)location.hash="#/v/"+encodeURIComponent(k.dataset.id)}}
 
 /* ---------------- Detail */
@@ -322,8 +335,12 @@ function untenZeigen(){
       <div class="tasten"><button class="klein" id="wieder">Weitere Kommentare</button></div>`;
     $("#wieder").onclick=async()=>{await aktion({aktion:"zurueck",id:v.id});V=L.find(x=>x.id==v.id);kommentareZeigen();untenZeigen()};return}
   if(v.status=="abgenommen"){
-    u.innerHTML=`<div class="lage"><i class="punkt aus"></i><b>Abgenommen</b></div><div class="tasten"><button class="klein" id="wieder">Wieder öffnen</button></div>`;
-    $("#wieder").onclick=async()=>{await aktion({aktion:"zurueck",id:v.id});V=L.find(x=>x.id==v.id);untenZeigen()};return}
+    const ab=v.archiviert;
+    u.innerHTML=`<div class="lage"><i class="punkt aus"></i><b>${ab?"Abgegeben":"Abgenommen"}</b></div><div class="tasten"><button class="klein" id="wieder">Wieder öffnen</button>
+      <button class="klein" id="abgabe">${ab?"Wieder aktuell":"Als abgegeben markieren"}</button></div>`;
+    $("#wieder").onclick=async()=>{await aktion({aktion:"zurueck",id:v.id});V=L.find(x=>x.id==v.id);untenZeigen()};
+    $("#abgabe").onclick=async()=>{await aktion({aktion:ab?"aus_archiv":"archiv",gruppen:[v.gruppe]});toast(ab?"Wieder aktuell":"Abgegeben – verschwindet vom Board");
+      if(ab){V=L.find(x=>x.id==v.id);untenZeigen()}else location.hash="#/"};return}
   u.innerHTML=`<div class="schreiben"><div class="oben"><span>bei</span><span class="pille ak zahl" id="bei">0:00.00</span><button class="klein" id="bis">bis …</button><span style="flex:1"></span>
       <button class="stift" id="rueck" title="Rückgängig (⌘Z)" style="display:none">${IC.rueck}</button><button class="stift" id="stift" title="Ins Bild malen">${IC.stift}</button></div>
     <textarea id="text" rows="2" placeholder="Was soll anders sein?"></textarea>
