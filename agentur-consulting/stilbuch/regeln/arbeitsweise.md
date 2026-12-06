@@ -37,10 +37,10 @@ Warum: Fehlgedeutetes Feedback kostet sonst neun Videos statt eines.
 Erfüllt, wenn: das erste umgebaute Video gezeigt wurde, bevor die übrigen angefasst werden.
 
 ### ARB-07 Geschmacksfragen als Varianten
-Gilt für: alle · seit 20.11.2026 · Abiel
-Regel: Was nicht entschieden ist, als Test mit zwei bis drei Varianten zeigen, nicht direkt ins Video bauen. In Resolve auf eigenen, ausgeschalteten Spuren mit Marker.
-Warum: Abiel entscheidet den Geschmack.
-Erfüllt, wenn: jede offene Gestaltungsfrage als Varianten vorliegt.
+Gilt für: alle · seit 20.11.2026, ergänzt 06.12.2026 · Abiel (06.12., Abnahme VSL-Intro v13, dieselbe Kunden-Stelle zum dritten Mal: „das gefällt mir immer noch nicht. probier mal was anderes. mach mal ein paar versionen davon“)
+Regel: Was nicht entschieden ist, als Test mit zwei bis drei Varianten zeigen, nicht direkt ins Video bauen. In Resolve auf eigenen, ausgeschalteten Spuren mit Marker. **Wird eine Stelle zum zweiten Mal abgelehnt, nicht die nächste Einzelfassung bauen, sondern drei klar verschiedene Wege** (anderes Prinzip, nicht dieselbe Idee in anderer Farbe), gleich lang und an denselben Zeitpunkten, damit Abiel nur vergleicht und wählt; auf der Abnahme-Seite als Versionen desselben Videos (v14 A/B/C).
+Warum: Abiel entscheidet den Geschmack; Einzelfassungen nacheinander kosten Runden.
+Erfüllt, wenn: jede offene Gestaltungsfrage und jede zweimal abgelehnte Stelle als Varianten vorliegt.
 
 ### ARB-08 Abiel ist der Regisseur
 Gilt für: alle · seit 24.11.2026 · Auftraggeber, Abiel
