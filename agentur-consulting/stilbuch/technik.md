@@ -55,6 +55,10 @@ Abiel 04.12.2026: „Direkt MKL ist am besten“.
   Darum jede Datei vorn bis 1 ms vor dem Einsatz (erstes Sample über 20 % der Spitze) beschneiden und auf das Schnittbild legen; Swishes so legen, dass die lauteste
   60-ms-Stelle in der Mitte der Bewegung liegt. `whoosh_kurz`, `whoosh_klar`, `luft_rein`, `fx_zoom` liegen zu 74–86 % unter 150 Hz (Brummen): Hochpass 180 Hz.
   Vorlage: `03. YouTube/03 - VSL Danke-Seite E-Mail-Schablone/Arbeitsdateien/klang_v14.py` (Funktionen `einsatz`, `spitze`).
+- **SFX Filmkid (07.12.):** einzelne Knacks aus den Folgen in `Clicks/` (gemessen): „Shots in 5“ Kamera-Auslöser bei 0,02 / 0,31 / 0,72 / 1,37 s;
+  „Ascending Camera Snap“ Snaps ab 0,46 s etwa alle 0,25 s; „Dwindling Snaps“ 1,09 / 1,47 s; „Ramp Up Short Mid Range“ 0,32 / 0,97 s; „Rising Digital Slice“ Paare ab 0,06 / 0,49 / 0,78 / 1,02 s.
+  Kurze Whooshes: Cold AIr Swing (0,9 s), Swoosh Movement Liquidy Pass Short Quick (ab 0,25 s), Rapid Warper, Air Bellow Deep, Simple Swoosh Wind Short (ab 0,35 s). Die Whooshes haben viel Bass:
+  nur Hochpass 60 Hz. Die Snaps haben Spitzen über 16,5 kHz (ac pruefen meldet sie als „Knackser“, gewollt). Vorlage `klang_v15.py`.
 
 - Stimme: ElevenLabs Voice Isolator (`el_isolate.py`, kostet, lädt Ton hoch) nimmt den Raumhall. Danach die Kette `highpass=f=70,volume=15dB,acompressor=threshold=-20dB:ratio=3:attack=5:release=120:knee=4:makeup=1,volume=8.5dB,alimiter=limit=-1.5dB`. Der Isolator liefert über 16 kHz nichts.
 - **Studio-Stimme (gewählt 30.11.):** den Rohton des Takes isolieren, nach dem Schnitt zusammensetzen, vor der Kette ein Expander

@@ -51,7 +51,7 @@ def main(name):
         for i in tl.GetItemListInTrack("video", k) or []:
             if not i.GetClipEnabled(): continue
             a, b, nm = i.GetStart() - T0, i.GetEnd() - T0, i.GetName()
-            stamm = re.sub(r"_v\d+[a-z]?\.mov$", "", nm)
+            stamm = re.sub(r"_v\d+[a-z]?(_4k)?\.mov$", "", nm)   # _4k: echte 4K-Renders (vier_k.py)
             if k == 3: deck.append((a, b, nm, 0, 0)); continue        # B-Roll: harter Schnitt
             pfad = i.GetMediaPoolItem().GetClipProperty("File Path")
             if art.get(stamm) != "variante":
