@@ -655,8 +655,8 @@ async function route(){
     if(f&&!rest)return;$("#main").innerHTML=`<iframe class="einbett" src="${ziel}" title="Schleife"></iframe>`}
   else if(seite=="werkbank"||seite=="belege"||seite=="kunden"){const titel={werkbank:"Werkbank",belege:"Belege",kunden:"Kunden"}[seite],ziel="/"+seite+"?im=1"+(rest?"#"+encodeURIComponent(rest):""),f=$(`#main iframe.einbett[title=${titel}]`);
     if(f&&!rest)return;$("#main").innerHTML=`<iframe class="einbett" src="${ziel}" title="${titel}"></iframe>`}
-  else if(seite=="abnahme"){const ziel="/abnahme?im=1"+(rest?"#/v/"+encodeURIComponent(rest):"#/"),f=$("#main iframe.einbett[title=Abnahme]");
-    if(f&&!rest)return;$("#main").innerHTML=`<iframe class="einbett" src="${ziel}" title="Abnahme"></iframe>`}
+  else if(seite=="abnahme"){const ziel="/abnahme?im=1"+(rest?"#/v/"+encodeURIComponent(rest):"#/"),f=$("#main iframe.einbett[title=Board]");
+    if(f&&!rest)return;$("#main").innerHTML=`<iframe class="einbett" src="${ziel}" title="Board"></iframe>`}
   else if(seite=="suche"){S.doksuche=rest.replace(/-/g," ").split(" ")[0];const alle=[...d.stil,...d.feedback,...d.wissen,...d.plugin];seiteDoks("suche","Suche","Treffer in allen Texten.",alle,(alle.find(x=>x.id.includes(rest))||{}).id)}
   else seiteStart();
   if(!(seite=="broll"&&!teile[1]))$("#main").scrollTop=0}
@@ -692,7 +692,7 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden)standPruef
 // Fensterbild), geht über window.webkit.messageHandlers.ac; die App antwortet mit __acSteuerFertig(nr, ok, ergebnis).
 const STEUER={id:Math.random().toString(36).slice(2,10),seit:0,app:!!(window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.ac),letzter:"",gesendet:0};
 const steuerApp=d=>window.webkit.messageHandlers.ac.postMessage(d);
-function abFenster(){const f=document.querySelector("#main iframe.einbett[title=Abnahme]");try{return f&&f.contentWindow&&f.contentWindow.document?f.contentWindow:null}catch(e){return null}}
+function abFenster(){const f=document.querySelector("#main iframe.einbett[title=Board]");try{return f&&f.contentWindow&&f.contentWindow.document?f.contentWindow:null}catch(e){return null}}
 function abVideo(){const w=abFenster();return w?w.document.getElementById("vid"):null}
 function steuerStand(){
   const teile=location.hash.replace(/^#\//,"").split("/"),w=abFenster(),v=abVideo();let ah="";try{ah=w?w.location.hash:""}catch(e){}

@@ -213,7 +213,7 @@ def zeichnung_bild(v, kid, t, png_b64):
 
 
 # ---------------------------------------------------------------- Aktionen
-def neu(datei, titel, art, version, projekt=None, pruefung=None, gruppe=None, geaendert=None):
+def neu(datei, titel, art, version, projekt=None, pruefung=None, gruppe=None, geaendert=None, video=None, teil=None):
     datei = str(Path(datei).expanduser().resolve())
     if not Path(datei).is_file():
         raise SystemExit("Datei fehlt: %s" % datei)
@@ -230,6 +230,10 @@ def neu(datei, titel, art, version, projekt=None, pruefung=None, gruppe=None, ge
         l = _lies()
         vorg = [x for x in l if x.get("gruppe") == g and not x.get("vorhaben")]
         v["vorgaenger"] = vorg[-1]["id"] if vorg else None
+        # Teil eines größeren Videos (Abiel 06.12.: „das alles ist gerade ein Video … in eine Seite“): erbt video/teil der Gruppe
+        alt = next((x for x in reversed(l) if x.get("gruppe") == g and x.get("video")), None)
+        v["video"] = video or (alt or {}).get("video")
+        v["teil"] = teil or (alt or {}).get("teil")
         l = [x for x in l if not (x.get("vorhaben") and x.get("gruppe") == g)]   # erster Export ersetzt die Karte „in Bearbeitung“
         l.append(v)
         _schreib(l)
@@ -251,13 +255,26 @@ def vorhaben(titel, art, projekt=None, notiz=None, poster_von=None, gruppe=None)
         v = alt or {"id": "%s-plan-%s" % (g, secrets.token_hex(2)), "gruppe": g, "vorhaben": True, "erstellt": jetzt(),
                     "status": "in-bearbeitung", "version": "", "datei": None, "kommentare": [], "dauer": None, "breite": 16, "hoehe": 9}
         v.update(titel=titel, art=art, notiz=notiz or v.get("notiz") or "", poster_von=poster_von or v.get("poster_von"),
-                 projekt=str(Path(projekt).expanduser()) if projekt else v.get("projekt"))
+                 projekt=str(Path(projekt).expanduser()) if projekt else v.get("projekt"), video=g)
         if art == "shortform":
             v.update(breite=9, hoehe=16)
         if not alt:
             l.append(v)
         _schreib(l)
     return v
+
+
+def zuordnen(video, gruppen, teil=None):
+    """Gruppen (z. B. Intro, Musik-Hörprobe) als Teile eines Videos führen: das Board zeigt dann eine Karte und eine Seite für alles."""
+    with gesperrt():
+        l = _lies(); n = 0
+        for v in l:
+            if v.get("gruppe") in gruppen:
+                v["video"] = video; n += 1
+                if teil:
+                    v["teil"] = teil
+        _schreib(l)
+    return n
 
 
 def weg(vid):
@@ -418,6 +435,9 @@ def main():
     n = s.add_parser("neu"); n.add_argument("--datei", required=True); n.add_argument("--titel", required=True)
     n.add_argument("--art", required=True, choices=ARTEN); n.add_argument("--version", required=True)
     n.add_argument("--projekt"); n.add_argument("--pruefung"); n.add_argument("--gruppe"); n.add_argument("--geaendert")
+    n.add_argument("--video", help="Teil dieses Videos (Gruppe der vorhaben-Karte), z. B. vsl-danke-seite"); n.add_argument("--teil", help="z. B. Intro")
+    zu = s.add_parser("zuordnen", help="Gruppen als Teile eines Videos führen"); zu.add_argument("video"); zu.add_argument("gruppen", nargs="+")
+    zu.add_argument("--teil")
     ae = s.add_parser("aenderungen"); ae.add_argument("id"); ae.add_argument("--geaendert")
     wg = s.add_parser("weg"); wg.add_argument("id")
     s.add_parser("liste"); s.add_parser("offen")
@@ -432,7 +452,7 @@ def main():
     ar.add_argument("--zurueck", action="store_true")
     a = ap.parse_args()
     if a.befehl == "neu":
-        v = neu(a.datei, a.titel, a.art, a.version, a.projekt, a.pruefung, a.gruppe, a.geaendert)
+        v = neu(a.datei, a.titel, a.art, a.version, a.projekt, a.pruefung, a.gruppe, a.geaendert, a.video, a.teil)
         print(json.dumps({"id": v["id"], "url": "%s#/v/%s" % (URL, v["id"]), "dauer": v.get("dauer"), "geaendert": v.get("geaendert")}, ensure_ascii=False))
     elif a.befehl == "aenderungen":
         v = aenderungen(a.id, a.geaendert)
@@ -451,6 +471,8 @@ def main():
         antwort(a.id, a.kid, a.text); print("ok")
     elif a.befehl == "status":
         status(a.id, a.status); print("ok")
+    elif a.befehl == "zuordnen":
+        print("%d Einträge zu %s" % (zuordnen(a.video, a.gruppen, a.teil), a.video))
     elif a.befehl == "vorhaben":
         v = vorhaben(a.titel, a.art, a.projekt, a.notiz, a.poster_von, a.gruppe)
         print(json.dumps({"id": v["id"], "gruppe": v["gruppe"]}, ensure_ascii=False))

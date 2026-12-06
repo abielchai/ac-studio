@@ -82,6 +82,10 @@ Endet `warte` mit `ABGENOMMEN`, oder sagt Abiel im Chat „passt“, „abgenomm
   Kommentieren und Videos in Bearbeitung ohne Export (`vorhaben`, z. B. das YouTube-Video, solange es nicht hochgeladen ist). Beginnt die
   Arbeit an einem neuen Video, gleich eine `vorhaben`-Karte anlegen (Titel = späterer Export-Titel). Abiel hakt Videos selbst als
   „Abgegeben“ ab (Knopf auf der Karte, im Video unten, oder je Projekt); das setzt `archiviert`, das Video steht dann unter „Abgegeben“.
+- **Ein Video = eine Karte** (Abiel 06.12.: „das alles ist gerade ein Video … in eine Seite reinpacken“): Teil-Exporte eines Videos (Intro,
+  Musik-Hörprobe, einzelner Abschnitt) mit `neu … --video <gruppe der vorhaben-Karte> --teil Intro` eintragen; spätere Versionen derselben
+  Gruppe erben das von selbst. Die Seite zeigt alle Teile als Pillen („Intro v3 … v12 · Musik A B C“). Reels aus einem YouTube-Video sind
+  eigene Videos (eigene Karten), kein Teil.
 - **Aufräumen** (Abiel 06.12.: „das ist alles schon vorbei, deswegen brauche ich das nicht mehr“): Ist ein Projekt ganz abgegeben (alle
   Videos raus, Hörproben und Tests entschieden), seine Videos archivieren: `python3 "$A" archiv --projekt "<Teil des Projektpfads>"`.
   Die Übersicht zeigt aktive Videos nach Projekt; Abiel kann selbst je Projekt „Archivieren“ drücken. Nie löschen (`weg`), nur archivieren.
@@ -120,5 +124,6 @@ Claude sie mit der Schnittstelle der Seite eintragen (`POST /api/abnahme` mit `{
 | `warte <id> [--minuten 480]` | blockiert bis „Fertig kommentiert“ / „Abnehmen“ |
 | `antwort <id> <kid> "<text>"` | Claudes Antwort auf einen Kommentar |
 | `status <id> neu\|kommentiert\|in-arbeit\|abgenommen` | Status setzen |
+| `zuordnen <video> <gruppe…> [--teil Intro]` | Gruppen als Teile eines Videos führen (eine Karte, eine Seite) |
 | `vorhaben --titel --art [--projekt --notiz --poster-von <id>]` | Karte „In Bearbeitung“ für ein Video ohne Export; der erste Export mit gleichem Titel ersetzt sie |
 | `archiv [ids] [--gruppe G] [--projekt TEIL] [--zurueck]` | abgegebene Videos ins Archiv (bleiben erhalten, eigener Reiter „Archiv“), `--zurueck` holt sie wieder |
