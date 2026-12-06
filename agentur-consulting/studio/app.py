@@ -50,6 +50,14 @@ try:                                                 # Schleife (Bauer ↔ Kriti
 except Exception as e:
     SL = None
     print("Schleife nicht geladen:", e, flush=True)
+for _name, _var in (("werkbank", "WB"), ("belege", "BL"), ("kunden", "KD")):   # Werkbank und Beleg-Archiv kommen aus dem Plugin (werkzeug/<name>)
+    try:
+        _p = HIER.parent / "werkzeug" / _name
+        sys.path.insert(0, str(_p if _p.is_dir() else PLUGIN / "werkzeug" / _name))
+        globals()[_var] = __import__(_name)
+    except Exception as e:
+        globals()[_var] = None
+        print(f"{_name} nicht geladen:", e, flush=True)
 ALT_KI = HEIM / "B-Roll-Auswertung/daten/ergebnisse"
 VIDEO_ENDEN = (".mov", ".mp4", ".mxf", ".m4v")
 FFMPEG = shutil.which("ffmpeg") or "/opt/homebrew/bin/ffmpeg"
@@ -521,6 +529,8 @@ class H(BaseHTTPRequestHandler):
                             "ki": {x: k.get(x) for x in ("kurz", "personen", "handlung", "ort", "themen", "maengel", "beste_stelle",
                                                          "einstellung", "kamerabewegung", "note") if k.get(x)}})
             return self.json({"clips": aus, "stand": stand, "ssd": lage["ssd"], "ssd2": lage["ssd2"]})
+        if pfad == "/api/stand":
+            return self.json({"stempel": code_stempel()})
         if pfad == "/api/status":
             fertig = len(list((CACHE / "proxy").glob("*.mp4"))) - len(list((CACHE / "proxy").glob("*.teil.mp4")))
             n = q.get("n", [None])[0]
@@ -540,6 +550,39 @@ class H(BaseHTTPRequestHandler):
             f = Path(os.path.normpath(str(AB.SEITE / pfad[len("/abnahme/"):])))
             if str(f).startswith(str(AB.SEITE)):
                 return self.datei(f)
+        if pfad in ("/werkbank", "/werkbank/") and WB:
+            return self.datei(WB.SEITE / "index.html")
+        if pfad == "/api/werkbank" and WB:
+            return self.json(WB.api_liste())
+        if pfad.startswith("/werkbank/komp/") and WB:
+            gid, _, rest = pfad[len("/werkbank/komp/"):].partition("/")
+            try:
+                return self.datei(WB.datei_pfad(gid, rest))
+            except KeyError:
+                return self.json({"fehler": "unbekannt"}, 404)
+        if pfad.startswith("/werkbank/unterlage/") and WB:
+            try:
+                return self.datei(WB.unterlage_pfad(pfad[len("/werkbank/unterlage/"):]))
+            except KeyError:
+                return self.json({"fehler": "unbekannt"}, 404)
+        if pfad in ("/belege", "/belege/") and BL:
+            return self.datei(BL.SEITE / "index.html")
+        if pfad == "/api/belege" and BL:
+            return self.json(BL.api_liste())
+        if pfad.startswith("/media/beleg/") and BL:
+            try:
+                return self.datei(BL.datei_pfad(pfad[len("/media/beleg/"):]), cache=True)
+            except KeyError:
+                return self.json({"fehler": "unbekannt"}, 404)
+        if pfad in ("/kunden", "/kunden/") and KD:
+            return self.datei(KD.SEITE / "index.html")
+        if pfad == "/api/kunden" and KD:
+            return self.json(KD.api_liste())
+        if pfad.startswith("/media/kunde/") and KD:
+            try:
+                return self.datei(KD.bild_pfad(pfad[len("/media/kunde/"):]), cache=True)
+            except KeyError:
+                return self.json({"fehler": "unbekannt"}, 404)
         if pfad in ("/schleife", "/schleife/") and SL:
             return self.datei(SL.SEITE / "index.html")
         if pfad.startswith("/schleife/") and SL:
@@ -603,6 +646,21 @@ class H(BaseHTTPRequestHandler):
                 return self.json(SL.api_aktion(d))
             except KeyError as e:
                 return self.json({"fehler": str(e)}, 404)
+        if pfad == "/api/werkbank" and WB:
+            try:
+                return self.json(WB.api_aktion(d))
+            except (KeyError, ValueError) as e:
+                return self.json({"fehler": str(e)}, 400)
+        if pfad == "/api/kunden" and KD:
+            try:
+                return self.json(KD.api_aktion(d))
+            except (KeyError, ValueError) as e:
+                return self.json({"fehler": str(e)}, 400)
+        if pfad == "/api/belege" and BL:
+            try:
+                return self.json(BL.api_aktion(d))
+            except (KeyError, ValueError) as e:
+                return self.json({"fehler": str(e)}, 400)
         if pfad == "/api/abnahme" and AB:
             try:
                 return self.json(AB.api_aktion(d))
@@ -680,6 +738,60 @@ class H(BaseHTTPRequestHandler):
         return self.json({"fehler": "unbekannt"}, 404)
 
 
+# ---- Immer aktuell: Stand-Stempel für die Seite und Neustart bei geänderten Python-Dateien ----
+GESTARTET = time.time()
+BEOBACHTET = ["abnahme", "schleife", "werkbank", "belege", "kunden"]
+
+
+def beobachtete_dateien():
+    w = HIER.parent / "werkzeug"
+    fs = [HIER / "app.py", HIER / "index.html", w / "einstellungen.py"]
+    for n in BEOBACHTET:
+        d = w / n
+        if d.is_dir():
+            fs += [f for f in d.rglob("*") if f.suffix in (".py", ".html", ".js", ".css") and f.is_file() and "__pycache__" not in f.parts]
+    return fs
+
+
+def mtimes():
+    aus = {}
+    for f in beobachtete_dateien():
+        try:
+            aus[str(f)] = f.stat().st_mtime
+        except OSError:
+            pass
+    return aus
+
+
+def code_stempel():
+    m = mtimes()
+    return "%d-%d" % (int(GESTARTET), int(max(m.values()) * 1000) if m else 0)
+
+
+def code_waechter():
+    """Nur unter launchd (KeepAlive): ändert sich eine .py-Datei des Studios und lässt sie sich übersetzen, beendet sich der Server,
+    launchd startet ihn mit dem neuen Code neu. Die Seite merkt den neuen Stempel und lädt von selbst neu."""
+    start_m = {f: t for f, t in mtimes().items() if f.endswith(".py")}
+    while True:
+        time.sleep(2)
+        jetzt = {f: t for f, t in mtimes().items() if f.endswith(".py")}
+        geaendert = [f for f, t in jetzt.items() if start_m.get(f) != t]
+        if not geaendert:
+            continue
+        time.sleep(2)                                 # warten, bis alle Dateien geschrieben sind
+        if {f: t for f, t in mtimes().items() if f.endswith(".py")} != jetzt:
+            continue
+        try:
+            for f in geaendert:
+                compile(Path(f).read_text(encoding="utf-8"), f, "exec")
+        except Exception as e:
+            print("Code geändert, aber fehlerhaft – kein Neustart:", e, flush=True)
+            start_m = jetzt
+            continue
+        print("Code geändert (%s) – Neustart" % ", ".join(Path(f).name for f in geaendert), flush=True)
+        os._exit(0)
+
+
 class Server(ThreadingHTTPServer):
     daemon_threads = True
     request_queue_size = 64
@@ -735,6 +847,8 @@ def start():
             if not lage["ssd"] and len(index) > len(lage["namen"]):
                 lage["namen"] = sorted(index)
     threading.Thread(target=index_nachladen, daemon=True).start()
+    if os.environ.get("XPC_SERVICE_NAME") == "de.agentur-consulting.studio":
+        threading.Thread(target=code_waechter, daemon=True).start()
     print("AC Studio läuft: http://localhost:%d" % PORT, flush=True)
     Server(("127.0.0.1", PORT), H).serve_forever()
 

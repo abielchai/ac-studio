@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><title>Werkbank · AC Studio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--bg:#000;--fl:#0e0e10;--fl2:#17171a;--fl3:#222226;--linie:rgba(255,255,255,.07);--text:#f5f5f7;--grau:#8e8e93;--grau2:#55555a;--ak:#14A8FF;--akw:rgba(20,168,255,.14);--r:16px;--kurve:cubic-bezier(.3,0,0,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);color:var(--text);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Inter",sans-serif}
+a{color:var(--ak);text-decoration:none}
+.app{display:grid;grid-template-columns:260px 1fr 340px;height:100%}
+.liste{border-right:1px solid var(--linie);overflow:auto;padding:18px 12px}
+.liste h1{font-size:18px;font-weight:600;padding:0 8px 4px}
+.liste .unter{color:var(--grau);font-size:12px;padding:0 8px 14px}
+.eintrag{padding:10px 12px;border-radius:12px;cursor:pointer;margin-bottom:4px}
+.eintrag:hover{background:var(--fl2)} .eintrag.an{background:var(--akw)}
+.eintrag b{display:block;font-weight:600;font-size:13px} .eintrag small{color:var(--grau);font-size:12px}
+.st{display:inline-block;font-size:11px;padding:1px 7px;border-radius:9px;background:var(--fl3);color:var(--grau);margin-left:6px}
+.st.passt{background:rgba(48,209,88,.18);color:#30d158}.st.kommentiert{background:var(--akw);color:var(--ak)}
+.mitte{display:flex;flex-direction:column;min-width:0;padding:18px}
+.kopf{display:flex;align-items:baseline;gap:12px;margin-bottom:12px}.kopf h2{font-size:17px;font-weight:600}.kopf span{color:var(--grau);font-size:12px}
+.buehne{position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#1b1b1f}
+.buehne.hell{background:#d9dadf}.buehne.schach{background:repeating-conic-gradient(#2a2a2e 0 25%,#1c1c20 0 50%) 0 0/32px 32px}
+.buehne video.unter,.buehne iframe{position:absolute;left:0;top:0;width:1920px;height:1080px;border:0;transform-origin:0 0}
+.buehne iframe{background:transparent;pointer-events:none}
+.leiste{display:flex;align-items:center;gap:10px;margin-top:12px}
+.leiste button,.knopf{background:var(--fl3);color:var(--text);border:0;border-radius:10px;padding:8px 12px;font:inherit;cursor:pointer}
+.leiste button:hover,.knopf:hover{background:#2c2c31}
+.knopf.ak{background:var(--ak);color:#000;font-weight:600}.knopf.gruen{background:#30d158;color:#000;font-weight:600}
+input[type=range]{accent-color:var(--ak)}
+#zeit{flex:1}
+.zeit{font-variant-numeric:tabular-nums;color:var(--grau);min-width:150px;text-align:right;font-size:12px}
+.marken{position:relative;height:10px;margin:2px 0 0 0}
+.marken i{position:absolute;top:0;width:3px;height:10px;border-radius:2px;background:#ffd60a;cursor:pointer}
+.rechts{border-left:1px solid var(--linie);overflow:auto;padding:18px 16px}
+.rechts h3{font-size:12px;font-weight:600;color:var(--grau);text-transform:uppercase;letter-spacing:.06em;margin:18px 0 8px}
+.rechts h3:first-child{margin-top:0}
+.regler{display:grid;grid-template-columns:1fr 60px;gap:2px 8px;align-items:center;margin-bottom:8px}
+.regler label{font-size:12px;color:var(--grau);grid-column:1/3}
+.regler input[type=range]{width:100%}.regler output{font-variant-numeric:tabular-nums;font-size:12px;text-align:right}
+textarea{width:100%;min-height:64px;background:var(--fl2);color:var(--text);border:1px solid var(--linie);border-radius:10px;padding:8px;font:inherit;resize:vertical}
+.komm{background:var(--fl);border-radius:10px;padding:8px 10px;margin-bottom:6px;font-size:13px}
+.komm .t{color:var(--ak);cursor:pointer;font-variant-numeric:tabular-nums;margin-right:6px}
+.komm .x{float:right;color:var(--grau2);cursor:pointer}
+.reihe{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.leer{color:var(--grau);padding:40px;text-align:center}
+.hinweis{color:var(--grau);font-size:12px;margin-top:8px}
+</style></head>
+<body>
+<div class="app">
+  <div class="liste"><h1>Werkbank</h1><div class="unter">Grafik prüfen, bevor gerendert wird · <a href="/">AC Studio</a></div><div id="liste"></div></div>
+  <div class="mitte">
+    <div class="kopf"><h2 id="titel">–</h2><span id="info"></span></div>
+    <div class="buehne" id="buehne"><video class="unter" id="unter" muted playsinline preload="auto"></video><iframe id="komp"></iframe></div>
+    <div class="leiste">
+      <button id="play" title="Leertaste">▶</button><button id="zurueck" title="←">‹</button><button id="vor" title="→">›</button>
+      <input type="range" id="zeit" min="0" max="100" step="1" value="0"><span class="zeit" id="zeitText">0:00.00</span>
+    </div>
+    <div class="marken" id="marken"></div>
+    <div class="reihe"><span class="hinweis">Hintergrund:</span><button class="knopf" data-hg="">dunkel</button><button class="knopf" data-hg="hell">hell</button><button class="knopf" data-hg="schach">Schachbrett</button>
+      <span class="hinweis" style="margin-left:auto">Leertaste spielen · ←/→ ein Bild · Shift 10 Bilder · K Kommentar</span></div>
+  </div>
+  <div class="rechts">
+    <h3>Kommentar</h3>
+    <textarea id="text" placeholder="Was soll anders sein? (gilt für die aktuelle Stelle)"></textarea>
+    <div class="reihe"><button class="knopf ak" id="kommentieren">Kommentar bei 0:00.00</button></div>
+    <div id="komms" style="margin-top:10px"></div>
+    <h3>Regler</h3><div id="regler"></div>
+    <div class="reihe"><button class="knopf" id="zuruecksetzen">Regler zurücksetzen</button></div>
+    <h3>Fertig</h3>
+    <div class="reihe"><button class="knopf ak" id="fertig">Fertig kommentiert</button><button class="knopf gruen" id="passt">Passt – rendern</button></div>
+    <div class="hinweis" id="meldung">Beides geht an Claude (Eingang). „Passt“ heißt: so rendern und in Resolve einsetzen.</div>
+  </div>
+</div>
+<script>
+const $ = (s) => document.querySelector(s);
+let daten = { grafiken: [], allgemein: [] }, g = null, win = null, tl = null, clips = [], eigene = [];
+let t = 0, D = 1, spielt = false, letzte = 0;
+const fps = () => (g && g.fps) || 29.97;
+const W = () => Object.assign({}, ...daten.allgemein.map((r) => ({ [r.k]: r.wert })), ...eigene.map((r) => ({ [r.k]: r.wert })), g ? g.werte : {});
+const zeitTxt = (s) => { const m = Math.floor(s / 60), r = s - m * 60; return `${m}:${r.toFixed(2).padStart(5, "0")} · Bild ${Math.round(s * fps())}`; };
+
+async function laden() {
+  daten = await (await fetch("/api/werkbank")).json();
+  const id = location.hash.slice(1) || (daten.grafiken[0] || {}).id;
+  liste(id);
+  if (id) waehle(id); else $("#titel").textContent = "Noch keine Grafik – Claude trägt sie mit werkbank.py neu ein";
+}
+function liste(id) {
+  $("#liste").innerHTML = daten.grafiken.map((x) => `<div class="eintrag ${x.id === id ? "an" : ""}" data-id="${x.id}"><b>${x.name}<span class="st ${x.status}">${x.status}</span></b><small>${x.projekt || ""} · ${x.kommentare.length} Komm.</small></div>`).join("") || '<div class="leer">leer</div>';
+  document.querySelectorAll(".eintrag").forEach((e) => e.onclick = () => { location.hash = e.dataset.id; });
+}
+window.onhashchange = () => { spiel(false); laden(); };   // neu laden: die Grafik kann eben erst eingetragen worden sein
+
+function waehle(id) {
+  g = daten.grafiken.find((x) => x.id === id); if (!g) return;
+  $("#titel").textContent = g.name;
+  $("#info").textContent = `${g.projekt || ""} · ${g.dauer ? g.dauer.toFixed(2) + " s" : ""} · ${g.unterlage ? "mit Unterlage" : "ohne Unterlage"}`;
+  const u = $("#unter");
+  if (g.unterlage) { u.src = `/werkbank/unterlage/${g.id}`; u.style.display = ""; } else { u.removeAttribute("src"); u.style.display = "none"; }
+  ladeKomp(); kommentare(); groesse();
+}
+function ladeKomp() {
+  const eigeneWerte = {}; eigene.forEach((r) => { if (g.werte[r.k] !== undefined) eigeneWerte[r.k] = g.werte[r.k]; });
+  Object.keys(g.werte).forEach((k) => { if (!daten.allgemein.find((r) => r.k === k)) eigeneWerte[k] = g.werte[k]; });
+  const f = $("#komp");
+  f.onload = () => {
+    win = f.contentWindow; tl = null; clips = [];
+    const warte = () => {
+      tl = win.__timelines && win.__timelines.main;
+      if (!tl) return setTimeout(warte, 60);
+      clips = [...win.document.querySelectorAll("video[data-start]")].map((v) => ({ v, s: +v.dataset.start, d: +v.dataset.duration, m: +(v.dataset.mediaStart || 0) }));
+      clips.forEach((c) => { c.v.muted = true; c.v.preload = "auto"; });
+      eigene = (win.__regler || []).map((r) => Object.assign({}, r));
+      const dauer = g.dauer || tl.duration();
+      D = dauer + 1.0;
+      $("#zeit").max = Math.round(D * fps());
+      regler(); setze(t, true);
+    };
+    warte();
+  };
+  f.src = `/werkbank/komp/${g.id}/index.html` + (Object.keys(eigeneWerte).length ? `?werte=${encodeURIComponent(JSON.stringify(eigeneWerte))}` : "");
+}
+function groesse() {
+  const b = $("#buehne").clientWidth / 1920, w = W();
+  $("#unter").style.transform = `scale(${b})`;
+  const s = b * (+w.groesse || 1);
+  $("#komp").style.transform = `translate(${(+w.x || 0) * b + 960 * b * (1 - (+w.groesse || 1))}px, ${(+w.y || 0) * b + 540 * b * (1 - (+w.groesse || 1))}px) scale(${s})`;
+}
+window.onresize = groesse;
+
+function lokal(tt) { const w = W(); return (tt - (+w.versatz || 0) / fps()) * (+w.tempo || 1); }
+function setze(tt, hart) {
+  if (!g) return;
+  t = Math.max(0, Math.min(D, tt));
+  const gl = lokal(t), w = W();
+  if (tl) { tl.seek(Math.max(0, Math.min(gl, tl.duration())), false); $("#komp").style.opacity = gl < 0 || gl > (g.dauer || tl.duration()) + 0.02 ? 0 : 1; }
+  clips.forEach((c) => {
+    const drin = gl >= c.s && gl <= c.s + c.d, soll = c.m + gl - c.s;
+    c.v.style.visibility = drin ? "visible" : "hidden";
+    if (!drin) { if (!c.v.paused) c.v.pause(); return; }
+    c.v.playbackRate = +w.tempo || 1;
+    if (spielt) { if (c.v.paused) c.v.play().catch(() => {}); if (Math.abs(c.v.currentTime - soll) > 0.08) c.v.currentTime = soll; }
+    else { if (!c.v.paused) c.v.pause(); if (hart || Math.abs(c.v.currentTime - soll) > 0.02) c.v.currentTime = soll; }
+  });
+  const u = $("#unter");
+  if (g && g.unterlage && u.readyState > 0) {
+    const soll = (g.unterlage_ab || 0) + t;
+    if (spielt) { if (u.paused) u.play().catch(() => {}); if (Math.abs(u.currentTime - soll) > 0.08) u.currentTime = soll; }
+    else { if (!u.paused) u.pause(); if (hart || Math.abs(u.currentTime - soll) > 0.02) u.currentTime = soll; }
+  }
+  $("#zeit").value = Math.round(t * fps());
+  $("#zeitText").textContent = zeitTxt(t);
+  $("#kommentieren").textContent = `Kommentar bei ${zeitTxt(t).split(" ·")[0]}`;
+}
+function schleife(ts) {
+  if (!spielt) return;
+  const dt = letzte ? (ts - letzte) / 1000 : 0; letzte = ts;
+  let n = t + dt; if (n >= D) n = 0;
+  setze(n, false); requestAnimationFrame(schleife);
+}
+function spiel(an) { spielt = an ?? !spielt; $("#play").textContent = spielt ? "❚❚" : "▶"; letzte = 0; if (spielt) requestAnimationFrame(schleife); else setze(t, true); }
+$("#play").onclick = () => spiel();
+$("#zurueck").onclick = () => { spiel(false); setze(t - 1 / fps(), true); };
+$("#vor").onclick = () => { spiel(false); setze(t + 1 / fps(), true); };
+$("#zeit").oninput = (e) => { spiel(false); setze(e.target.value / fps(), true); };
+document.addEventListener("keydown", (e) => {
+  if (e.target.tagName === "TEXTAREA") return;
+  if (e.code === "Space") { e.preventDefault(); spiel(); }
+  if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); spiel(false); setze(t + (e.key === "ArrowLeft" ? -1 : 1) * (e.shiftKey ? 10 : 1) / fps(), true); }
+  if (e.key === "k" || e.key === "K") { e.preventDefault(); spiel(false); $("#text").focus(); }
+});
+document.querySelectorAll("[data-hg]").forEach((b) => b.onclick = () => { $("#buehne").className = "buehne " + b.dataset.hg; });
+
+async function api(a) {
+  const r = await fetch("/api/werkbank", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(Object.assign({ id: g.id }, a)) });
+  const neu = await r.json(); if (neu.fehler) { $("#meldung").textContent = neu.fehler; return; }
+  Object.assign(g, neu); kommentare(); liste(g.id); return neu;
+}
+function kommentare() {
+  $("#komms").innerHTML = g.kommentare.map((k) => `<div class="komm"><span class="x" data-k="${k.id}">✕</span><span class="t" data-t="${k.t}">${zeitTxt(k.t).split(" ·")[0]}</span>${k.text.replace(/</g, "&lt;")}</div>`).join("");
+  document.querySelectorAll(".komm .t").forEach((e) => e.onclick = () => { spiel(false); setze(+e.dataset.t, true); });
+  document.querySelectorAll(".komm .x").forEach((e) => e.onclick = () => api({ aktion: "kommentar_weg", kid: e.dataset.k }));
+  $("#marken").innerHTML = g.kommentare.map((k) => `<i style="left:${(k.t / D) * 100}%" title="${k.text.replace(/"/g, "'")}" data-t="${k.t}"></i>`).join("");
+  document.querySelectorAll("#marken i").forEach((e) => e.onclick = () => { spiel(false); setze(+e.dataset.t, true); });
+}
+$("#kommentieren").onclick = async () => { const text = $("#text").value.trim(); if (!text) return; await api({ aktion: "kommentar", t, text }); $("#text").value = ""; };
+$("#fertig").onclick = async () => { await api({ aktion: "fertig" }); $("#meldung").textContent = "Gesendet: Claude arbeitet die Kommentare ein."; };
+$("#passt").onclick = async () => { await api({ aktion: "passt" }); $("#meldung").textContent = "Gesendet: Claude rendert und setzt in Resolve ein."; };
+
+let speichernUhr = null;
+function regler() {
+  const zeile = (r, art) => { const v = g.werte[r.k] ?? r.wert; return `<div class="regler"><label>${r.name}</label><input type="range" min="${r.min}" max="${r.max}" step="${r.schritt}" value="${v}" data-k="${r.k}" data-art="${art}"><output>${v}</output></div>`; };
+  $("#regler").innerHTML = daten.allgemein.map((r) => zeile(r, "a")).join("") + (eigene.length ? '<div class="hinweis" style="margin:10px 0 6px">Eigene Regler dieser Grafik</div>' + eigene.map((r) => zeile(r, "e")).join("") : "");
+  document.querySelectorAll(".regler input").forEach((i) => {
+    i.oninput = () => {
+      i.nextElementSibling.textContent = i.value; g.werte[i.dataset.k] = +i.value;
+      if (i.dataset.art === "a") { groesse(); setze(t, true); }
+      clearTimeout(speichernUhr);
+      speichernUhr = setTimeout(async () => { await api({ aktion: "werte", werte: g.werte }); if (i.dataset.art === "e") ladeKomp(); }, 350);
+    };
+  });
+}
+$("#zuruecksetzen").onclick = async () => { g.werte = {}; await api({ aktion: "werte", werte: {} }); ladeKomp(); groesse(); };
+laden();
+</script>
+</body></html>

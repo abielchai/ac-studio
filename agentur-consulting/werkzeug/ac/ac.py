@@ -6,6 +6,8 @@
   ac bogen   DATEI [--anzahl N] [--von A --bis B] [--gesicht]     ein Bild mit N Standbildern und Zeitstempeln
   ac pruefen EXPORT [--art ad|short|youtube] [--json]            Prüfung nach dem Export (Gesicht frei, Ton, Schwarzbilder, Regeln)
   ac speicher [DATEI]                                             wo die Messungen liegen
+  ac resolve …                                                    Handgriffe in Resolve an Ort und Stelle (zeige, tauschen, legen,
+                                                                  ablegen, luecke, stelle, sicherung) – siehe ac resolve -h
 
 Ausführliche Anleitung: werkzeug/ac/ANLEITUNG.md
 """
@@ -27,6 +29,11 @@ def zeitwert(s):
 
 
 def main(argv=None):
+    argv = sys.argv[1:] if argv is None else argv
+    if argv[:1] == ["resolve"]:                       # führt aus, misst nicht – liegt deshalb in werkzeug/resolve/acr.py
+        sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "resolve"))
+        import acr
+        return acr.main(argv[1:])
     p = argparse.ArgumentParser(prog="ac", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     u = p.add_subparsers(dest="befehl", required=True)
 

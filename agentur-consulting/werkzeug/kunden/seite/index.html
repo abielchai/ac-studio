@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><title>Kunden · AC Studio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--bg:#000;--fl:#0e0e10;--fl2:#17171a;--fl3:#222226;--linie:rgba(255,255,255,.07);--text:#f5f5f7;--grau:#8e8e93;--grau2:#55555a;--ak:#14A8FF;--akw:rgba(20,168,255,.14);--gruen:#30d158}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--text);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Inter",sans-serif}
+a{color:var(--ak);text-decoration:none}a:hover{text-decoration:underline}
+.kopf{position:sticky;top:0;z-index:2;background:rgba(0,0,0,.86);backdrop-filter:blur(14px);padding:20px 28px 14px;border-bottom:1px solid var(--linie)}
+h1{font-size:22px;font-weight:600}.sub{color:var(--grau);font-size:13px;margin:2px 0 12px}
+.filter{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input[type=search],input.feld{background:var(--fl2);border:1px solid var(--linie);color:var(--text);border-radius:10px;padding:8px 12px;font:inherit}
+input[type=search]{width:300px}
+.chip{background:var(--fl3);color:var(--grau);border:0;border-radius:16px;padding:6px 12px;font:inherit;font-size:12px;cursor:pointer}
+.chip.an{background:var(--akw);color:var(--ak)}
+main{padding:18px 28px 60px}
+.raster{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.k{background:var(--fl);border-radius:16px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;transition:transform .25s cubic-bezier(.2,.8,.2,1),background .2s}
+.k:hover{transform:translateY(-2px);background:var(--fl2)}
+.k .bild{aspect-ratio:4/3;background:#16161a center 25%/cover no-repeat;position:relative}
+.k .bild.leer{display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:600;color:var(--grau2)}
+.k .marken{position:absolute;left:8px;top:8px;display:flex;gap:5px;flex-wrap:wrap}
+.marke{background:rgba(0,0,0,.62);backdrop-filter:blur(6px);border-radius:8px;padding:2px 7px;font-size:11px;color:var(--text)}
+.marke.v{color:var(--ak)}.marke.w{color:#ff9f0a}
+.k .in{padding:11px 13px 13px;display:flex;flex-direction:column;gap:3px}
+.k b{font-size:14.5px;font-weight:600}.k .t{color:var(--grau);font-size:12px}
+.k .z{font-size:13px;margin-top:3px;font-variant-numeric:tabular-nums}.k .z .p{color:var(--grau2)}
+/* Detail */
+.dunkel{position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);z-index:5;opacity:0;pointer-events:none;transition:opacity .25s}
+.dunkel.an{opacity:1;pointer-events:auto}
+.det{position:fixed;top:0;right:0;bottom:0;width:min(860px,100%);background:#0b0b0d;z-index:6;overflow-y:auto;transform:translateX(102%);transition:transform .38s cubic-bezier(.2,.8,.2,1);border-left:1px solid var(--linie)}
+.det.an{transform:none}
+.det .zu{position:sticky;top:0;float:right;margin:14px 16px 0 0;background:var(--fl3);color:var(--text);border:0;border-radius:50%;width:32px;height:32px;font-size:18px;cursor:pointer;z-index:2}
+.kopfd{display:flex;gap:22px;padding:28px 30px 10px;align-items:flex-end}
+.kopfd .por{width:150px;height:150px;border-radius:18px;background:#16161a center 25%/cover;flex:none}
+.kopfd h2{font-size:26px;font-weight:650;line-height:1.15}.kopfd .t{color:var(--grau);margin-top:4px}
+.links{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.links a{background:var(--fl3);border-radius:8px;padding:4px 9px;font-size:12px}
+.blk{padding:14px 30px}.blk h3{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--grau);font-weight:600;margin-bottom:8px}
+.zahlen{display:flex;gap:12px;flex-wrap:wrap}.zahl{background:var(--fl);border-radius:14px;padding:12px 16px;min-width:150px}
+.zahl .w{font-size:24px;font-weight:650;font-variant-numeric:tabular-nums}.zahl .a{color:var(--grau);font-size:12px}
+.zitat{font-family:"New York",Georgia,serif;font-size:17px;line-height:1.5;color:#e6e6ea;border-left:2px solid var(--ak);padding-left:14px}
+.drei{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.drei>div{background:var(--fl);border-radius:14px;padding:12px 14px;font-size:13px}
+.drei h4{font-size:12px;color:var(--grau);font-weight:600;margin-bottom:6px}.drei li{margin-left:16px}
+.web{background:var(--fl);border-radius:14px;padding:12px 14px;font-size:13px;display:grid;grid-template-columns:110px 1fr;gap:5px 12px}.web .l{color:var(--grau)}
+.bel{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.bel .b{background:var(--fl);border-radius:12px;overflow:hidden;font-size:11.5px}.bel .bb{aspect-ratio:16/10;background:#16161a center/contain no-repeat}
+.bel .bt{padding:6px 8px;color:var(--grau)}.bel .bt b{color:var(--text);font-weight:600}
+.erw{display:flex;flex-direction:column;gap:8px}.erw div{background:var(--fl);border-radius:12px;padding:9px 12px;font-size:12.5px}
+.erw .q{color:var(--ak);font-size:11.5px;margin-bottom:3px}.erw .q span{color:var(--grau2)}
+.erw mark{background:rgba(20,168,255,.22);color:var(--text);border-radius:3px;padding:0 2px}
+textarea{width:100%;background:var(--fl2);border:1px solid var(--linie);color:var(--text);border-radius:10px;padding:10px;font:inherit;font-size:13px;min-height:70px;resize:vertical}
+.felder{display:grid;grid-template-columns:160px 1fr auto;gap:6px;align-items:center;font-size:13px}.felder button,.knopf{background:var(--fl3);color:var(--grau);border:0;border-radius:8px;padding:6px 10px;font:inherit;font-size:12px;cursor:pointer}
+.schl{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.schl .chip{cursor:default}.schl .chip i{cursor:pointer;font-style:normal;margin-left:5px;color:var(--grau2)}
+.mehr{color:var(--grau);font-size:12px;cursor:pointer;margin-top:6px;display:inline-block}
+.klein{color:var(--grau2);font-size:11px;word-break:break-all}
+.hinw{color:#ff9f0a;font-size:12.5px}
+@media (max-width:720px){.drei{grid-template-columns:1fr}.kopfd{flex-direction:column;align-items:flex-start}}
+</style></head><body>
+<div class="kopf"><h1>Kunden</h1><div class="sub" id="sub"></div>
+<div class="filter"><input type="search" id="suche" placeholder="Name, Firma, Branche, Zahl … (z. B. Recruiting, 450)"><span id="chips"></span></div></div>
+<main><div class="raster" id="raster"></div></main>
+<div class="dunkel" id="dunkel"></div><div class="det" id="det"></div>
+<script>
+const $=(s)=>document.querySelector(s), esc=(s)=>String(s??"").replace(/[&<>"]/g,(c)=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let D={kunden:[]}, filt="", offen=null;
+const FILTER=[["","alle"],["zahl","mit Umsatzzahl"],["video","in unseren Videos"],["belege","mit Belegen"],["notiz","mit Notiz"],["recruit","Recruiting"],["seo","SEO"],["software","Software"],["mail","E-Mail"],["web","Webdesign"]];
+const istZahl=(k)=>(k.zahlen||[]).some(z=>/€/.test(z.wert)||/stellig/i.test(z.wert));
+const firma=(k)=>(k.web&&k.web.firma)||"";
+const text=(k)=>[k.name,k.typ,firma(k),k.website,k.zitat,k.ergebnis,(k.herausforderung||[]).join(" "),(k.ziel||[]).join(" "),(k.zahlen||[]).map(z=>z.wert).join(" "),k.notiz,(k.schlagworte||[]).join(" "),Object.values(k.felder||{}).join(" "),(k.videos||[]).join(" "),k.web&&k.web.titel,k.web&&k.web.beschreibung].join(" ").toLowerCase();
+function passt(k){
+  if(filt=="zahl")return istZahl(k); if(filt=="video")return (k.videos||[]).length>0; if(filt=="belege")return (k.belege||[]).length>0;
+  if(filt=="notiz")return !!k.notiz||Object.keys(k.felder||{}).length>0;
+  if(filt=="recruit")return /recruit|personal/i.test(k.typ+firma(k)); if(filt=="seo")return /seo/i.test(k.typ); if(filt=="software")return /software/i.test(k.typ);
+  if(filt=="mail")return /mail/i.test(k.typ); if(filt=="web")return /web|design/i.test(k.typ); return true;}
+async function laden(){D=await (await fetch("/api/kunden")).json(); zeichne(); oeffneAusHash();}
+function zeichne(){
+  $("#chips").innerHTML=FILTER.map(([f,t])=>`<button class="chip ${f==filt?"an":""}" data-f="${f}">${t}</button>`).join("");
+  document.querySelectorAll("#chips .chip").forEach(c=>c.onclick=()=>{filt=c.dataset.f;zeichne();});
+  const w=$("#suche").value.toLowerCase().split(/\s+/).filter(Boolean);
+  const l=D.kunden.filter(k=>passt(k)&&w.every(x=>text(k).includes(x))).sort((a,b)=>(b.angepinnt?1:0)-(a.angepinnt?1:0));
+  $("#sub").textContent=`${D.kunden.length} Kunden · ${D.kunden.filter(istZahl).length} mit Zahl · ${D.kunden.filter(k=>(k.videos||[]).length).length} schon in unseren Videos · Stand ${D.stand||"–"} · Quelle agentur-consulting.de/cases, Websites der Kunden, Beleg-Archiv, Transkripte`;
+  $("#raster").innerHTML=l.map(karte).join("")||'<p class="sub" style="padding:30px 0">Nichts gefunden.</p>';
+  document.querySelectorAll(".k").forEach(e=>e.onclick=()=>{location.hash=e.dataset.id;});
+}
+function zahlText(k){const z=k.zahlen||[];if(!z.length)return"";
+  const v=z.find(x=>/vorher|start|davor/i.test(x.art)), a=z.find(x=>!/vorher|start|davor/i.test(x.art));
+  return v&&a?`${esc(v.wert)} <span class="p">→</span> ${esc(a.wert)}`:esc((a||z[0]).wert);}
+function bildStil(k){return k.portraet?`style="background-image:url('/media/beleg/${encodeURIComponent(k.portraet)}');background-position:center 30%"`:k.bild?`style="background-image:url('/media/kunde/${encodeURIComponent(k.bild)}');background-position:78% 30%"`:"";}
+function karte(k){
+  const bild=bildStil(k);
+  const m=[k.angepinnt?'<span class="marke">★</span>':"",...(k.videos||[]).slice(0,2).map(v=>`<span class="marke v">${esc(v)}</span>`),k.nicht_mehr_online?'<span class="marke w">nicht mehr online</span>':""].join("");
+  return `<div class="k" data-id="${esc(k.id)}"><div class="bild ${k.bild||k.portraet?"":"leer"}" ${bild}>${k.bild||k.portraet?"":esc(k.name[0])}<div class="marken">${m}</div></div>
+   <div class="in"><b>${esc(k.name)}</b><span class="t">${esc(k.typ)}${firma(k)&&firma(k)!=k.name?" · "+esc(firma(k)):""}</span>${k.zahlen&&k.zahlen.length?`<span class="z">${zahlText(k)}</span>`:""}</div></div>`;
+}
+function hervor(s,namen){let t=esc(s);for(const n of namen){if(!n)continue;t=t.replace(new RegExp("("+n.replace(/[.*+?^${}()|[\]\\]/g,"\\$&").replace(/\s+/g,"\\s+")+")","gi"),"<mark>$1</mark>");}return t;}
+function detail(k){
+  const w=k.web||{}, s=w.social||{}, liste=(a)=>a&&a.length?`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:'<span class="klein">–</span>';
+  const url=(u)=>u?(/^https?:/.test(u)?u:"https://"+u):"";
+  const links=[k.website&&[url(k.website),k.website.replace(/^https?:\/\//,"").replace(/\/$/,"")],[k.case_url,"Case-Seite"],k.video&&[k.video,"Case-Video (Vimeo)"],
+    ...Object.entries(s).map(([n,u])=>[u,n[0].toUpperCase()+n.slice(1)]),w.impressum&&[w.impressum,"Impressum"]].filter(Boolean);
+  const bel=k.belege_daten||[], erw=k.erwaehnungen||[], namen=[k.name,...(k.alias||[])];
+  return `<button class="zu" id="zu" title="Schließen (Esc)">×</button>
+  <div class="kopfd"><div class="por" ${bildStil(k)}></div>
+   <div><h2>${esc(k.name)}</h2><div class="t">${esc(k.typ)}${firma(k)?" · "+esc(firma(k)):""}</div>
+   <div class="links">${links.map(([u,t])=>`<a href="${esc(u)}" target="_blank">${esc(t)}</a>`).join("")}</div>
+   ${w.hinweis?`<div class="hinw" style="margin-top:8px">${esc(w.hinweis)}</div>`:""}${k.website_herkunft?`<div class="hinw" style="margin-top:8px">Website: ${esc(k.website_herkunft)}</div>`:""}${k.nicht_mehr_online?'<div class="hinw">Steht nicht mehr auf agentur-consulting.de/cases.</div>':""}</div></div>
+  ${(k.zahlen||[]).length?`<div class="blk"><h3>Zahlen (Case-Seite, Monatsumsatz)</h3><div class="zahlen">${k.zahlen.map(z=>`<div class="zahl"><div class="w">${esc(z.wert)}</div><div class="a">${esc(z.art)}</div></div>`).join("")}</div>${k.stand_zahl?`<div class="klein" style="margin-top:6px">Stand ${esc(k.stand_zahl)}</div>`:""}</div>`:""}
+  ${k.zitat?`<div class="blk"><h3>Zitat</h3><div class="zitat">„${esc(k.zitat)}“</div></div>`:""}
+  ${k.unterzeile?`<div class="blk"><h3>Geschichte</h3><div>${k.ueberschrift&&k.ueberschrift!=k.zitat?`<b>${esc(k.ueberschrift)}</b><br>`:""}${esc(k.unterzeile)}</div></div>`:""}
+  ${(k.herausforderung||[]).length||(k.ziel||[]).length||k.ergebnis?`<div class="blk"><h3>Zusammenarbeit</h3><div class="drei"><div><h4>Herausforderung</h4>${liste(k.herausforderung)}</div><div><h4>Ziel</h4>${liste(k.ziel)}</div><div><h4>Ergebnis</h4>${k.ergebnis?esc(k.ergebnis):'<span class="klein">–</span>'}</div></div></div>`:""}
+  <div class="blk"><h3>Notizen von uns</h3><textarea id="notiz" placeholder="Was wir wissen und was nicht auf der Website steht (Ansprechpartner, Freigaben, was gezeigt werden darf …)">${esc(k.notiz)}</textarea>
+   <div class="schl" style="margin-top:8px">${(k.schlagworte||[]).map((x,i)=>`<span class="chip an">${esc(x)}<i data-weg="${i}">×</i></span>`).join("")}<input class="feld" id="neuwort" placeholder="+ Schlagwort" style="width:140px;padding:5px 9px;font-size:12px">
+   <button class="knopf" id="pin">${k.angepinnt?"★ angepinnt":"☆ anpinnen"}</button></div>
+   <div class="felder" style="margin-top:10px">${Object.entries(k.felder||{}).map(([n,v])=>`<span class="klein" style="font-size:12px;color:var(--grau)">${esc(n)}</span><span>${esc(v)}</span><button data-feldweg="${esc(n)}">×</button>`).join("")}
+    <input class="feld" id="fname" placeholder="Feld (z. B. Ansprechpartner)"><input class="feld" id="fwert" placeholder="Wert"><button id="fplus">+</button></div></div>
+  ${w.erreichbar?`<div class="blk"><h3>Website (gelesen ${esc(w.gelesen)})</h3><div class="web"><span class="l">Titel</span><span>${esc(w.titel)||"–"}</span><span class="l">Beschreibung</span><span>${esc(w.beschreibung)||"–"}</span>${w.firma?`<span class="l">Firma (Impressum)</span><span>${esc(w.firma)}</span>`:""}<span class="l">Adresse</span><span><a href="${esc(w.url)}" target="_blank">${esc(w.url)}</a></span></div></div>`:(w.erreichbar===false?`<div class="blk"><h3>Website</h3><div class="hinw">${esc(k.website)} war am ${esc(w.gelesen)} nicht erreichbar.</div></div>`:"")}
+  <div class="blk"><h3>Belege im Archiv (${bel.length})${bel.length?` · <a href="#" id="zubelegen" style="text-transform:none;letter-spacing:0">in Belege öffnen</a>`:""}</h3>${bel.length?`<div class="bel">${bel.map(e=>`<div class="b"><div class="bb" style="background-image:url('/media/beleg/${encodeURIComponent(e.datei)}')"></div><div class="bt"><b>${esc(e.art)}</b>${e.video?" · Video":""}<br>${esc((e.text||"").slice(0,90))}${(e.verwendet||[]).length?`<br>${esc(e.verwendet.join(", "))}`:""}</div></div>`).join("")}</div>`:'<span class="klein">Noch keine Belege. Neue Belege landen über belege.py einsammeln im Archiv.</span>'}</div>
+  <div class="blk"><h3>Erwähnt in Transkripten und Notizen (${erw.length})</h3>${erw.length?`<div class="erw">${erw.slice(0,8).map(e=>`<div><div class="q">${esc(e.quelle)}${e.zeit?" · "+esc(e.zeit):""} <span>${esc(e.datei.split("/").slice(-1)[0])}</span></div>${hervor(e.stelle,namen)}</div>`).join("")}</div>${erw.length>8?`<span class="mehr" id="mehrerw">alle ${erw.length} zeigen</span>`:""}`:'<span class="klein">Nirgends erwähnt.</span>'}</div>
+  <div class="blk"><h3>Quellen</h3>${(k.quellen||[]).map(q=>`<div class="klein"><a href="${esc(q)}" target="_blank">${esc(q)}</a></div>`).join("")}<div class="klein" style="margin-top:6px">Eingesammelt ${esc(k.gelesen||"")} · neu einsammeln: kunden.py einsammeln (Notizen, Schlagworte und Felder bleiben)</div></div>`;
+}
+function oeffne(id){
+  const k=D.kunden.find(x=>x.id==id); if(!k){schliesse();return;}
+  offen=id; $("#det").innerHTML=detail(k); $("#det").scrollTop=0; $("#det").classList.add("an"); $("#dunkel").classList.add("an");
+  $("#zu").onclick=()=>{history.replaceState(null,"",location.pathname+location.search);schliesse();};
+  $("#notiz").onchange=(e)=>setze(id,{notiz:e.target.value});
+  $("#neuwort").onkeydown=(e)=>{if(e.key=="Enter"&&e.target.value.trim())setze(id,{schlagworte:[...(k.schlagworte||[]),e.target.value.trim()]},1);};
+  document.querySelectorAll("[data-weg]").forEach(b=>b.onclick=()=>setze(id,{schlagworte:(k.schlagworte||[]).filter((_,i)=>i!=+b.dataset.weg)},1));
+  $("#pin").onclick=()=>setze(id,{angepinnt:!k.angepinnt},1);
+  $("#fplus").onclick=()=>{const n=$("#fname").value.trim(),v=$("#fwert").value.trim();if(n&&v)setze(id,{feld:n,wert:v},1);};
+  document.querySelectorAll("[data-feldweg]").forEach(b=>b.onclick=()=>setze(id,{feld:b.dataset.feldweg,wert:""},1));
+  const zb=$("#zubelegen"); if(zb)zb.onclick=(e)=>{e.preventDefault();try{if(window.top!==window){window.top.location.hash="#belege/"+encodeURIComponent(k.name.split(/ [–&]/)[0]);return;}}catch(_){}location.href="/belege#"+encodeURIComponent(k.name);};
+  const me=$("#mehrerw"); if(me)me.onclick=()=>{const namen=[k.name,...(k.alias||[])];me.previousElementSibling.innerHTML=k.erwaehnungen.map(e=>`<div><div class="q">${esc(e.quelle)}${e.zeit?" · "+esc(e.zeit):""} <span>${esc(e.datei.split("/").slice(-1)[0])}</span></div>${hervor(e.stelle,namen)}</div>`).join("");me.remove();};
+}
+function schliesse(){offen=null;$("#det").classList.remove("an");$("#dunkel").classList.remove("an");}
+function oeffneAusHash(){const h=decodeURIComponent(location.hash.slice(1));if(h&&D.kunden.some(k=>k.id==h))oeffne(h);else if(!h)schliesse();else{$("#suche").value=h;zeichne();}}
+async function setze(id,a,neu){const r=await fetch("/api/kunden",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(Object.assign({id},a))});const e=await r.json();
+  if(!e.fehler){const k=D.kunden.find(x=>x.id==id);Object.assign(k,{notiz:e.notiz,schlagworte:e.schlagworte,felder:e.felder,angepinnt:e.angepinnt});zeichne();if(neu)oeffne(id);}}
+$("#suche").oninput=zeichne;
+$("#dunkel").onclick=()=>{history.replaceState(null,"",location.pathname+location.search);schliesse();};
+document.onkeydown=(e)=>{if(e.key=="Escape"&&offen){history.replaceState(null,"",location.pathname+location.search);schliesse();}};
+onhashchange=oeffneAusHash;
+laden();
+</script></body></html>

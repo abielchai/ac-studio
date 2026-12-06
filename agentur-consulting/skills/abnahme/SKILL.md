@@ -36,8 +36,9 @@ nennt (Einstellungen: `werkzeug/einstellungen.py`); `abnahme.py neu` gibt die ri
    - Vorschaubild und, wenn nötig, eine abspielbare H.264-Fassung (ProRes/DNx) legt der Befehl selbst im Cache an; das Original bleibt
      unberührt. Ausgabe: `{"id": …, "url": …}`.
    - Mehrere Videos einer Runde: alle eintragen, dann die Übersicht öffnen statt einer Unterseite.
-2. **Öffnen** im eingebauten Browser (`mcp__Claude_Browser__navigate`) die `url` aus der Ausgabe
-   (bei mehreren: `http://localhost:8800/abnahme`). Lädt die Seite nicht, ist das AC Studio aus:
+2. **Öffnen in der Mac-App** (Abiel 06.12.: „direkt in der App“): `open "acstudio://abnahme/<id>"` (bei mehreren: `open "acstudio://abnahme"`).
+   Die App (`~/Applications/AC Studio.app`) springt auf das Video, mit Seitenleiste. Fehlt die App (andere Rechner), im eingebauten Browser
+   (`mcp__Claude_Browser__navigate`) die `url` aus der Ausgabe öffnen (bei mehreren: `http://localhost:8800/abnahme`). Lädt die Seite nicht, ist das AC Studio aus:
    `launchctl kickstart -k gui/$(id -u)/de.agentur-consulting.studio` (anderes Label in den Einstellungen: `studio_label`;
    gibt es noch keinen LaunchAgent: Skill `einrichten`).
 3. **Warten** im Hintergrund (Bash mit `run_in_background`, kein Abfragen in einer Schleife):
@@ -63,7 +64,8 @@ Session an, meldet sie der Hook bei der nächsten Nachricht (`python3 "$A" offen
    `python3 "$A" antwort <video-id> <kommentar-id> "Schrift auf 64 px, Regel GRA-11 neu"`
    Nicht Machbares auch beantworten, mit Grund. Solange Kommentare unbeantwortet sind, lässt der Stop-Hook Claude nicht aufhören.
 4. Die überarbeitete Fassung ist ein neuer Export: wieder Abschnitt 1 mit gleichem Titel und nächster Version. So entsteht die
-   Versionskette auf der Seite.
+   Versionskette auf der Seite. Betreffen die Kommentare nur einzelne Stellen: Grafik-Änderungen zuerst in der Werkbank zeigen,
+   dann nur die Stelle exportieren (`ac resolve stelle … --alt <letzte Fassung>`), nicht das ganze Video.
 
 ## 3. „Abnehmen“
 

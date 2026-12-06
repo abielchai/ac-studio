@@ -105,6 +105,21 @@ Kein Skript enthält Schlüssel. `musik_yt01.py` (Musik über ElevenLabs) ist be
 | `luecken.py`, `stichproben.py` | Strecken ohne Grafik; Stichbilder eines Films als Übersicht |
 | `kontrolle_render.py`, `kontrolle_daten.py` | B-Roll-Kontrolle: jede B-Roll mit 2 s Sprecher davor als Clip, Daten für eine Prüfseite |
 
+## Schneller arbeiten (seit 06.12.2026)
+
+- **Belege zuerst im Archiv**: `python3 "${CLAUDE_PLUGIN_ROOT}/werkzeug/belege/belege.py" suche <kunde oder thema>` (Seite `/belege`). Neue Belege nach dem Holen mit `einsammeln` aufnehmen.
+- **Kundendaten nie neu sammeln**: `python3 "${CLAUDE_PLUGIN_ROOT}/werkzeug/kunden/kunden.py" zeige <name>` (Seite `/kunden`): Branche, Firma, Zahlen und Zitat von der Case-Seite, Website, Belege, wo der Kunde schon erwähnt wurde, Abiels Notizen. Zahlen nur so zeigen, wie sie auf der Case-Seite stehen. Fehlt etwas oder ist es veraltet: `kunden.py einsammeln`.
+- **Bausteine statt neu bauen**: `python3 "${CLAUDE_PLUGIN_ROOT}/werkzeug/hyperframes/baustein.py" liste` – abgenommene Grafiken (YouTube-Kachel, Zähler-Glaskarte,
+  Screenshot-Zoom mit Marker, schwebende Karten) mit eigenen Texten, Dateien, Reglern. Wo und womit, entscheidest du (ARB-13).
+- **Grafik erst in der Werkbank zeigen, dann rendern**: `baustein.py bau … --werkbank` bzw. jeden HyperFrames-Ordner mit
+  `python3 "${CLAUDE_PLUGIN_ROOT}/werkzeug/werkbank/werkbank.py" neu <ordner> --projekt "<Video>" [--unterlage <proxy> --ab <s>]` eintragen, Link zeigen, `werkbank.py warte <id>`.
+  Bei „Passt“ mit den Reglerwerten aus `werkbank.py zeige <id>` rendern und einsetzen.
+- **Handgriffe in Resolve mit `ac resolve`** statt neuer Projektskripte: `zeige`, `tauschen alt.mov=neu.mov`, `legen`, `ablegen`, `luecke`,
+  `sicherung` (immer an Ort und Stelle, Sicherung + Abdruck vorher/nachher). Fehlt ein Handgriff, `acr.py` erweitern statt ein Projektskript zu schreiben.
+- **Nur die geänderte Stelle exportieren**: `ac resolve stelle "<Timeline>" --von T --bis T --alt <letzte Fassung.mp4> --aus <neue Fassung.mp4>`
+  ergibt eine neue ganze Fassung für die Abnahme (mit `--geaendert`, das der Befehl ausgibt). Nach `luecke` oder Verschiebungen und für die
+  Endfassung immer ganz exportieren.
+
 ## Stolperfallen
 
 Die wichtigsten; alle mit Werten in `ablauf.md`, Resolve allgemein in `stilbuch/technik.md`.

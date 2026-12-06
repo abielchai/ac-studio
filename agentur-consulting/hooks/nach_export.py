@@ -13,8 +13,8 @@ if m and re.search(r"abnahme\.py[\"']?\s+neu\b", cmd):
     vid = m.group(1)
     werkzeug = G.WURZEL / "werkzeug" / "abnahme" / "abnahme.py"
     G.kontext("PostToolUse",
-              f"Video ist in der Abnahme. Jetzt ohne Rückfrage: 1) {G.URL}/abnahme#/v/{vid} im eingebauten Browser öffnen "
-              f"(mcp__Claude_Browser__navigate). 2) Im Hintergrund warten: Bash run_in_background `python3 \"{werkzeug}\" warte {vid}`. "
+              f"Video ist in der Abnahme. Jetzt ohne Rückfrage: 1) in der Mac-App öffnen: Bash `open \"acstudio://abnahme/{vid}\"` "
+              f"(fehlt die App: {G.URL}/abnahme#/v/{vid} im eingebauten Browser). 2) Im Hintergrund warten: Bash run_in_background `python3 \"{werkzeug}\" warte {vid}`. "
               "3) Abiel in einem Satz sagen, dass das Video auf der Seite liegt (mit der ehrlichen Prüf-Liste). Details: Skill `abnahme`.")
 elif re.search(r"(python\S*|deno|npx)\s[^|;&]*?(v30_export|v30_final|export_final|_render\.py|shorts_render|reels_render|kontrolle_render|hyperframes(@[\d.]+)?\s+render)", cmd):
     G.kontext("PostToolUse",
