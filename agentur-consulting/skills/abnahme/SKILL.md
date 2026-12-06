@@ -1,6 +1,6 @@
 ---
 name: abnahme
-description: Legt jedes fertige Video von Agentur Consulting (Ad, Reel, Short, YouTube, jede neue Version) auf die Abnahme-Seite im AC Studio, öffnet sie im eingebauten Browser und wartet, bis Abiel oder Auftraggeber dort „Fertig kommentiert“ drücken; dann gehen die Kommentare an den Skill feedback. Greift von selbst direkt nach jedem Export oder Probe-Export, ohne dass Abiel es sagt, und wenn er fragt, was zur Abnahme bereitliegt.
+description: Legt jedes fertige Video von Agentur Consulting (Ad, Reel, Short, YouTube, jede neue Version) auf die Abnahme-Seite im AC Studio, öffnet sie in der AC-Studio-App (MCP ac-studio) und wartet, bis Abiel oder Auftraggeber dort „Fertig kommentiert“ drücken; dann gehen die Kommentare an den Skill feedback. Greift von selbst direkt nach jedem Export oder Probe-Export, ohne dass Abiel es sagt, und wenn er fragt, was zur Abnahme bereitliegt.
 ---
 
 # Abnahme
@@ -36,8 +36,10 @@ nennt (Einstellungen: `werkzeug/einstellungen.py`); `abnahme.py neu` gibt die ri
    - Vorschaubild und, wenn nötig, eine abspielbare H.264-Fassung (ProRes/DNx) legt der Befehl selbst im Cache an; das Original bleibt
      unberührt. Ausgabe: `{"id": …, "url": …}`.
    - Mehrere Videos einer Runde: alle eintragen, dann die Übersicht öffnen statt einer Unterseite.
-2. **Öffnen in der Mac-App** (Abiel 06.12.: „direkt in der App“): `open "acstudio://abnahme/<id>"` (bei mehreren: `open "acstudio://abnahme"`).
-   Die App (`~/Applications/AC Studio.app`) springt auf das Video, mit Seitenleiste. Fehlt die App (andere Rechner), im eingebauten Browser
+2. **Öffnen in der Mac-App** (Abiel 06.12.: „die Abnahmen immer in der App machen“): Werkzeug `abnahme_zeigen` des MCP-Servers
+   `ac-studio` mit `video_id` (bei mehreren ohne: Übersicht). Es startet die App, wenn nötig, holt sie nach vorn und kann mit `zeit`
+   gleich an eine Stelle springen. Gibt es die Werkzeuge in dieser Session nicht (Plugin frisch installiert, Claude nicht neu gestartet):
+   `open "acstudio://abnahme/<id>"` (bei mehreren: `open "acstudio://abnahme"`). Fehlt die App (andere Rechner), im eingebauten Browser
    (`mcp__Claude_Browser__navigate`) die `url` aus der Ausgabe öffnen (bei mehreren: `http://localhost:8800/abnahme`). Lädt die Seite nicht, ist das AC Studio aus:
    `launchctl kickstart -k gui/$(id -u)/de.agentur-consulting.studio` (anderes Label in den Einstellungen: `studio_label`;
    gibt es noch keinen LaunchAgent: Skill `einrichten`).
@@ -76,6 +78,23 @@ Endet `warte` mit `ABGENOMMEN`, oder sagt Abiel im Chat „passt“, „abgenomm
 - Für Auftraggeber bei Bedarf eine einzelne HTML-Datei packen (`werkzeug/medien/pack_media.py`, `pack_page.py`; Vorher/Nachher mit
   `compare_clips.py` und `vorlagen/aenderungen_seite.html`). Schicken tut Abiel.
 - Stand in `Arbeitsdateien/NOTIZEN.md` des Projekts eintragen (ARB-11).
+
+## Die App bedienen (MCP `ac-studio`)
+
+Abiel will die Abnahmen in der App, nicht im eingebauten Browser. Werkzeuge (`werkzeug/studio_mcp/server.py`, über den Steuerkanal
+`/api/steuer` des Studios; die offene Seite in der App führt die Befehle aus):
+
+| Werkzeug | Zweck |
+|---|---|
+| `abnahme_zeigen` | Video (oder Übersicht) öffnen, optional `zeit` und `abspielen`; `nach_vorn: false` lässt Abiel, wo er ist |
+| `studio_oeffnen` | andere Seite: start, broll, werkbank, belege, kunden, schleife, eingang, projekte, feedback, stil, wissen, plugin |
+| `studio_steuern` | `zeit` (springen), `abspielen`, `pause`, `neu_laden`, `nach_vorn` |
+| `studio_stand` | was die App zeigt: Seite, Video mit Titel/Version/Status, Player-Zeit, ob es läuft |
+| `studio_bild` | Bild des App-Fensters (mit dem aktuellen Videobild), z. B. um eine Stelle zu besprechen, über die Abiel redet |
+| `abnahme_videos` | Videos auf der Abnahme mit id, Version, Status, offenen Kommentaren |
+
+Sagt Abiel „schau mal hier“ oder „bei dieser Stelle“: `studio_stand` (Zeit) und `studio_bild`. Zum Ausprobieren ohne MCP:
+`python3 werkzeug/studio_mcp/server.py probe <werkzeug> '<json>'`.
 
 ## Kommentare aus dem Chat
 

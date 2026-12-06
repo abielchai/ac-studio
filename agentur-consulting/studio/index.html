@@ -686,6 +686,67 @@ async function standPruefen(){
 window.__acPruefen=standPruefen;
 standPruefen();setInterval(standPruefen,3000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)standPruefen()});
+
+// ---- Steuerkanal: Claude bedient das Studio (MCP-Server ac-studio, Abiel 06.12.: „die App selber bedienen und Sachen für mich öffnen“) ----
+// Holt Befehle per Long-Poll (/api/steuer/holen), führt sie aus, meldet Ergebnis und Stand. Was nur die Mac-App kann (nach vorn holen,
+// Fensterbild), geht über window.webkit.messageHandlers.ac; die App antwortet mit __acSteuerFertig(nr, ok, ergebnis).
+const STEUER={id:Math.random().toString(36).slice(2,10),seit:0,app:!!(window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.ac),letzter:"",gesendet:0};
+const steuerApp=d=>window.webkit.messageHandlers.ac.postMessage(d);
+function abFenster(){const f=document.querySelector("#main iframe.einbett[title=Abnahme]");try{return f&&f.contentWindow&&f.contentWindow.document?f.contentWindow:null}catch(e){return null}}
+function abVideo(){const w=abFenster();return w?w.document.getElementById("vid"):null}
+function steuerStand(){
+  const teile=location.hash.replace(/^#\//,"").split("/"),w=abFenster(),v=abVideo();let ah="";try{ah=w?w.location.hash:""}catch(e){}
+  const vid=ah.startsWith("#/v/")?decodeURIComponent(ah.slice(4)):null;
+  return {seite:teile[0]||"start",unterseite:decodeURIComponent(teile.slice(1).join("/")),hash:location.hash,
+    abnahme:w?{video_id:vid,t:v?+v.currentTime.toFixed(2):null,dauer:v&&isFinite(v.duration)?+v.duration.toFixed(2):null,spielt:!!(v&&!v.paused&&!v.ended)}:null,
+    sichtbar:!document.hidden,fokus:document.hasFocus()}}
+async function steuerMelden(immer){
+  const st=steuerStand(),j=JSON.stringify(st);if(!immer&&j==STEUER.letzter&&Date.now()-STEUER.gesendet<10000)return;
+  STEUER.letzter=j;STEUER.gesendet=Date.now();
+  try{await fetch("/api/steuer/stand",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({client:STEUER.id,app:STEUER.app,stand:st})})}catch(e){}}
+async function steuerErledigt(nr,ok,ergebnis){
+  try{await fetch("/api/steuer/erledigt",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({nr,ok,ergebnis})})}catch(e){}
+  steuerMelden(true)}
+window.__acSteuerFertig=(nr,ok,e)=>{const c=STEUER.standbild;if(c&&c.nr==nr){c.el.remove();STEUER.standbild=null}return steuerErledigt(nr,ok,e)};
+// WebKit nimmt Videobilder nicht ins Fensterbild: für die Aufnahme das aktuelle Bild kurz als Canvas über den Player legen (object-fit: contain)
+async function videoStandbild(nr){
+  const v=abVideo();if(!v||v.readyState<2||!v.videoWidth)return;
+  const d=v.ownerDocument,c=d.createElement("canvas"),w=v.clientWidth,h=v.clientHeight,s=Math.min(w/v.videoWidth,h/v.videoHeight),dw=v.videoWidth*s,dh=v.videoHeight*s,px=2;
+  c.width=w*px;c.height=h*px;c.style.cssText=`position:absolute;left:${v.offsetLeft}px;top:${v.offsetTop}px;width:${w}px;height:${h}px;pointer-events:none;border-radius:inherit`;
+  const g=c.getContext("2d");g.drawImage(v,(w-dw)/2*px,(h-dh)/2*px,dw*px,dh*px);v.after(c);STEUER.standbild={nr,el:c};
+  setTimeout(()=>{if(STEUER.standbild&&STEUER.standbild.el==c){c.remove();STEUER.standbild=null}},8000)}
+async function warteVideo(ms,id){const ende=Date.now()+ms;for(;;){const v=abVideo();if(v&&v.readyState>=1&&(!id||v.src.includes("/"+encodeURIComponent(id))))return v;if(Date.now()>ende)return null;await new Promise(r=>setTimeout(r,150))}}
+async function steuerAusfuehren(b){
+  const app=STEUER.app;
+  if(b.befehl=="oeffne"){
+    const ziel=b.hash||("#/"+[b.seite||"start",...(b.unterseite?[encodeURIComponent(b.unterseite)]:[])].join("/"));
+    if(location.hash!=ziel)location.hash=ziel;else if(b.seite=="abnahme"&&b.unterseite){const w=abFenster();if(w&&w.location.hash!="#/v/"+encodeURIComponent(b.unterseite))route()}
+    if(b.nach_vorn&&app)steuerApp({art:"nach_vorn"});
+    if(b.t!=null||b.abspielen){const v=await warteVideo(15000,b.seite=="abnahme"?b.unterseite:null);if(!v)return [false,{fehler:"Video lädt nicht"}];
+      if(b.t!=null){v.currentTime=+b.t;v.pause()}if(b.abspielen)v.play().catch(()=>{})}
+    return [true,{hash:location.hash}]}
+  if(["zeit","abspielen","pause"].includes(b.befehl)){
+    const v=await warteVideo(b.befehl=="zeit"?15000:3000);if(!v)return [false,{fehler:"keine Abnahme mit Video offen"}];
+    if(b.befehl=="zeit"){v.currentTime=+b.t;v.pause()}else if(b.befehl=="abspielen")await v.play().catch(()=>{});else v.pause();
+    return [true,{t:+v.currentTime.toFixed(2)}]}
+  if(b.befehl=="neu_laden"){await steuerErledigt(b.nr,true,{});location.reload();return null}
+  if(b.befehl=="nach_vorn"){if(!app)return [false,{fehler:"nur in der Mac-App"}];steuerApp({art:"nach_vorn"});return [true,{}]}
+  if(b.befehl=="bild"){if(!app)return [false,{fehler:"nur in der Mac-App"}];
+    await videoStandbild(b.nr);await new Promise(r=>setTimeout(r,120));
+    steuerApp({art:"bild",nr:b.nr,pfad:b.pfad,breite:b.breite||1600});return null}  // App meldet selbst (__acSteuerFertig)
+  return [false,{fehler:"unbekannter Befehl "+b.befehl}]}
+async function steuerSchleife(){
+  for(;;){
+    try{const r=await fetch(`/api/steuer/holen?seit=${STEUER.seit}&client=${STEUER.id}&app=${STEUER.app?1:0}`,{cache:"no-store"});
+      if(!r.ok)throw 0;const d=await r.json();
+      for(const b of d.befehle){STEUER.seit=Math.max(STEUER.seit,b.nr);
+        let e;try{e=await steuerAusfuehren(b)}catch(x){e=[false,{fehler:String(x)}]}
+        if(e)await steuerErledigt(b.nr,e[0],e[1])}
+    }catch(e){await new Promise(r=>setTimeout(r,2000))}}}
+steuerMelden(true);steuerSchleife();setInterval(()=>steuerMelden(false),2000);
+window.addEventListener("hashchange",()=>setTimeout(()=>steuerMelden(true),300));
+window.__acAbmelden=()=>navigator.sendBeacon("/api/steuer/stand",JSON.stringify({client:STEUER.id,app:STEUER.app,weg:true}));
+window.addEventListener("pagehide",window.__acAbmelden);
 </script>
 </body>
 </html>

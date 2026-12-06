@@ -13,6 +13,8 @@ from pathlib import Path
 
 HIER = Path(__file__).resolve().parent
 sys.path.append(str(HIER.parent / "werkzeug"))      # liegt im Plugin: agentur-consulting/studio/app.py
+sys.path.insert(0, str(HIER))
+import steuerung as ST                               # Steuerkanal für Claude (MCP ac-studio), Abiel 06.12.
 try:
     import einstellungen as E
     PORT = E.port()
@@ -531,6 +533,16 @@ class H(BaseHTTPRequestHandler):
             return self.json({"clips": aus, "stand": stand, "ssd": lage["ssd"], "ssd2": lage["ssd2"]})
         if pfad == "/api/stand":
             return self.json({"stempel": code_stempel()})
+        if pfad == "/api/steuer/holen":
+            return self.json(ST.holen(int(q.get("seit", ["0"])[0] or 0), q.get("client", ["?"])[0], q.get("app", ["0"])[0] == "1",
+                                      min(float(q.get("warte", ["25"])[0]), 25.0)))
+        if pfad == "/api/steuer/stand":
+            return self.json(ST.stand())
+        if pfad == "/api/steuer/ergebnis":
+            return self.json(ST.ergebnis(int(q.get("nr", ["0"])[0]), float(q.get("warte", ["10"])[0])))
+        if pfad == "/api/steuer/bild":
+            n = re.sub(r"\D", "", q.get("nr", [""])[0])
+            return self.datei(CACHE / "steuer" / f"bild-{n}.png")
         if pfad == "/api/status":
             fertig = len(list((CACHE / "proxy").glob("*.mp4"))) - len(list((CACHE / "proxy").glob("*.teil.mp4")))
             n = q.get("n", [None])[0]
@@ -641,6 +653,17 @@ class H(BaseHTTPRequestHandler):
         except Exception:
             return self.json({"fehler": "kein JSON"}, 400)
         pfad = urllib.parse.urlparse(self.path).path
+        if pfad == "/api/steuer":
+            if not d.get("befehl"):
+                return self.json({"fehler": "befehl fehlt"}, 400)
+            if d["befehl"] == "bild":                       # die Mac-App schreibt ihr Fensterbild hierhin
+                (CACHE / "steuer").mkdir(parents=True, exist_ok=True)
+                d["pfad"] = str(CACHE / "steuer" / f"bild-{int(time.time() * 1000)}.png")
+            return self.json(dict(ST.befehl(d), pfad=d.get("pfad")))
+        if pfad == "/api/steuer/stand":
+            return self.json(ST.stand_setzen(d.get("client", "?"), bool(d.get("app")), d.get("stand") or {}, bool(d.get("weg"))))
+        if pfad == "/api/steuer/erledigt":
+            return self.json(ST.erledigt(d))
         if pfad == "/api/schleife" and SL:
             try:
                 return self.json(SL.api_aktion(d))
@@ -745,7 +768,7 @@ BEOBACHTET = ["abnahme", "schleife", "werkbank", "belege", "kunden"]
 
 def beobachtete_dateien():
     w = HIER.parent / "werkzeug"
-    fs = [HIER / "app.py", HIER / "index.html", w / "einstellungen.py"]
+    fs = [HIER / "app.py", HIER / "steuerung.py", HIER / "index.html", w / "einstellungen.py"]
     for n in BEOBACHTET:
         d = w / n
         if d.is_dir():

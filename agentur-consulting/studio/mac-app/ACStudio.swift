@@ -2,6 +2,8 @@
 // Läuft der Server nicht, startet die App den LaunchAgent (de.agentur-consulting.studio) und wartet, bis er antwortet.
 // Bauen: baue_app.sh (swiftc, kein Xcode-Projekt nötig).
 // Direkt eine Seite öffnen (Abiel 06.12.): open "acstudio://abnahme/<video-id>" -> http://localhost:<port>/#/abnahme/<video-id> im App-Fenster.
+// Steuerkanal (Abiel 06.12., „agent-native“): die Seite holt Claudes Befehle vom Server (/api/steuer) und reicht, was nur die App kann,
+// über window.webkit.messageHandlers.ac herein: {"art":"nach_vorn"} und {"art":"bild","nr":n,"pfad":"…/steuer/bild-<n>.png"} (Fensterbild).
 import Cocoa
 import WebKit
 
@@ -15,11 +17,12 @@ func studioPort() -> Int {
     return 8800
 }
 
-class App: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKUIDelegate, NSWindowDelegate {
+class App: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKUIDelegate, NSWindowDelegate, WKScriptMessageHandler {
     var fenster: NSWindow!
     var web: WKWebView!
     let basis = URL(string: "http://localhost:\(studioPort())/")!
     var versuche = 0
+    var wach: NSObjectProtocol?                          // hält App Nap fern
     var wunsch: URL?                                      // Seite aus einem acstudio://-Link, wird beim nächsten Laden geöffnet
 
     func applicationDidFinishLaunching(_ n: Notification) {
@@ -28,6 +31,10 @@ class App: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKUIDelegate, 
         conf.mediaTypesRequiringUserActionForPlayback = []
         conf.preferences.isElementFullscreenEnabled = true
         conf.websiteDataStore = .default()
+        conf.userContentController.add(self, name: "ac")
+        // Steuerkanal muss auch laufen, wenn das Fenster verdeckt ist (Abiel arbeitet im Vollbild-Space): WebKit nicht drosseln, kein App Nap
+        if #available(macOS 14.0, *) { conf.preferences.inactiveSchedulingPolicy = .none }
+        wach = ProcessInfo.processInfo.beginActivity(options: [.userInitiatedAllowingIdleSystemSleep], reason: "AC Studio Steuerkanal")
         URLCache.shared.removeAllCachedResponses()
         web = WKWebView(frame: .zero, configuration: conf)
         web.navigationDelegate = self
@@ -52,6 +59,16 @@ class App: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKUIDelegate, 
     }
 
     func applicationShouldTerminateAfterLastWindowClosed(_ s: NSApplication) -> Bool { true }
+
+    // Beim Beenden am Steuerkanal abmelden, damit Claude sofort weiß, dass die App zu ist (pagehide kommt hier nicht)
+    var beendet = false
+    func applicationShouldTerminate(_ s: NSApplication) -> NSApplication.TerminateReply {
+        guard let web = web else { return .terminateNow }
+        let fertig = { if !self.beendet { self.beendet = true; NSApp.reply(toApplicationShouldTerminate: true) } }
+        web.evaluateJavaScript("window.__acAbmelden && window.__acAbmelden()") { _, _ in DispatchQueue.main.asyncAfter(deadline: .now() + 0.2, execute: fertig) }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.0, execute: fertig)
+        return .terminateLater
+    }
 
     // Immer aktuell: beim Zurückkommen in die App sofort fragen, ob das Studio einen neuen Stand hat (die Seite lädt dann selbst neu)
     func applicationDidBecomeActive(_ n: Notification) {
@@ -102,6 +119,45 @@ class App: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKUIDelegate, 
         guard let ziel = k.url else { return }
         wunsch = ziel
         if web != nil { versuche = 0; laden(); fenster.makeKeyAndOrderFront(nil); NSApp.activate(ignoringOtherApps: true) }
+    }
+
+    // Nachrichten der Seite (nur vom lokalen Studio)
+    func userContentController(_ u: WKUserContentController, didReceive m: WKScriptMessage) {
+        let host = m.frameInfo.securityOrigin.host
+        guard host == "localhost" || host == "127.0.0.1", let d = m.body as? [String: Any], let art = d["art"] as? String else { return }
+        if art == "nach_vorn" { nachVorn() }
+        if art == "bild", let nr = d["nr"] as? Int, let pfad = d["pfad"] as? String { bild(nr, pfad, (d["breite"] as? Int) ?? 1600) }
+    }
+
+    func nachVorn() {
+        if fenster.isMiniaturized { fenster.deminiaturize(nil) }
+        fenster.makeKeyAndOrderFront(nil)
+        NSApp.activate(ignoringOtherApps: true)
+    }
+
+    func fertig(_ nr: Int, _ ok: Bool, _ ergebnis: [String: Any]) {
+        guard let d = try? JSONSerialization.data(withJSONObject: ergebnis), let j = String(data: d, encoding: .utf8) else { return }
+        web.evaluateJavaScript("window.__acSteuerFertig && window.__acSteuerFertig(\(nr), \(ok), \(j))", completionHandler: nil)
+    }
+
+    // Bild des Fensterinhalts als PNG (höchstens `breite` Pixel breit), nur in den Steuer-Ordner des Studios
+    func bild(_ nr: Int, _ pfad: String, _ breite: Int) {
+        let url = URL(fileURLWithPath: pfad)
+        guard url.lastPathComponent.range(of: "^bild-[0-9]+\\.png$", options: .regularExpression) != nil,
+              url.deletingLastPathComponent().lastPathComponent == "steuer" else { fertig(nr, false, ["fehler": "Pfad nicht erlaubt"]); return }
+        web.takeSnapshot(with: nil) { bild, fehler in
+            guard let bild = bild, let cg = bild.cgImage(forProposedRect: nil, context: nil, hints: nil) else {
+                self.fertig(nr, false, ["fehler": fehler?.localizedDescription ?? "kein Bild"]); return }
+            let b = min(breite, cg.width), h = Int(Double(cg.height) * Double(b) / Double(cg.width))
+            guard let ctx = CGContext(data: nil, width: b, height: h, bitsPerComponent: 8, bytesPerRow: 0,
+                                      space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return }
+            ctx.interpolationQuality = .high
+            ctx.draw(cg, in: CGRect(x: 0, y: 0, width: b, height: h))
+            guard let klein = ctx.makeImage(), let png = NSBitmapImageRep(cgImage: klein).representation(using: .png, properties: [:]) else {
+                self.fertig(nr, false, ["fehler": "PNG"]); return }
+            do { try png.write(to: url); self.fertig(nr, true, ["pfad": pfad, "breite": b, "hoehe": h]) }
+            catch { self.fertig(nr, false, ["fehler": error.localizedDescription]) }
+        }
     }
 
     func starteServer() {
