@@ -34,7 +34,7 @@ Erfüllt, wenn: keine geschnittenen Zooms im Video sind.
 
 ### AD-06 Ende mit Vollbild-Grafik und Ausklang
 Gilt für: Ad · seit 07.12.2026 · Abiel (Ad 1 Batch Dez 26): „ganz hinten soll auf jeden Fall mit einer Fullscreen-Grafik enden, einfach aus dem Grund, weil das sehr, sehr hart abgeschnitten ist. Da bitte irgendwie so Reverb reinhauen, damit das nicht so hart abgeschnitten klingt.“
-Regel: Endet die Ad im Material hart (letztes Wort, dann Schluss), folgt eine kurze Vollbild-Grafik (Kernaussage oder CTA, schlicht), und die Stimme klingt mit einem Hall-Ausklang auf dem letzten Wort aus; Musik läuft weich aus.
+Regel: Endet die Ad im Material hart (letztes Wort, dann Schluss), folgt eine kurze Vollbild-Grafik (Kernaussage oder CTA, schlicht), und die Stimme klingt mit einem Hall-Ausklang auf dem letzten Wort aus; Musik läuft weich aus. Der Hall setzt erst am letzten Laut (letzter Buchstabe) des letzten Worts ein, gemessen an Lautstärke/Stimmhaftigkeit, nicht an Whisper-Zeiten (07.12. nachts, Abiel: „Reverb zu früh. Das soll bei dem letzten Buchstaben von dem letzten Wort sein, damit dieser Cut nicht so hart klingt“). Der Hall muss am Schnitt laut genug sein, dass kein Sprung bleibt (D01: −3 dB, am Schnitt nur ~3 dB unter der Stimme).
 Warum: Ein hart abgeschnittenes Ende wirkt wie ein Fehler.
 Erfüllt, wenn: nach dem letzten Wort mindestens 1 s Vollbild-Grafik steht und der Ton ausklingt statt abzubrechen.
 

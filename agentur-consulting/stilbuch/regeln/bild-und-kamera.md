@@ -55,3 +55,9 @@ Gilt für: alle · seit 07.12.2026 · Abiel: „wie Claude rotoscoped … das m�
 Regel: Freistellungen (Sprecher vor Schrift oder Kanalseite) an Haaren, Schultern und Händen in Bewegung prüfen; kein Rand, kein Flimmern, keine abgeschnittenen Haare. Sitzt sie nicht perfekt, lieber eine andere Form (Split, Schrift neben dem Kopf) als eine sichtbar schlechte Maske.
 Warum: Schlechtes Rotoscoping verrät sofort KI-Schnitt.
 Erfüllt, wenn: Bildfolge über die schnellste Bewegung (Standbilder vergrößert an der Kante) keinen Rand oder Sprung der Maske zeigt.
+
+### BLD-10 Cam A bevorzugen (Dreh 30.11.)
+Gilt für: Ads und Reels aus dem Dreh 30.11.2026 (Batch Dez 26) · seit 07.12.2026 · Abiel: „Benutz lieber öfter Cam A als Cam B, einfach weil Cam A viel, viel geiler aussieht.“
+Regel: Cam A ist die Hauptkamera; Cam B nur für Abwechslung an einzelnen Schnitten (kurze Stücke). Abiels Schnittpunkte bleiben, nur die Kamera wird getauscht: synchron über die Sync-Timeline (D01: Quelle A = Quelle B − 80 Bilder), Grade von seinem Cam-A-Clip kopieren, Stabilizer neu, Ausschnitt auf das Gesicht.
+Warum: Cam A sieht nach Abiels Grade deutlich besser aus.
+Erfüllt, wenn: Cam A mindestens etwa drei Viertel der Ad-Länge steht.
