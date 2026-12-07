@@ -37,3 +37,10 @@ Gilt für: Ad · seit 07.12.2026 · Abiel (Ad 1 Batch Dez 26): „ganz hinten so
 Regel: Endet die Ad im Material hart (letztes Wort, dann Schluss), folgt eine kurze Vollbild-Grafik (Kernaussage oder CTA, schlicht), und die Stimme klingt mit einem Hall-Ausklang auf dem letzten Wort aus; Musik läuft weich aus.
 Warum: Ein hart abgeschnittenes Ende wirkt wie ein Fehler.
 Erfüllt, wenn: nach dem letzten Wort mindestens 1 s Vollbild-Grafik steht und der Ton ausklingt statt abzubrechen.
+
+### AD-07 Vorne dicht, Mitte ruhig
+Gilt für: Ad · seit 07.12.2026 · Abiel (D01 v3, Batch Dez 26): „Am Anfang muss das ein bisschen mehr sein, damit das so ein bisschen hookartig ist … In der Mitte können wir dann vielleicht ein bisschen mehr mit Splitscreen arbeiten, aber nicht mehr krass mit Animation und auch nicht mit so krassen Soundeffekten.“
+Regel: Die Dichte nimmt von vorne nach hinten ab, nie umgekehrt. Hook (erste ~10 s): am meisten los – echte Belege zum Gesagten, kurze Shots (AD-02, ~1 s je Bild am Anfang), Zahlen groß. Mitte: vor allem Split-Screen mit Beleg oben und Sprecher unten, ruhige Wechsel, wenig eigene Animation, Geräusche seltener und leiser als im Hook. Ende: AD-06.
+Warum: D01 v3 hatte 12 s nur Sprecher am Anfang und die Animationen in der Mitte – genau falsch herum; der Hook muss halten.
+Erfüllt, wenn: in den ersten 10 s mehr Bildwechsel und Belege liegen als in jedem anderen 10-s-Abschnitt und die Mitte ohne große Schrift-Animationen auskommt.
+

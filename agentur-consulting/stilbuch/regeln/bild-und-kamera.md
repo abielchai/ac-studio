@@ -13,10 +13,10 @@ Warum: Der Raum soll clean wirken.
 Erfüllt, wenn: Tisch und Säule im Standbild neutral messen.
 
 ### BLD-03 Sauberes Bild
-Gilt für: alle · seit 19.11.2026, erweitert 07.12.2026 · Auftraggeber; Auftraggeber 24.11. (A-Roll rauscht); Abiel 07.12. (Batch Dez 26): „Das Bild flackert so noch ein bisschen. Da bitte auch überall einfach in die Neuen reinpacken. Bitte auch für die A-Rolls Stabilizer einbauen.“
-Regel: Kein Rauschen und kein Flackern in dunklen Flächen, kein Filmkorn. Jede neue Fassung bekommt gegen Flackern einen Deflicker auf der A-Roll (Resolve-FX lässt sich per Skript nicht setzen: auf der gerechneten Platte, technik.md) und jede A-Roll den Stabilizer (`Stabilize()` an jedem Sprecher-Clip in Resolve). Gerade Linien bleiben gerade (kein Fisheye). Nur den Raum hinter dem Sprecher abdunkeln, Laptop und Tisch hell lassen.
+Gilt für: alle · seit 19.11.2026, erweitert 07.12.2026, berichtigt 07.12.2026 abends · Auftraggeber; Auftraggeber 24.11. (A-Roll rauscht); Abiel 07.12. (Batch Dez 26): „Das Bild flackert so noch ein bisschen. Da bitte auch überall einfach in die Neuen reinpacken. Bitte auch für die A-Rolls Stabilizer einbauen.“ Abiel 07.12. abends (D01 v3): „Es ist nicht wirklich ein Flackern, … sondern es ist einfach Noise bei Stellen, die eher schwarz sind.“
+Regel: Kein Rauschen in dunklen Flächen, kein Filmkorn. Was wie Flackern aussieht, ist meist Rauschen in den Schatten: jede neue Fassung bekommt eine zeitliche Rauschunterdrückung auf der A-Roll (Resolve-NR lässt sich per Skript nicht setzen: auf der gerechneten Platte, technik.md), kein Deflicker als Ersatz. Jede A-Roll bekommt den Stabilizer (`Stabilize()` an jedem Sprecher-Clip in Resolve). Export mit genug Bitrate, damit Reste nicht zu Block-Gekrabbel werden. Gerade Linien bleiben gerade (kein Fisheye). Nur den Raum hinter dem Sprecher abdunkeln, Laptop und Tisch hell lassen.
 Warum: Rauschen und Biegung wirken billig.
-Erfüllt, wenn: die Decke im Standbild ruhig ist, die Säule gerade steht, die Helligkeit der Wand von Bild zu Bild nicht springt und jeder Sprecher-Clip stabilisiert ist.
+Erfüllt, wenn: die dunklen Flächen hinter dem Sprecher von Bild zu Bild ruhig sind (gemessenes Rauschen in Schattenflächen deutlich unter dem Rohmaterial), die Säule gerade steht und jeder Sprecher-Clip stabilisiert ist.
 
 ### BLD-04 Farbe macht Abiel
 Gilt für: alle · seit 23.11.2026, erweitert 07.12.2026 · Abiel; 07.12. zu D01 v2 (Kamera-LUT als Startpunkt): „Color Grade ist komplett scheiße. Ich habe das eigentlich schon mal in diesem einen Ordner, wo alle Clips drin sind, gecolorgraded. Bitte den Color Grade einfach von da übernehmen.“
