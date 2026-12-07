@@ -21,7 +21,7 @@ Erfüllt, wenn: der Export −14 ± 1 LUFS misst.
 
 ### TON-04 Musik
 Gilt für: Ad, Shortform · seit 19.11.2026 · Auftraggeber
-Regel: Minimaler elektronischer Puls im Produktfilm-Stil, unter der Stimme, aber klar hörbar (Abiel 07.12. abends: „Musik soll auf jeden Fall ein bisschen lauter sein.“ – eher −22 bis −24 LUFS für die Musik allein statt −28). Leichtes Klavier abgelehnt. **Aus einer echten Musik-Bibliothek, nicht selbst erzeugt** (Abiel 07.12.: „Benutz am besten so eine echte Musiklibrary statt selber was zu generieren.“); ElevenLabs Music nur auf ausdrücklichen Auftrag. YouTube: `regeln/youtube.md`.
+Regel: Minimaler elektronischer Puls im Produktfilm-Stil, deutlich unter der Stimme: Richtwert um −30 LUFS für die Musik allein (Abiel 07.12. spät nach Hörprobe mit −23 LUFS: „das Volumen deutlich runterschrauben“; ersetzt seinen Wunsch „lauter“ vom selben Abend, als noch gar keine Musik drin war). Leichtes Klavier abgelehnt. **Aus einer echten Musik-Bibliothek, nicht selbst erzeugt** (Abiel 07.12.: „Benutz am besten so eine echte Musiklibrary statt selber was zu generieren.“); ElevenLabs Music nur auf ausdrücklichen Auftrag. YouTube: `regeln/youtube.md`.
 Warum: „passt nicht zum Inhalt“.
 Ablauf (Abiel 07.12., D01: drei Pixabay-Tracks „alle nicht so gut“; „erstmal verschiedene Richtungen aufzählen … dann machen wir Hörproben einfach hier im Chat“): erst Musikrichtungen kurz aufzählen und eine wählen lassen, dann je Richtung wenige Hörproben direkt im Chat schicken (nicht aufs Board), erst danach ins Video.
 Erfüllt, wenn: Abiel die Musik nach Hörprobe gewählt hat.
