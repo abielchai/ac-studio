@@ -5,16 +5,21 @@
 - **Agentur Consulting (AC)** coacht Agenturinhaber und Freelancer („von 0 auf 250k+ Monatsumsatz“). Formate: Masterminds, Agency Days.
   Motto: „Nicht durch Zufall, sondern durch Verstand“.
 - **Zielgruppe (ICP):** Agenturinhaber im Aufbau; am besten passen Recruiting-, Marketing-, Leadgen- und KI-Agenturen.
+  Keine Anfänger, keine Gründer: Leute mit Erfahrung und Umsatz, die beim nächsten Schritt hängen (10k → 100k, 100k → 1 Mio.).
+  Sie haben alle Anbieter schon gesehen und misstrauen „Gurus“ („in 3 Monaten Millionär“). **Darum so viel echter Proof** (Abiel 07.12.).
+- **Wozu die Videos da sind:** Kunden gewinnen (Eintragungen für die Mailvorlage), nicht Reichweite oder Bekanntheit. Zweite Bedingung:
+  nie ein Video mit schlechter Qualität veröffentlichen, es schadet dem Image (Abiel 07.12.). Welche Videos am besten laufen, ist noch nicht bekannt.
 - **USP:** das Inbound-Selling-System (ISS): Die KI erkennt Signale („Wir stellen ein“) und schickt automatisch eine persönliche Mail mit Video.
 - **Website:** agentur-consulting.de, Case Studies unter `/cases`, Funnel der Ads unter `/mail`.
 - **Referenzen für Videos:** Themen wie Jeremy Haynes, Look wie Tom Noske; kein „KI-Slop“, kein Dopamin-Schnitt.
+  Abiel 07.12.: Iman Gadzhi (clean, passt zu AC), Ali Abdaal (minimalistisch); MrBeast nur für Musik, Geräusche und VFX, nicht den Schnittstil.
 
 ## Personen und Rollen (nur was für Videos zählt)
 
 | Wer | Rolle für die Videos |
 |---|---|
-| Sprecher | Geschäftsführer, Sprecher in fast allen Videos |
-| Auftraggeber | Marketing, Ads, Content; gibt das Feedback, erster Ansprechpartner |
+| Sprecher | Geschäftsführer, Sprecher in fast allen Videos. Mischt sich manchmal ein; bei Schnitt und Marketing gilt Auftraggeber (Auftraggeber: „hör nicht auf Sprecher“) |
+| Auftraggeber | Head of Marketing; **entscheidet** über Videos und Marketing, gibt das Feedback, erster Ansprechpartner. Geschmack: sehr clean, minimalistisch, weiche Ease-in/-out, nichts übertreiben, Apple-Glas-Oberflächen, Blau als Hauptfarbe |
 | Abiel Chai | Video-Editor und KI-Spezialist; Regisseur, gradet selbst |
 | Setting, Closing, Account Management | Team, kommen in B-Rolls vor |
 

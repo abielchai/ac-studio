@@ -69,9 +69,9 @@ Erfüllt, wenn: kein Korn im Bild.
 
 ### YT-08 Thumbnail
 Gilt für: YouTube · seit 25.11.2026 · Auftraggeber
-Regel: 2–3 Standbilder von Sprecher vorschlagen: Blick in die Kamera mit Geste, andere Pose, Blick aufs MacBook. Aufbau der ersten 30 s und Vorschaubild sind noch nicht festgelegt: zwei bis drei Varianten zeigen.
-Warum: Noch offen.
-Erfüllt, wenn: Varianten gezeigt wurden.
+Regel: Kein fester Aufbau. Während die Resolve-Timeline gebaut wird, parallel einen Agenten etwa **zehn krass verschiedene Thumbnails** aus dem Video machen lassen (Standbilder von Sprecher: Blick in die Kamera mit Geste, andere Pose, Blick aufs MacBook; dazu verschiedene Prinzipien bei Text, Beleg, Farbe). Aufbau der ersten 30 s: zwei bis drei Varianten zeigen (Abiel 07.12.).
+Warum: Viele verschiedene Fassungen zeigen schnell, was gut ist, und lehren das Stilbuch schneller.
+Erfüllt, wenn: zu jedem YouTube-Video etwa zehn deutlich verschiedene Thumbnails vorliegen.
 
 ### YT-09 Pacing im Detail
 Gilt für: YouTube · seit 24.11.2026 · Auftraggeber; Abiel 20.11.

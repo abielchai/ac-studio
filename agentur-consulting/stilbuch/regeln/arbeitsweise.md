@@ -39,8 +39,9 @@ Erfüllt, wenn: das erste umgebaute Video gezeigt wurde, bevor die übrigen ange
 ### ARB-07 Geschmacksfragen als Varianten
 Gilt für: alle · seit 20.11.2026, ergänzt 06.12.2026 · Abiel (06.12., Abnahme VSL-Intro v13, dieselbe Kunden-Stelle zum dritten Mal: „das gefällt mir immer noch nicht. probier mal was anderes. mach mal ein paar versionen davon“)
 Regel: Was nicht entschieden ist, als Test mit zwei bis drei Varianten zeigen, nicht direkt ins Video bauen. In Resolve auf eigenen, ausgeschalteten Spuren mit Marker. **Wird eine Stelle zum zweiten Mal abgelehnt, nicht die nächste Einzelfassung bauen, sondern drei klar verschiedene Wege** (anderes Prinzip, nicht dieselbe Idee in anderer Farbe), gleich lang und an denselben Zeitpunkten, damit Abiel nur vergleicht und wählt; auf der Abnahme-Seite als Versionen desselben Videos (v14 A/B/C).
-Warum: Abiel entscheidet den Geschmack; Einzelfassungen nacheinander kosten Runden.
-Erfüllt, wenn: jede offene Gestaltungsfrage und jede zweimal abgelehnte Stelle als Varianten vorliegt.
+**Verlangt Abiel N Varianten, kommen wirklich N, und sie unterscheiden sich krass** (anderes Prinzip, besonders bei Grafik), alle zum Ansehen, nicht nur beschrieben. Lieber eine Variante mehr als eine zu wenig. Abiel nimmt aus jeder das Gute heraus, Claude mischt daraus die nächste Fassung (Abiel 07.12.: „wenn ich sage, mach mal drei Varianten, dann könntest du auch wirklich drei Varianten zeigen … dann wählen wir … und dann kannst du eine gute Version daraus mischen“).
+Warum: Abiel entscheidet den Geschmack; Einzelfassungen nacheinander kosten Runden. Varianten finden schneller etwas Gutes und bringen dem Stilbuch schneller bei, was gut ist.
+Erfüllt, wenn: jede offene Gestaltungsfrage und jede zweimal abgelehnte Stelle als Varianten vorliegt; bei „mach N Varianten“ liegen N ansehbare, deutlich verschiedene Fassungen vor.
 
 ### ARB-08 Abiel ist der Regisseur
 Gilt für: alle · seit 24.11.2026 · Auftraggeber, Abiel
@@ -77,3 +78,15 @@ Gilt für: alle · seit 03.12.2026 · Abiel: „was so Entscheidungen angeht, so
 Regel: Feste Programme nur für reine Messung, die sonst Zeit oder Tokens kostet (z. B. wo das Gesicht ist, Wortzeiten, Lautheit). Entscheidungen wie Untertitel, Zooms, Pausen und Füllwörter, Platzierung von Text und Grafik trifft die KI im Moment selbst, auf Grundlage dieser Messdaten, nicht ein Regel-Programm. Wenige Werkzeuge statt vieler; ein neues nur, wenn dieselbe Messung sonst immer wieder von Hand oder per Bild gemacht wird.
 Warum: Viele Werkzeuge machen den Ablauf langsamer und starr; Geschmack und Handwerk gehören zur KI (Abiels Geschmack nach ARB-08 bleibt).
 Erfüllt, wenn: jedes neue Werkzeug nur Messdaten ausgibt und keine Schnitt-, Text- oder Zoom-Entscheidung fest einprogrammiert.
+
+### ARB-14 Kurz schreiben
+Gilt für: alle · seit 07.12.2026 · Abiel: „schreib einfach so, als wärst du ein fauler Mensch … weil ich ein Mensch bin, der nicht gerne liest“
+Regel: Antworten an Abiel kurz. Muster nach einer Fassung: „Version X fertig. Gemacht:“ + wenige Stichpunkte mit ein paar Wörtern + falls nötig „schau dir Sekunde Y an“. Auf eine Ja/Nein-Frage („bist du fertig?“) ein Satz. Inhalt nicht weglassen, nur knapp sagen; Details stehen in NOTIZEN.md, nicht im Chat.
+Warum: Lange Absätze liest er nicht.
+Erfüllt, wenn: eine Statusmeldung höchstens etwa sechs Zeilen hat und kein Absatz über drei Sätze.
+
+### ARB-15 Von Abiels Handarbeit lernen
+Gilt für: alle · seit 07.12.2026 · Abiel: „du solltest immer lernen, wie ich Feinschliff mache … sodass ich dir ab irgendeinem Punkt auch Feinschliff übergeben kann“
+Regel: Grade und Feinschliff macht vorerst Abiel. Hat er an einer Timeline gearbeitet, vergleichen, was er gegenüber Claudes Fassung geändert hat (Schnittpunkte, Längen, Lage, Zooms, Ton, Grade), und wiederkehrende Änderungen über den Skill feedback als Regel oder Messwert eintragen. Ziel ist, Feinschliff und später den Grade (Grade-Programm verbessern) ganz zu übernehmen: komplett automatisiertes Editing.
+Warum: Jede Handkorrektur, die er zweimal macht, ist eine fehlende Regel.
+Erfüllt, wenn: nach jeder von Abiel bearbeiteten Timeline ein Vergleich in NOTIZEN.md steht und daraus gelernte Punkte im Lernlog.

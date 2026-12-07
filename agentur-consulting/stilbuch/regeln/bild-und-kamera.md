@@ -48,3 +48,9 @@ Gilt für: alle · seit 27.11.2026 · Abiel
 Regel: Handyvideos in 480p und ähnliches nicht bildfüllend „hinklatschen“: als kleineres Fenster im Split zeigen.
 Warum: Unschärfe im Vollbild wirkt wie ein Fehler.
 Erfüllt, wenn: kein Clip unter 1080 px Höhe bildfüllend steht.
+
+### BLD-09 Freistellen muss perfekt sitzen
+Gilt für: alle · seit 07.12.2026 · Abiel: „wie Claude rotoscoped … das müssen wir wirklich sehr, sehr intensiv entwickeln, damit das jedes Mal perfekt passt“
+Regel: Freistellungen (Sprecher vor Schrift oder Kanalseite) an Haaren, Schultern und Händen in Bewegung prüfen; kein Rand, kein Flimmern, keine abgeschnittenen Haare. Sitzt sie nicht perfekt, lieber eine andere Form (Split, Schrift neben dem Kopf) als eine sichtbar schlechte Maske.
+Warum: Schlechtes Rotoscoping verrät sofort KI-Schnitt.
+Erfüllt, wenn: Bildfolge über die schnellste Bewegung (Standbilder vergrößert an der Kante) keinen Rand oder Sprung der Maske zeigt.

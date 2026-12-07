@@ -2,7 +2,7 @@
 
 ### SCH-01 Ruhig, für echte Menschen
 Gilt für: alle · seit 19.11.2026 · Auftraggeber
-Regel: Clean, minimalistisch, an Apple orientiert. Kein schneller Dopamin-Schnitt, kein KI-Look. Maßstab „Apple würde es selbst annehmen“ (Abiel 01.12.).
+Regel: Clean, minimalistisch, an Apple orientiert. Kein schneller Dopamin-Schnitt, kein KI-Look. Maßstab „Apple würde es selbst annehmen“ (Abiel 01.12.). **Premium heißt: Was gezeigt wird, hilft, das Gesagte besser zu verstehen; nie ablenken, nie verwirren** (Abiel 07.12.).
 Warum: Zielgruppe sind Agenturinhaber, nicht Scroller.
 Erfüllt, wenn: jede Bewegung einen Grund hat (siehe SCH-06).
 
@@ -32,7 +32,8 @@ Erfüllt, wenn: an keinem Übergang ein Standbild oder Rauszoomen liegt; zwische
 
 ### SCH-06 Wenig, aber richtig animieren
 Gilt für: alle · seit 01.12.2026 · Auftraggeber („riecht nach KI“), Abiel
-Regel: Je Szene eine führende Bewegung. Beiwerk steht oder blendet kurz ein. Kein Federn, kein Puls, kein Hereinploppen, keine Deko ohne Aufgabe. Nach zwei bis drei animierten Momenten eine Pause (B-Roll, Sprecher ohne Grafik). Effekte wie der Mac-Bildschirm höchstens einmal je Video.
+Regel: Je Szene eine führende Bewegung. Beiwerk steht oder blendet kurz ein. Kein Federn, kein Puls, kein Hereinploppen, keine Deko ohne Aufgabe.
+**Woran man Claude erkennt (Abiel 07.12.), alles vermeiden:** „Pops“ (Oberfläche ploppt auf oder wird nur ein bisschen kleiner/größer, statt echter Zoom oder Fahrt mit sichtbarer Veränderung); selbst gewählte Farben außerhalb von `marke.md`; Claude-typischer Zuschnitt von Oberflächen und die Art, wie sie auftauchen; Ease-in/-out, das nicht ganz sauber ist (SCH-07); selbst erzeugte Geräusche (TON-05); ungenaues Freistellen (BLD-09). Nach zwei bis drei animierten Momenten eine Pause (B-Roll, Sprecher ohne Grafik). Effekte wie der Mac-Bildschirm höchstens einmal je Video.
 Warum: Zu viel Animiertes wirkt wie generiert.
 Erfüllt, wenn: in keiner Szene zwei Dinge gleichzeitig um Aufmerksamkeit kämpfen.
 
@@ -76,3 +77,10 @@ Gilt für: alle · seit 01.12.2026 · Abiel („merk dir das bitte als Regel“)
 Regel: Was gezeigt wird, steht lange genug: Faustregel 0,5 s + 0,3 s je Wort, mindestens 1 s; jedes Schlüsselwort mindestens 30 Bilder voll scharf (messen). Eine Station unter 1 s ist zu kurz; lieber bis zum nächsten Bildwechsel halten.
 Warum: Der Zuschauer braucht Zeit zum Lesen und Nachdenken.
 Erfüllt, wenn: die Messung je Schlüsselwort ≥ 30 Bilder ergibt.
+
+### SCH-13 Versprecher wortgetreu suchen
+Gilt für: alle · seit 07.12.2026 · Abiel (zehn Ads v1, Batch Dez 26: „Ich habe es einmal angesehen, und es sind schon Versprecher zu hören.“)
+Regel: Jeden Rohschnitt vor dem Zeigen wortgetreu abschreiben lassen und darin Versprecher suchen: Fehlstarts, doppelte Wörter („die der der“), abgebrochene Sätze, Wortreste an Nähten, Selbstkorrekturen. Die normale Abschrift (auch `ac worte`) glättet genau das weg, der Vergleich mit dem Plan reicht deshalb nicht. Wortgetreu heißt: faster-whisper medium mit Füllwort-Vorgabe („Ähm, also, äh, ich, ich sag mal, das, äh, das ist halt so. Mhm.“), ohne VAD, temperature 0, Wortzeiten an. Jede Fundstelle in der Quelle nachprüfen (10-ms-Pegel), am leisesten Punkt herausnehmen und die Stelle danach noch einmal wortgetreu abschreiben. Hinweis: Whisper erfindet am Ende oft „Vielen Dank fürs Zuhören“; das ist kein Fehler im Ton. Was die Abschrift nicht sicher entscheidet (genuschelte Stellen), in der Abgabe als Hörstelle mit Zeit nennen.
+Warum: Ein Plan aus geglätteten Wortlisten hat die Versprecher selbst verschluckt; so standen sie in allen zehn Ads, obwohl der Wortvergleich sauber aussah.
+Erfüllt, wenn: die wortgetreue Abschrift der fertigen Stimme keinen Fehlstart, kein doppeltes Wort und keinen Wortrest an einer Naht mehr zeigt und die offenen Hörstellen in der Abgabe genannt sind.
+

@@ -28,7 +28,7 @@ Gelesen und geschrieben wird immer die **Arbeitskopie** `~/Agentur Consulting/Pl
 
 ## Rangfolge bei Widerspruch
 
-1. Neueste Aussage des Auftraggebers (Sprecher, Auftraggeber), dann Abiel.
+1. Neueste Aussage von Auftraggeber (Head of Marketing, entscheidet auch gegen Sprecher bei Schnitt und Marketing), dann Abiel, dann Sprecher.
 2. Dann `regeln/` (die Videoart-Datei vor den allgemeinen Dateien).
 3. Dann `massstaebe/`.
 4. Dann eigene Ideen.
