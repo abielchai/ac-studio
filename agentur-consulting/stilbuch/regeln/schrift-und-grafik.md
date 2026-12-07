@@ -80,11 +80,12 @@ Regel: Die Fläche oben im Split ist nicht weiß/grau, sondern ein Verlauf aus d
 Warum: Die Farben der Aufnahme ziehen sich durchs ganze Bild; die Bewegung wirkt hochwertig und ruhig.
 Erfüllt, wenn: kein Bild mit weißer/grauer Split-Fläche, keine Stelle dunkler als die Wand, und der Verlauf an Schnitten nicht springt.
 
-### GRA-14 Drittel-Format (Experiment, D01 v7/v8)
-Gilt für: Ads im Drittel-Format · seit 07.12.2026 · Abiel (Vorlage-Screenshot, Kommentar zu v7): „Das Video ist so in drei Teile geteilt … Auf dem unteren Strich sind die Subtitles, und auf dem oberen Strich ist das, was man beim ersten Mal hingucken sehen sollte“, „sodass sein Kopf … ein bisschen raussticht. Aber die Box … sollte trotzdem da sein“, „unten sollte diese UI nicht enden … bis zum Bildrand“
+### GRA-14 Format „Bühne“ (Drittel-Format, D01 v7–v9)
+Gilt für: Ads · seit 07.12.2026 · Abiel (Vorlage-Screenshot, Kommentar zu v7): „Das Video ist so in drei Teile geteilt … Auf dem unteren Strich sind die Subtitles, und auf dem oberen Strich ist das, was man beim ersten Mal hingucken sehen sollte“, „sodass sein Kopf … ein bisschen raussticht. Aber die Box … sollte trotzdem da sein“, „unten sollte diese UI nicht enden … bis zum Bildrand“
 Regel: Hellgraue Fläche (#F2F2F4, feines Raster), kein Verlauf. Oben eine Überschrift (SF fett + ein Wort New York kursiv blau, unter der Sperrzone), darunter das, was man zuerst sehen soll: am liebsten ein Whiteboard, sonst ein echter Beleg als Karte. Untertitel direkt darunter (~y 1150–1160). Sprecher in einer Karte aus der 16:9-Aufnahme, die bis zum unteren Bildrand geht (unten keine Ecken); der Kopf ragt freigestellt über die obere Kante hinaus, die Karte bleibt sichtbar. Umsetzung `Ads v2/D01/bau_v8.py`.
 Warum: Klare Ordnung von oben nach unten, das Wichtigste zuerst; der herausragende Kopf gibt Tiefe.
-Erfüllt, wenn: Untertitel zwischen Inhalt und Sprecher-Karte stehen, die Karte unten am Bildrand endet und der Kopf über ihre Kante ragt.
+Einsatz (Abiel zu v8: „Genau das nur benutzen, wenn etwas wirklich sehr, sehr grafisch gezeigt werden sollte. Oder da, wo Split Screen gesetzt werden sollte, sonst arbeite einfach mit dem Fullscreen“): Die Bühne ist kein Grundformat. Ad beginnt im Fullscreen (Cam A), die Bühne kommt nur für Stellen mit Whiteboard, Zahl oder Beleg (D01: ab 0:02, zurück zu Fullscreen am Kamerawechsel 0:09); dazwischen Fullscreen und etwas Split.
+Erfüllt, wenn: Untertitel zwischen Inhalt und Sprecher-Karte stehen, die Karte unten am Bildrand endet und der Kopf über ihre Kante ragt. Die Bühne steht nie am Anfang und nie über die ganze Ad, nur an grafischen Stellen.
 
 ### GRA-15 Ecken als Squircle, leichter Schatten
 Gilt für: alle Karten, Fenster, Boxen · seit 07.12.2026 · Abiel: „mach mal die Ecken ein bisschen schöner. Nimm wirklich Inspiration von dem Squircle, das Apple als Methode immer benutzt, und setz mal einen leichten, leichten Schatten“
