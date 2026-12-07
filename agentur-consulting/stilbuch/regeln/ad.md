@@ -32,11 +32,12 @@ Regel: Vom Vorbild-Video (harte Schnitte, Split, Ein-Wort-Untertitel) nicht übe
 Warum: Passt nicht zum Apple-Maßstab.
 Erfüllt, wenn: keine geschnittenen Zooms im Video sind.
 
-### AD-06 Ende mit Vollbild-Grafik und Ausklang
-Gilt für: Ad · seit 07.12.2026 · Abiel (Ad 1 Batch Dez 26): „ganz hinten soll auf jeden Fall mit einer Fullscreen-Grafik enden, einfach aus dem Grund, weil das sehr, sehr hart abgeschnitten ist. Da bitte irgendwie so Reverb reinhauen, damit das nicht so hart abgeschnitten klingt.“
-Regel: Endet die Ad im Material hart (letztes Wort, dann Schluss), folgt eine kurze Vollbild-Grafik (Kernaussage oder CTA, schlicht), und die Stimme klingt mit einem Hall-Ausklang auf dem letzten Wort aus; Musik läuft weich aus. Der Hall setzt erst am letzten Laut (letzter Buchstabe) des letzten Worts ein, gemessen an Lautstärke/Stimmhaftigkeit, nicht an Whisper-Zeiten (07.12. nachts, Abiel: „Reverb zu früh. Das soll bei dem letzten Buchstaben von dem letzten Wort sein, damit dieser Cut nicht so hart klingt“). Der Hall muss am Schnitt laut genug sein, dass kein Sprung bleibt (D01: −3 dB, am Schnitt nur ~3 dB unter der Stimme).
-Warum: Ein hart abgeschnittenes Ende wirkt wie ein Fehler.
-Erfüllt, wenn: nach dem letzten Wort mindestens 1 s Vollbild-Grafik steht und der Ton ausklingt statt abzubrechen.
+### AD-06 Ende: Sprecher, Rauszoom mit Zoom-Blur, Hall-Ausklang
+Gilt für: Ad · seit 07.12.2026, Ende neu 07.12. nachts · Abiel zu D01 v9: „Den Endscreen müssen wir rausnehmen. Der sieht wirklich nicht so geil aus“, Ende: „Sprecher und dann vielleicht so einen Rauszoom-Effekt mit so Zoom Blur“
+Ersetzt: AD-06 alt (Vollbild-Grafik am Ende), Fassung in `archiv/ersetzt.md`.
+Regel: Keine Endkarte und keine Vollbild-Grafik am Schluss. Die letzten Sekunden zeigen Sprecher im Fullscreen; nach dem letzten Wort zoomt das Bild weich heraus (expo-Kurve, ~0,6–1 s) mit radialem Zoom-Blur, dazu ein leiser Whoosh, und blendet ab. Die Stimme klingt mit Hall aus: Hall setzt erst am letzten Laut (letzter Buchstabe) des letzten Worts ein, gemessen an Lautstärke/Stimmhaftigkeit, nicht an Whisper-Zeiten, und ist am Schnitt laut genug, dass kein Sprung bleibt (D01: −3 dB). Musik läuft weich aus.
+Warum: Ein hart abgeschnittenes Ende wirkt wie ein Fehler; eine aufgesetzte Endkarte wirkt billig.
+Erfüllt, wenn: am Ende keine Karte steht, der Sprecher bis zum letzten Wort zu sehen ist, danach ein Rauszoom mit Unschärfe kommt und der Ton ausklingt statt abzubrechen.
 
 ### AD-07 Vorne dicht, Mitte ruhig
 Gilt für: Ad · seit 07.12.2026 · Abiel (D01 v3, Batch Dez 26): „Am Anfang muss das ein bisschen mehr sein, damit das so ein bisschen hookartig ist … In der Mitte können wir dann vielleicht ein bisschen mehr mit Splitscreen arbeiten, aber nicht mehr krass mit Animation und auch nicht mit so krassen Soundeffekten.“
