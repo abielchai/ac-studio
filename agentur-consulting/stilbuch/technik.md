@@ -190,6 +190,11 @@ Abiel 04.12.2026: „Direkt MKL ist am besten“.
   deshalb mit `ceil(n_tl * f / FPS)` rechnen und danach Ist-Lage und -Länge jeder Spur gegen den Plan vergleichen (`pruefe.py` der VSL).
 - **Länge bei `AppendToTimeline` (gleiche Bildrate, gemessen 06.12.):** `endFrame` zählt nicht mit – `endFrame = start + n − 1` ergab n − 1 Bilder
   und damit 1 Bild Lücke vor dem nächsten Clip. `endFrame = start + n` nehmen oder danach `SetRightOffset(ro − 1, False, False)`; Ende immer nachmessen.
+- **Querformat-Clips auf einer Hochkant-Timeline** (Batch Dez 26, 07.12.): Bei `useCustomSettings` lässt sich
+  `timelineInputResMismatchBehavior` je Timeline per `SetSetting` nicht auf „scaleToFill“ setzen (liest danach weiter „scaleToFit“), der Clip
+  liegt eingepasst mit schwarzen Balken. Lösung je Clip: `ZoomX`/`ZoomY` = 1920·w / (1080·h) (3,16 bei 16:9) füllt die Höhe. `Pan` ist in
+  Timeline-Pixeln, positiv = Bild nach rechts (gemessen mit Standbild + `ac gesicht`: Pan −300 → Gesicht 300 px nach links). Gesicht mittig:
+  Pan = (0,5 − Gesichtsmitte als Anteil der Breite) · w·1920/h, begrenzt auf ±(w·1920/h − 1080)/2. Vorlage `02. Ads/Batch Dez 26/Arbeitsdateien/zehn_ads_bau.py`.
 - **Markerfarben:** `AddMarker` mit einer Farbe, die Resolve nicht kennt (z. B. „Orange“), schlägt still fehl. Gültig: Blue, Cyan, Green,
   Yellow, Red, Pink, Purple, Fuchsia, Rose, Lavender, Sky, Mint, Lemon, Sand, Cocoa, Cream. Nach dem Bau Markerzahl gegen Plan prüfen.
 - `SetCurrentTimecode` vor `ExportCurrentFrameAsStill`: etwa 1 s warten und den Timecode ein zweites Mal setzen, sonst zeigt das Standbild
