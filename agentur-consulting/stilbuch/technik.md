@@ -202,6 +202,10 @@ Abiel 04.12.2026: „Direkt MKL ist am besten“.
   liegt eingepasst mit schwarzen Balken. Lösung je Clip: `ZoomX`/`ZoomY` = 1920·w / (1080·h) (3,16 bei 16:9) füllt die Höhe. `Pan` ist in
   Timeline-Pixeln, positiv = Bild nach rechts (gemessen mit Standbild + `ac gesicht`: Pan −300 → Gesicht 300 px nach links). Gesicht mittig:
   Pan = (0,5 − Gesichtsmitte als Anteil der Breite) · w·1920/h, begrenzt auf ±(w·1920/h − 1080)/2. Vorlage `02. Ads/Batch Dez 26/Arbeitsdateien/zehn_ads_bau.py`.
+- **Render-Auflösung folgt nicht der Timeline** (07.12.): Eine Hilfs-Timeline mit `useCustomSettings` 1920×1080 kam trotzdem als 1080×1920 mit
+  Balken heraus, weil `SetRenderSettings` `FormatWidth`/`FormatHeight` mitgibt (unser `S.rendere` setzt 1080×1920 vor). Bei anderer
+  Auflösung beides übergeben und das Ergebnis mit ffprobe auf Breite×Höhe prüfen, nicht nur die Bildzahl.
+- **zsh:** `$ab:end_frame` liest `:e` als Modifikator (wird „nd_frame“). In Filtern immer `${ab}` schreiben oder Python nehmen.
 - **Markerfarben:** `AddMarker` mit einer Farbe, die Resolve nicht kennt (z. B. „Orange“), schlägt still fehl. Gültig: Blue, Cyan, Green,
   Yellow, Red, Pink, Purple, Fuchsia, Rose, Lavender, Sky, Mint, Lemon, Sand, Cocoa, Cream. Nach dem Bau Markerzahl gegen Plan prüfen.
 - `SetCurrentTimecode` vor `ExportCurrentFrameAsStill`: etwa 1 s warten und den Timecode ein zweites Mal setzen, sonst zeigt das Standbild
