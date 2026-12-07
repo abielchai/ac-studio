@@ -31,11 +31,12 @@ Warum: Ruhiger Bildaufbau.
 Erfüllt, wenn: die Augenlinie in allen Standbildern gleich hoch liegt.
 
 ### BLD-06 Split: Beleg oben, Sprecher unten
-Gilt für: Ad, Shortform · seit 28.11.2026 · Auftraggeber (Vorbild-Ad); 30.11. „Blau im Split weg“; 01.12. „Kopf höher“
+Gilt für: Ad, Shortform · seit 28.11.2026 · Auftraggeber (Vorbild-Ad); 30.11. „Blau im Split weg“; 01.12. „Kopf höher“; Abiel 07.12. (D01 v5): „Dadurch, dass wir Split Screen sind, können wir da vielleicht ein bisschen weiter weg vom Gesicht bleiben … Am besten genauso klein wie im Fullscreen.“
 Regel: Oben das ganze Fenster auf heller Fläche (nicht blau), unten der Sprecher. Kopf nicht anschneiden: ~90 px Luft über dem Haar, Augen bei etwa 69 % der Bildhöhe; unten verdeckt die Instagram-Leiste. Leerraum zusammenschieben. Ein Handy (z. B. Sprecher scrollt durch Termine) steht im Split immer oben, ganz im Rahmen, Sprecher unten.
 Ersetzt: Fenster hinter dem freigestellten Sprecher als Grundform (27.11.); Freistellung mit hellem Rand ist schlechter als ein Split (Auftraggeber 01.12.).
 Warum: Der Split zeigt Beleg und Mensch zugleich.
-Erfüllt, wenn: in jedem Split-Standbild Luft über dem Haar bleibt und das Fenster ganz im Bild ist.
+Abstand: Im Split ist der Sprecher nicht näher als im Vollbild – das Gesicht ist relativ zur Sprecher-Fläche etwa so groß wie im Vollbild zum ganzen Bild (Schultern und etwas Raum sichtbar). Dafür den Split aus der 16:9-Quelle (breite Platte) schneiden, nicht aus der Hochkant-Platte. Vollbild so weit draußen wie die Quelle erlaubt (Höhe gefüllt, Zoom ≈ 1,0), Zooms gehen von dort aus nur leicht hinein.
+Erfüllt, wenn: in jedem Split-Standbild Luft über dem Haar bleibt das Fenster ganz im Bild ist und das Gesicht im Split nicht breiter ist als ~25 % der Bildbreite.
 
 ### BLD-07 Instagram-Sperrzonen
 Gilt für: Ad, Shortform · seit 27.11.2026
