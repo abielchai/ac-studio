@@ -66,7 +66,8 @@ Gilt für: alle · seit 18.11.2026 · Abiel
 Regel: Atmer heraus, Pausen ab 0,3 s zwischen zwei Wörtern auf ~0,15 s kürzen (Werte `technik.md` Ton). Gleich zu Beginn schneiden, nicht am Ende.
 Auch an Versprecher- und Take-Schnitten (Abiel 04.12. abends: „diese lange Pause … viel, viel zu lang“, dann „noch kürzer, also fast gar keine Pause mehr“): dort geht das Ausklingen des letzten Worts fast ohne Stille ins nächste über,
 und kein Rest des herausgeschnittenen Anlaufs bleibt stehen (ein halbes „du“ vor „die“ hört sich wie Zögern an). Den Schnittpunkt im 10-ms-Pegel suchen,
-nicht nach den Whisper-Wortzeiten (die verschmieren kurze Wörter).
+nicht nach den Whisper-Wortzeiten (die verschmieren kurze Wörter). Auch lange Pausen nur dort kürzen, wo der Pegel wirklich still ist: eine Lücke in den Whisper-Wortzeiten ist oft gesprochenes Wort
+(YouTube 02, 07.12.: „im Physiobereich“ und sechs weitere Wortteile verschluckt). Jeden Rohschnitt vor dem Zeigen neu transkribieren und Wort für Wort mit dem Plan vergleichen.
 Warum: Später verschieben sich alle Zeiten. Eine Pause plus Wortrest am ersten Schnitt wirkt wie Stocken, gleich in den ersten Sekunden.
 Erfüllt, wenn: keine Pause über 0,3 s im Schnitt bleibt, außer bewusst gesetzt; an jedem Versprecher-Schnitt in der fertigen Stimme praktisch keine Stille (unter ~0,05 s) und kein Wortrest (Pegel und Probe-Transkript der fertigen Stimme).
 
