@@ -31,3 +31,9 @@ Gilt für: Ad · seit 28.11.2026 · Abiel
 Regel: Vom Vorbild-Video (harte Schnitte, Split, Ein-Wort-Untertitel) nicht übernehmen: Schrift und Schriftanimation der Untertitel, geschnittene Zooms.
 Warum: Passt nicht zum Apple-Maßstab.
 Erfüllt, wenn: keine geschnittenen Zooms im Video sind.
+
+### AD-06 Ende mit Vollbild-Grafik und Ausklang
+Gilt für: Ad · seit 07.12.2026 · Abiel (Ad 1 Batch Dez 26): „ganz hinten soll auf jeden Fall mit einer Fullscreen-Grafik enden, einfach aus dem Grund, weil das sehr, sehr hart abgeschnitten ist. Da bitte irgendwie so Reverb reinhauen, damit das nicht so hart abgeschnitten klingt.“
+Regel: Endet die Ad im Material hart (letztes Wort, dann Schluss), folgt eine kurze Vollbild-Grafik (Kernaussage oder CTA, schlicht), und die Stimme klingt mit einem Hall-Ausklang auf dem letzten Wort aus; Musik läuft weich aus.
+Warum: Ein hart abgeschnittenes Ende wirkt wie ein Fehler.
+Erfüllt, wenn: nach dem letzten Wort mindestens 1 s Vollbild-Grafik steht und der Ton ausklingt statt abzubrechen.

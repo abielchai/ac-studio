@@ -34,6 +34,7 @@ Erfüllt, wenn: an keinem Übergang ein Standbild oder Rauszoomen liegt; zwische
 Gilt für: alle · seit 01.12.2026 · Auftraggeber („riecht nach KI“), Abiel
 Regel: Je Szene eine führende Bewegung. Beiwerk steht oder blendet kurz ein. Kein Federn, kein Puls, kein Hereinploppen, keine Deko ohne Aufgabe.
 **Woran man Claude erkennt (Abiel 07.12.), alles vermeiden:** „Pops“ (Oberfläche ploppt auf oder wird nur ein bisschen kleiner/größer, statt echter Zoom oder Fahrt mit sichtbarer Veränderung); selbst gewählte Farben außerhalb von `marke.md`; Claude-typischer Zuschnitt von Oberflächen und die Art, wie sie auftauchen; Ease-in/-out, das nicht ganz sauber ist (SCH-07); selbst erzeugte Geräusche (TON-05); ungenaues Freistellen (BLD-09). Nach zwei bis drei animierten Momenten eine Pause (B-Roll, Sprecher ohne Grafik). Effekte wie der Mac-Bildschirm höchstens einmal je Video.
+Bekräftigt: Abiel 07.12. (Batch Dez 26): „Zoom In, Zoom Out sollten sehr, sehr smooth sein. Alles sollte sehr smooth sein … Schriften … schön mit Ease In und Ease Out … Aber wir übertreiben mal nicht mit der Animation … lassen mal diesen Batch einfach sehr, sehr simpel.“ Jede Animation und jeder Szenenwechsel mit einem Geräusch (TON-05).
 Warum: Zu viel Animiertes wirkt wie generiert.
 Erfüllt, wenn: in keiner Szene zwei Dinge gleichzeitig um Aufmerksamkeit kämpfen.
 

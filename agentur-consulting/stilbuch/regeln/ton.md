@@ -4,7 +4,7 @@
 Gilt für: alle · seit 19.11.2026 · Auftraggeber; gewählt 30.11. von Abiel
 Regel: Die Stimme klingt wie im Studio: enthallt + Expander (Kette in `technik.md` Ton), Atmer heraus. Bei jeder neuen Stimme eine Hörprobe vorher/nachher geben, bevor sie in die Timeline kommt.
 Warum: Abiel hört Hall sofort; Claude hört gar nichts.
-Bekräftigt: Abiel 04.12. (VSL v2, nur Hochpass + leichtes Entrauschen): „Das Audio ist schrecklich. Da bitte irgendwie Studio Sound mit reinbekommen, damit das geil klingt.“ Keine Timeline mit rohem Kameraton als Stimme.
+Bekräftigt: Abiel 04.12. (VSL v2, nur Hochpass + leichtes Entrauschen): „Das Audio ist schrecklich. Da bitte irgendwie Studio Sound mit reinbekommen, damit das geil klingt.“ Keine Timeline mit rohem Kameraton als Stimme. Abiel 07.12. (Batch Dez 26): „Bei jedem Video bitte bei dem Audio Studio Sound machen, weil es gerade sehr dolle hallt. Bitte auch irgendwie Noise Cancellation … sehr, sehr viel Noise im Hintergrund.“ Darum bei **jedem** Video gleich beim Bau der Timeline: Voice Isolation an der Stimmspur (Resolve, `SetVoiceIsolationState`, technik.md), dazu für alles Gerechnete die Studio-Kette.
 Erfüllt, wenn: Abiel die Hörprobe bestätigt hat und die Stimme in der Timeline durch die Studio-Kette gelaufen ist.
 
 ### TON-02 Claude kann nicht hören
@@ -21,7 +21,7 @@ Erfüllt, wenn: der Export −14 ± 1 LUFS misst.
 
 ### TON-04 Musik
 Gilt für: Ad, Shortform · seit 19.11.2026 · Auftraggeber
-Regel: Minimaler elektronischer Puls im Produktfilm-Stil, leise unter der Stimme. Leichtes Klavier abgelehnt. YouTube: `regeln/youtube.md`.
+Regel: Minimaler elektronischer Puls im Produktfilm-Stil, leise unter der Stimme. Leichtes Klavier abgelehnt. **Aus einer echten Musik-Bibliothek, nicht selbst erzeugt** (Abiel 07.12.: „Benutz am besten so eine echte Musiklibrary statt selber was zu generieren.“); ElevenLabs Music nur auf ausdrücklichen Auftrag. YouTube: `regeln/youtube.md`.
 Warum: „passt nicht zum Inhalt“.
 Erfüllt, wenn: Abiel die Musik nach Hörprobe gewählt hat.
 

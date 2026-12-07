@@ -148,6 +148,8 @@ Abiel 04.12.2026: „Direkt MKL ist am besten“.
   gleiche Dateinamen in anderen Ordnern). Prüfen: `GetNodeGraph().GetNumNodes()` und `GetLUT(n)` wie bei der Quelle. Power Windows wirken
   im Hochformat-Ausschnitt anders als in 16:9: Standbild ansehen (`project.ExportCurrentFrameAsStill(pfad)` nach `timeline.SetCurrentTimecode`).
 - `DeleteClips` wirkt nur in der aktuellen Timeline. Clips einzeln ausschalten mit `SetClipEnabled(False)`, stabilisieren mit `Stabilize()`.
+- Studio Sound per Skript (07.12., Resolve 21.2): `timeline.SetVoiceIsolationState(spur, {"isEnabled": True, "amount": 70})` je Audiospur (TON-01); `Stabilize()` dauert ~3 s je Clip und lässt die Grade stehen. Deflicker (Resolve FX) ist per Skript nicht setzbar: Platte rendern und je Kamera-Stück mit ffmpeg `deflicker=mode=pm:size=7` (BLD-03).
+- Bildgenau aus einer Platte schneiden: `trim=start_frame=A:end_frame=B,setpts=PTS-STARTPTS` statt `-ss (A-0,5)/fps` – mit `-ss` war Bild 0 = Platten-Bild A-1 (an jedem Kamerawechsel blitzte ein Bild der Vorkamera auf, 07.12. D01).
 - Zeigt Resolve nach dem Wiederanstecken einer Platte weiter „Media Offline“: Projekt schließen und neu laden; `RelinkClips` reicht nicht.
 
 - Hochformat-Projekt 1080x1920, 29,97. A-Roll (2160x3840) füllt bei Zoom 1; LUT `AgenturConsulting/AC_NLog_to_Look_w2.cube` als
