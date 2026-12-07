@@ -90,3 +90,9 @@ Gilt für: alle · seit 07.12.2026 · Abiel: „du solltest immer lernen, wie ic
 Regel: Grade und Feinschliff macht vorerst Abiel. Hat er an einer Timeline gearbeitet, vergleichen, was er gegenüber Claudes Fassung geändert hat (Schnittpunkte, Längen, Lage, Zooms, Ton, Grade), und wiederkehrende Änderungen über den Skill feedback als Regel oder Messwert eintragen. Ziel ist, Feinschliff und später den Grade (Grade-Programm verbessern) ganz zu übernehmen: komplett automatisiertes Editing.
 Warum: Jede Handkorrektur, die er zweimal macht, ist eine fehlende Regel.
 Erfüllt, wenn: nach jeder von Abiel bearbeiteten Timeline ein Vergleich in NOTIZEN.md steht und daraus gelernte Punkte im Lernlog.
+
+### ARB-16 Experimente als Standbilder
+Gilt für: alle · seit 07.12.2026 · Abiel: „solche experimentellen Sachen einfach als V5 E1 … Da musst du nicht eine komplette neue Version machen … ich will gar nicht, dass du ein ganzes Video renderst, sondern vielleicht nur ein Frame oder zwei Frames“
+Regel: Ein Ausprobieren (anderer Hintergrund, andere Farbe, andere Schrift …) ist keine neue Version, sondern ein Experiment auf der aktuellen Fassung: Name „<Ad> vN E1“, „E2“ …. Nur 1–2 Standbilder der Stellen, an denen man es sieht, in `Export/Experimente/`, im Chat zeigen. Kein Video-Render, keine Resolve-Timeline, die Fassung vN bleibt unberührt (eigene Bau-Ordner, z. B. `hf_<stück>_e1`). Erst wenn Abiel es will, wird es Teil der nächsten Version.
+Warum: Ein ganzes Video zu bauen kostet Zeit, und für die Entscheidung reicht ein Bild.
+Erfüllt, wenn: zu einem Experiment nur Standbilder mit „vN EN“ im Namen existieren und vN unverändert ist.
