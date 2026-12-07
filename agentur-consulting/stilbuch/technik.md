@@ -143,6 +143,10 @@ Abiel 04.12.2026: „Direkt MKL ist am besten“.
   Keyframe-`<when>` zählt ab Quellanfang; scale 100 = Zoom 1; center 0,1 = 108 px quer und -192 px hoch.
 - Absturz bei langen Skriptläufen: Es läuft nur noch `Resolve -reportCrash`, im Dock steht das Icon ohne Fenster. Reste beenden,
   neu starten, Projekt laden. Nach jedem Bau speichern, große Läufe einzeln starten.
+- Grade übernehmen (21.2, 07.12.): `quelle_item.CopyGrades([ziel_items])` wirkt auch über Timelines hinweg (Ziel-Timeline aktuell setzen);
+  kopiert alle Nodes samt LUT, Qualifier, Fenster. Zuordnung über `GetMediaPoolItem().GetClipProperty("File Path")` (Cam A und B haben
+  gleiche Dateinamen in anderen Ordnern). Prüfen: `GetNodeGraph().GetNumNodes()` und `GetLUT(n)` wie bei der Quelle. Power Windows wirken
+  im Hochformat-Ausschnitt anders als in 16:9: Standbild ansehen (`project.ExportCurrentFrameAsStill(pfad)` nach `timeline.SetCurrentTimecode`).
 - `DeleteClips` wirkt nur in der aktuellen Timeline. Clips einzeln ausschalten mit `SetClipEnabled(False)`, stabilisieren mit `Stabilize()`.
 - Zeigt Resolve nach dem Wiederanstecken einer Platte weiter „Media Offline“: Projekt schließen und neu laden; `RelinkClips` reicht nicht.
 

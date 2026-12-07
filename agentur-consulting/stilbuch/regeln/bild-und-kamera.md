@@ -19,10 +19,10 @@ Warum: Rauschen und Biegung wirken billig.
 Erfüllt, wenn: die Decke im Standbild ruhig ist und die Säule gerade steht.
 
 ### BLD-04 Farbe macht Abiel
-Gilt für: alle · seit 23.11.2026 · Abiel
-Regel: Abiel gradet selbst in Resolve. Die LUT ist nur Startpunkt. Vorschläge zur Farbe als Standbild-Vergleich, nie still einbauen.
-Warum: Farbe ist seine Entscheidung.
-Erfüllt, wenn: keine Farbänderung ohne gezeigten Vergleich.
+Gilt für: alle · seit 23.11.2026, erweitert 07.12.2026 · Abiel; 07.12. zu D01 v2 (Kamera-LUT als Startpunkt): „Color Grade ist komplett scheiße. Ich habe das eigentlich schon mal in diesem einen Ordner, wo alle Clips drin sind, gecolorgraded. Bitte den Color Grade einfach von da übernehmen.“
+Regel: Abiel gradet selbst in Resolve. Vor dem ersten Schnitt nachsehen, ob er das Material schon gegradet hat (meist die Sync- bzw. Sammel-Timeline mit allen Clips eines Drehs): dann seinen Grade je Quellclip auf jede neue Timeline übernehmen (gleiche Datei = gleicher Grade, `CopyGrades`, technik.md) und alles, was gerechnet wird (Platten, Grafik-Stücke, Exporte), aus Resolve mit diesem Grade holen. Nie eine eigene LUT-Annäherung als Grade zeigen. Gibt es noch keinen Grade: ungegradet zeigen und das sagen. Vorschläge zur Farbe nur als Standbild-Vergleich, nie still einbauen.
+Warum: Farbe ist seine Entscheidung; eine nachgebaute LUT trifft seinen Grade nicht (Nodes mit Qualifier, Fenster, Schärfe).
+Erfüllt, wenn: jeder Sprecher-Clip in neuen Timelines dieselben Nodes trägt wie derselbe Quellclip in Abiels gegradeter Timeline, und keine Farbänderung ohne gezeigten Vergleich.
 
 ### BLD-05 Augen auf dem oberen Drittel
 Gilt für: alle · seit 19.11.2026 · Auftraggeber
