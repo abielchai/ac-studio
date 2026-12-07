@@ -79,3 +79,15 @@ Gilt für: Ads mit Split (Batch Dez 26) · seit 07.12.2026 · Abiel (nach Experi
 Regel: Die Fläche oben im Split ist nicht weiß/grau, sondern ein Verlauf aus den Farben des gegradeten Hauptbilds (D01 Cam A: Lampen-Bernstein #B48A6C/#966F56, warme Wand #7D6455, Petrol der Treppe #3E5A62), ohne dunkle oder schwarze Stelle. Er wandert langsam (Lichtpunkt in ~16 s einmal oben → unten → oben) und hängt an der Zeit der fertigen Ad, damit er über Schnitte nahtlos weiterläuft. Schrift darauf hell (Zahl #FFF8F2, Unterzeile #F3E8DE), Untertitel Art „verlauf“, Fenster mit weichem Schatten. Die Schlusskarte wächst aus derselben Fläche. Umsetzung: `Ads v2/D01/bau.py` (VERLAUF_CSS, verlauf_js).
 Warum: Die Farben der Aufnahme ziehen sich durchs ganze Bild; die Bewegung wirkt hochwertig und ruhig.
 Erfüllt, wenn: kein Bild mit weißer/grauer Split-Fläche, keine Stelle dunkler als die Wand, und der Verlauf an Schnitten nicht springt.
+
+### GRA-14 Drittel-Format (Experiment, D01 v7/v8)
+Gilt für: Ads im Drittel-Format · seit 07.12.2026 · Abiel (Vorlage-Screenshot, Kommentar zu v7): „Das Video ist so in drei Teile geteilt … Auf dem unteren Strich sind die Subtitles, und auf dem oberen Strich ist das, was man beim ersten Mal hingucken sehen sollte“, „sodass sein Kopf … ein bisschen raussticht. Aber die Box … sollte trotzdem da sein“, „unten sollte diese UI nicht enden … bis zum Bildrand“
+Regel: Hellgraue Fläche (#F2F2F4, feines Raster), kein Verlauf. Oben eine Überschrift (SF fett + ein Wort New York kursiv blau, unter der Sperrzone), darunter das, was man zuerst sehen soll: am liebsten ein Whiteboard, sonst ein echter Beleg als Karte. Untertitel direkt darunter (~y 1150–1160). Sprecher in einer Karte aus der 16:9-Aufnahme, die bis zum unteren Bildrand geht (unten keine Ecken); der Kopf ragt freigestellt über die obere Kante hinaus, die Karte bleibt sichtbar. Umsetzung `Ads v2/D01/bau_v8.py`.
+Warum: Klare Ordnung von oben nach unten, das Wichtigste zuerst; der herausragende Kopf gibt Tiefe.
+Erfüllt, wenn: Untertitel zwischen Inhalt und Sprecher-Karte stehen, die Karte unten am Bildrand endet und der Kopf über ihre Kante ragt.
+
+### GRA-15 Ecken als Squircle, leichter Schatten
+Gilt für: alle Karten, Fenster, Boxen · seit 07.12.2026 · Abiel: „mach mal die Ecken ein bisschen schöner. Nimm wirklich Inspiration von dem Squircle, das Apple als Methode immer benutzt, und setz mal einen leichten, leichten Schatten“
+Regel: Runde Ecken nicht als Kreisbogen (border-radius), sondern als Squircle (Superellipse, n ≈ 5, stetige Krümmung; per clip-path-Pfad oder `corner-shape`). Schatten nur leicht und weich (z. B. drop-shadow 0 14px 26px mit ~10 % Deckkraft plus 1 px Kontur-Schatten), auf einer Hülle, damit der Ausschnitt ihn nicht abschneidet.
+Warum: So sehen Apple-Oberflächen aus; harte Kreisbögen und schwere Schatten wirken billig.
+Erfüllt, wenn: keine Karte mit reinem border-radius und kein Schatten über ~15 % Deckkraft.
