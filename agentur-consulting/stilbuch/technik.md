@@ -209,3 +209,11 @@ Abiel 04.12.2026: „Direkt MKL ist am besten“.
 - **Nähte messen:** mittlerer Bildunterschied zwischen dem Frame vor und nach einer Naht, verglichen mit den Nachbarbildern davor und
   danach. Ist er mehr als doppelt so groß, das Bild ansehen: Zoomsprung oder echter Take-Schnitt.
 - Im Abschluss immer sagen, was nur gemessen und nicht gesehen oder gehört wurde.
+
+## Gesamtexport und Intro-Nachexport (Abiel 07.12., VSL Danke-Seite)
+
+- „Exportiere das ganze Video … falls wir noch Änderungen im Intro machen, exportierst du das Intro und schneidest das so einfach zusammen.“
+- Ganzes Video einmal als ProRes-422-Master auf die Platte rendern (Mac hat zu wenig Platz) und den Master liegen lassen; das MP4 kodiert ffmpeg daraus.
+- Spätere Änderungen nur im Intro: nur das Intro bis zu einer festen Grenze mitten in einem Sprecher-Take rendern (gleiche Einstellungen) und mit
+  dem Rest des alten Masters ab dieser Grenze ohne Neukodierung aneinanderhängen (ffmpeg concat, `inpoint`; ProRes besteht nur aus Einzelbildern,
+  darum bildgenau). Danach Bildzahl alt = neu prüfen. Muster: `export_ganz.py`, `intro_einsetzen.py` im VSL-Projekt (Arbeitsdateien).
